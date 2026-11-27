@@ -32,7 +32,7 @@ import {
   getAdminTopicExportSummary
 } from '../lib/topic-exporter.js?v=local-admin-20261016';
 
-const CAD_DELTAI_BRAND_LOGO_URL = 'https://res.cloudinary.com/dsbfcgtdv/image/upload/v1785945660/cad-deltai/api/assets/brand/favicon/svg/smai-cad-deltai-brand-favicon-animated-192x192-en-v001.svg';
+const CAD_DELTAI_BRAND_LOGO_URL = 'https://res.cloudinary.com/dsbfcgtdv/image/upload/v1795802858/smai-cad-deltai-brand-favicon-animated-48x48-en-v001_zdlkgt.svg';
 
 /**
  * Detail panel component
@@ -659,6 +659,11 @@ export class DetailPanel {
         this.submitTopic('save');
       } else if (action === 'manage-sources') {
         this.manageSources();
+      } else if (action === 'open-limit-companion') {
+        const id = this.currentPoint?.id;
+        if (id === 'limit-weekly-earth-news' || id === 'limit-weekly-archive') {
+          this.callbacks.onRelatedTopic?.(id === 'limit-weekly-earth-news' ? 'limit-weekly-archive' : 'limit-weekly-earth-news');
+        }
       } else if (action === 'open-cyclone-enso') {
         this.callbacks.onRelatedTopic?.('world-godzilla-el-nino-2026');
       } else if (action === 'refresh-cyclones') {
@@ -3285,6 +3290,7 @@ Keep response concise (3-4 sentences).`;
           ${layer.icon} ${layer.name}
         </div>
         <h2 class="detail-title">${this.escapeHtml(this.getDetailTitle(point))}</h2>
+        ${['limit-weekly-earth-news','limit-weekly-archive'].includes(point.id) ? `<button type="button" class="btn-secondary" data-action="open-limit-companion">${point.id === 'limit-weekly-earth-news' ? (this.getCurrentLanguage().startsWith('fr') ? '📚 Archives LIMIT' : '📚 LIMIT archives') : (this.getCurrentLanguage().startsWith('fr') ? '🌍 À la une' : '🌍 Latest edition')}</button>` : ''}
         ${point.linkedWorldTopicId === 'earth_thwaites_doomsday_glacier' ? `<button class="btn-secondary" data-action="open-thwaites-topic">${this.escapeHtml(this.t('fever.thwaitesLink'))}</button>` : ''}
         <div class="detail-meta">
           <span>&#128205; ${point.region}, ${point.country}</span>
