@@ -1,5 +1,7 @@
 {
-  "proxy": { "entrypoint": "middleware.js" },
+  "proxy": {
+    "entrypoint": "middleware.js"
+  },
   "rewrites": [
     {
       "source": "/api/api-settings.html",
@@ -33,6 +35,9 @@
       "maxDuration": 30
     },
     "api/mcp.js": {
+      "maxDuration": 15
+    },
+    "api/noaa-co2.mjs": {
       "maxDuration": 15
     }
   },

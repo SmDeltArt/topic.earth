@@ -1,7 +1,7 @@
 import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=regional-wind-20261022';
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
 import { ATLANTIC_STORM_TOPICS } from './data/atlantic-storm-topics.mjs?v=atlantic-20261021';
-import { LIMIT_WEEKLY_TOPICS } from './data/limit-weekly-topics.mjs?v=20261127';
+import { LIMIT_WEEKLY_TOPICS } from './data/limit-weekly-topics.mjs?v=archive-20261127';
 import { EL_NINO_TOPICS } from './data/el-nino-topic.mjs?v=topic-proxy-bridge-20261013';
 import { PLANETARY_BOUNDARIES_TOPICS } from './data/planetary-boundaries-topic.mjs?v=planetary-20261103';
 import { BIODIVERSITY_TOPICS } from './data/biodiversity-topics.mjs?v=biodiversity-20261021';
@@ -15,7 +15,7 @@ import {PlanetaryBoundariesOverlay} from './lib/planetary-boundaries-overlay.mjs
 import { AppAccess } from './lib/capabilities.js?v=local-admin-20261016';
 import { LAYERS } from './data/layers.js?v=limit-weekly-20261127';
 import { METEO_CLOUD_LAYER_ID, METEO_REALTIME_LAYER_ID, fetchMeteoAtPoint, fetchRealtimeMeteoSnapshot } from './lib/meteo-realtime.js?v=weather-terrain-20261015';
-import { CLIMATE_LAYER_ID, fetchClimateIndicatorSnapshot } from './lib/climate-indicators.js?v=topic-earth-nasa-proxy-20261016';
+import { CLIMATE_LAYER_ID, fetchClimateIndicatorSnapshot } from './lib/climate-indicators.js?v=noaa-auto-20261127';
 import { REGIONAL_AMBASSADOR_TOPICS } from './data/regional-ambassador-topics.js?v=local-colour-picker-20261012';
 import { MOCK_POINTS, TIPPING_BOUNDARIES } from './data/points.js?v=local-colour-picker-20261012';
 import { FEVER_TOPICS } from './data/fever-topics.js?v=fever-land-cover-20261008-3';
@@ -226,6 +226,7 @@ class TopicEarthApp {
     this.refreshRealtimeMeteo({ launchAuto: true });
     this.startMeteoRefresh();
     this.refreshClimateIndicators({ launchAuto: true });
+    this.startClimateIndicatorRefresh();
     this.refreshGoodInitiatives({ launchAuto: true });
     this.startCycloneRefresh();
     this.startEuropeStormRefresh();
@@ -3500,6 +3501,13 @@ class TopicEarthApp {
     return this.meteoRefreshPromise;
   }
 
+  startClimateIndicatorRefresh() {
+    if (this.climateIndicatorTimer) return;
+    const refresh = () => { if (!document.hidden) this.refreshClimateIndicators({ launchAuto: true }); };
+    this.climateIndicatorTimer = window.setInterval(refresh, 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', refresh);
+  }
+
   async refreshClimateIndicators(options = {}) {
     const active = this.layerPanel?.getActiveLayers?.() || new Set();
     const wantsClimate = active.has(CLIMATE_LAYER_ID);
@@ -3518,9 +3526,23 @@ class TopicEarthApp {
 
     this.climateIndicatorRefreshPromise = fetchClimateIndicatorSnapshot()
       .then(snapshot => {
+        const points = snapshot.points || [];
+        const co2Id = 'climate-noaa-co2-mauna-loa';
+        const storageKey = 'topicEarthLastNoaaCo2V1';
+        const fresh = points.find(point => point.id === co2Id);
+        if (fresh) {
+          try { localStorage.setItem(storageKey, JSON.stringify(fresh)); } catch { /* storage optional */ }
+        } else {
+          let previous = this.climateIndicatorPoints.find(point => point.id === co2Id);
+          if (!previous) { try { previous = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { /* storage optional */ } }
+          if (previous?.id === co2Id && Number.isFinite(previous.climateIndicator?.value) && previous.climateIndicator.value > 0) {
+            const note = ' Last successful NOAA retrieval: ' + String(previous.updatedAt).slice(0, 10) + '. Source currently unavailable; retained measurement.';
+            points.push({...previous, title: previous.title.replace(/ · cached$/, '') + ' · cached', summary: previous.summary.split(' Last successful NOAA retrieval:')[0] + note, confidence:'cached', stale:true});
+          }
+        }
         this.climateIndicatorStatus = snapshot;
         this.climateIndicatorLastFetchTime = Date.now();
-        this.climateIndicatorPoints = snapshot.points || [];
+        this.climateIndicatorPoints = points;
         window.topicEarthClimateIndicatorSnapshot = snapshot;
 
         this.rebuildAllPoints();
@@ -3528,6 +3550,10 @@ class TopicEarthApp {
         this.detailPanel?.updateLayers?.(this.allLayers);
         this.updateMarkers();
 
+        if (this.detailPanel?.mode === 'detail' && this.detailPanel.currentPoint?.id === 'climate-noaa-co2-mauna-loa') {
+          const current = points.find(point => point.id === 'climate-noaa-co2-mauna-loa');
+          if (current) this.detailPanel.show(current);
+        }
         if (window.TOPIC_EARTH_DEBUG === true) console.debug(`[Climate Indicators] Loaded ${snapshot.points?.length || 0} ${snapshot.sourceStatus || 'runtime'} climate signal(s)`);
         if (Array.isArray(snapshot.errors) && snapshot.errors.length) {
           console.warn('[Climate Indicators] Source warnings:', snapshot.errors);
