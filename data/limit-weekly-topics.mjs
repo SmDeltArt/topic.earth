@@ -1,6 +1,8 @@
 // Add each new edition at the top. Older editions remain in the archive.
 export const LIMIT_EDITIONS = [
-  { videoId: 'qNPyurEUwKw', addedOn: '2026-11-27', title: { en: 'Featured LIMIT edition', fr: 'Édition LIMIT à la une' }, summary: { en: 'Watch the original episode for its full coverage. An episode summary has not yet been verified.', fr: 'Retrouvez le contenu complet dans la vidéo originale. Le résumé de cet épisode reste à vérifier.' } }
+  { videoId: 'qNPyurEUwKw', addedOn: '2026-11-27', title: { en: 'Featured LIMIT edition', fr: 'Édition LIMIT à la une' }, summary: { en: 'Watch the original episode for its full coverage. An episode summary has not yet been verified.', fr: 'Retrouvez le contenu complet dans la vidéo originale. Le résumé de cet épisode reste à vérifier.' } },
+  { videoId: 'Ci__whzn988', addedOn: '2026-11-27', title: { en: 'Previous LIMIT edition (2)', fr: 'Édition précédente LIMIT (2)' }, summary: { en: 'Watch the original video. Summary not yet verified.', fr: 'Voir la vidéo originale. Résumé non vérifié.' } },
+  { videoId: '4tkJJ1qDlrM', addedOn: '2026-11-27', title: { en: 'Previous LIMIT edition (1)', fr: 'Édition précédente LIMIT (1)' }, summary: { en: 'Watch the original video. Summary not yet verified.', fr: 'Voir la vidéo originale. Résumé non vérifié.' } }
 ];
 
 const current = LIMIT_EDITIONS[0];
