@@ -1,4 +1,5 @@
 export const LAYERS = [
+  { id:'limit-weekly', name:'LIMIT · Weekly Earth News', icon:'🌍', color:'#36a596', enabled:true, modeTabs:['main'], defaultExpanded:true, previewLimit:1 },
   { id:'planetary-boundaries', name:'Planetary Boundaries · Earth Health Monitor · COP21–COP31', icon:'🌍', color:'#86d7c5', enabled:true, modeTabs:['main'], defaultExpanded:true, previewLimit:2, topicOrderField:'planetaryTopicOrder' },
   {id:'bike-tools',name:'Bike Ways',modeTabs:['regional'],isGroup:true,icon:'🚲',color:'#66bb6a',enabled:true,defaultExpanded:true},
   { id:'regional-wind-watch', name:'Regional wind watch · official advisories', icon:'🌬️', color:'#80ccf5', enabled:false, modeTabs:['regional'], previewLimit:8, sortByRegionalContext:true },

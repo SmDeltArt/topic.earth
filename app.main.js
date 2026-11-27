@@ -1,6 +1,7 @@
 import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=regional-wind-20261022';
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
 import { ATLANTIC_STORM_TOPICS } from './data/atlantic-storm-topics.mjs?v=atlantic-20261021';
+import { LIMIT_WEEKLY_TOPICS } from './data/limit-weekly-topics.mjs?v=20261127';
 import { EL_NINO_TOPICS } from './data/el-nino-topic.mjs?v=topic-proxy-bridge-20261013';
 import { PLANETARY_BOUNDARIES_TOPICS } from './data/planetary-boundaries-topic.mjs?v=planetary-20261103';
 import { BIODIVERSITY_TOPICS } from './data/biodiversity-topics.mjs?v=biodiversity-20261021';
@@ -12,7 +13,7 @@ import { TopicStoryMedia } from './lib/topic-story-media.mjs?v=story-media-20261
 import { GlobeRenderer } from './lib/globe.js?v=regression-textures-20261103';
 import {PlanetaryBoundariesOverlay} from './lib/planetary-boundaries-overlay.mjs';
 import { AppAccess } from './lib/capabilities.js?v=local-admin-20261016';
-import { LAYERS } from './data/layers.js?v=regional-ambassadors-20261016';
+import { LAYERS } from './data/layers.js?v=limit-weekly-20261127';
 import { METEO_CLOUD_LAYER_ID, METEO_REALTIME_LAYER_ID, fetchMeteoAtPoint, fetchRealtimeMeteoSnapshot } from './lib/meteo-realtime.js?v=weather-terrain-20261015';
 import { CLIMATE_LAYER_ID, fetchClimateIndicatorSnapshot } from './lib/climate-indicators.js?v=topic-earth-nasa-proxy-20261016';
 import { REGIONAL_AMBASSADOR_TOPICS } from './data/regional-ambassador-topics.js?v=local-colour-picker-20261012';
@@ -151,7 +152,7 @@ class TopicEarthApp {
         .filter(Boolean)
         .map(point => [String(point.id), point])
     );
-    const basePoints = [...ATLANTIC_STORM_TOPICS, ...EL_NINO_TOPICS, ...PLANETARY_BOUNDARIES_TOPICS, ...BIODIVERSITY_TOPICS, ...MOCK_POINTS, ...REGIONAL_AMBASSADOR_TOPICS, ...SPACE_TOPICS, ...CARBON_HISTORY_TOPICS, ...FEVER_TOPICS, ...TIPPING_POINT_TOPICS];
+    const basePoints = [...LIMIT_WEEKLY_TOPICS, ...ATLANTIC_STORM_TOPICS, ...EL_NINO_TOPICS, ...PLANETARY_BOUNDARIES_TOPICS, ...BIODIVERSITY_TOPICS, ...MOCK_POINTS, ...REGIONAL_AMBASSADOR_TOPICS, ...SPACE_TOPICS, ...CARBON_HISTORY_TOPICS, ...FEVER_TOPICS, ...TIPPING_POINT_TOPICS];
 
     const mergedBasePoints = basePoints.map(point => {
       const customPoint = customPointById.get(String(point.id));
