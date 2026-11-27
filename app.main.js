@@ -1,7 +1,7 @@
 import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=regional-wind-20261022';
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
 import { ATLANTIC_STORM_TOPICS } from './data/atlantic-storm-topics.mjs?v=atlantic-20261127';
-import { LIMIT_WEEKLY_TOPICS } from './data/limit-weekly-topics.mjs?v=archive-20261127';
+import { LIMIT_WEEKLY_TOPICS } from './data/limit-weekly-topics.mjs?v=archive-topic-20261127';
 import { EL_NINO_TOPICS } from './data/el-nino-topic.mjs?v=topic-proxy-bridge-20261013';
 import { PLANETARY_BOUNDARIES_TOPICS } from './data/planetary-boundaries-topic.mjs?v=planetary-20261103';
 import { BIODIVERSITY_TOPICS } from './data/biodiversity-topics.mjs?v=biodiversity-20261021';
@@ -13,7 +13,7 @@ import { TopicStoryMedia } from './lib/topic-story-media.mjs?v=story-media-20261
 import { GlobeRenderer } from './lib/globe.js?v=regression-textures-20261103';
 import {PlanetaryBoundariesOverlay} from './lib/planetary-boundaries-overlay.mjs';
 import { AppAccess } from './lib/capabilities.js?v=local-admin-20261016';
-import { LAYERS } from './data/layers.js?v=limit-weekly-20261127';
+import { LAYERS } from './data/layers.js?v=limit-archive-20261127';
 import { METEO_CLOUD_LAYER_ID, METEO_REALTIME_LAYER_ID, fetchMeteoAtPoint, fetchRealtimeMeteoSnapshot } from './lib/meteo-realtime.js?v=weather-terrain-20261015';
 import { CLIMATE_LAYER_ID, fetchClimateIndicatorSnapshot } from './lib/climate-indicators.js?v=noaa-auto-20261127';
 import { REGIONAL_AMBASSADOR_TOPICS } from './data/regional-ambassador-topics.js?v=local-colour-picker-20261012';
