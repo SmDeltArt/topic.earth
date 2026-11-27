@@ -1,6 +1,6 @@
 import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=regional-wind-20261022';
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
-import { ATLANTIC_STORM_TOPICS } from './data/atlantic-storm-topics.mjs?v=atlantic-20261021';
+import { ATLANTIC_STORM_TOPICS } from './data/atlantic-storm-topics.mjs?v=atlantic-20261127';
 import { LIMIT_WEEKLY_TOPICS } from './data/limit-weekly-topics.mjs?v=archive-20261127';
 import { EL_NINO_TOPICS } from './data/el-nino-topic.mjs?v=topic-proxy-bridge-20261013';
 import { PLANETARY_BOUNDARIES_TOPICS } from './data/planetary-boundaries-topic.mjs?v=planetary-20261103';
