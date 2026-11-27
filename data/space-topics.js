@@ -291,15 +291,16 @@ export const SPACE_TOPICS = [
   makeSpaceTopic({
     id: 'space_asteroid_atlas31',
     order: 16,
+    date: '2026-09-28',
     object: 'Atlas31',
-    title: 'Atlas31 Asteroid',
-    type: 'Near-Earth Asteroid',
-    summary: 'A model asteroid topic for planetary-defense tracking and orbital-risk storytelling.',
-    diameter: 'Estimated 150-300 m',
-    temperature: `Varies with solar distance`,
-    composition: 'Rocky and metallic material',
-    atmosphere: 'None',
-    insight: 'Asteroid topics can later connect to live tracking, warning systems, and planetary-defense research.'
+    title: 'Planetary Defenders: This Is Not an Exercise',
+    type: 'NASA+ Documentary · Planetary Defense',
+    isPlanet: false,
+    summary: 'NASA and international observers respond to a newly discovered asteroid with a potential Earth impact risk. The documentary follows their observations, orbital calculations and risk reassessment until the object is removed from the risk list.',
+    insight: '<p>Planetary defense relies on international cooperation, repeated observations and progressively refined orbit and impact probability estimates.</p><p><strong>NASA+ documentary:</strong> 28 September 2026 · 20 min 14 sec · TV-G · English.</p><p><a href="https://plus.nasa.gov/video/planetary-defenders-this-is-not-an-exercise/#fullscreen-player" target="_blank" rel="noopener noreferrer">▶ Watch Planetary Defenders on NASA+</a></p><p>The Atlas31 scene object is an illustrative anchor only, not the documented asteroid or its actual trajectory.</p>',
+    researchSources: [
+      { name: 'NASA+ · Planetary Defenders: This Is Not an Exercise', url: 'https://plus.nasa.gov/video/planetary-defenders-this-is-not-an-exercise/#fullscreen-player', category: 'official', reliability: 'high', verified: true, notes: 'Official documentary page; summary based on its published description.' }
+    ]
   }),
   makeSpaceTopic({
     id: 'space_asteroid_atlas32',

@@ -20,7 +20,7 @@ import { REGIONAL_AMBASSADOR_TOPICS } from './data/regional-ambassador-topics.js
 import { MOCK_POINTS, TIPPING_BOUNDARIES } from './data/points.js?v=local-colour-picker-20261012';
 import { FEVER_TOPICS } from './data/fever-topics.js?v=fever-land-cover-20261008-3';
 import { TIPPING_POINT_TOPICS } from './data/points.js?v=local-colour-picker-20261012';
-import { SPACE_TOPICS } from './data/space-topics.js?v=topic-earth-janus-short-20261003';
+import { SPACE_TOPICS } from './data/space-topics.js?v=planetary-defenders-20261127';
 import { CARBON_HISTORY_TOPICS } from './data/carbon-history-topics.js?v=topic-earth-carbon-media-20260515';
 import { fetchGoodInitiativesSnapshot } from './lib/good-initiatives.js?v=topic-earth-good-initiatives-watch-20260601';
 import { COUNTRY_METADATA, getCountryFromCoordinates } from './data/countries.js';
