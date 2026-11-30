@@ -29,7 +29,7 @@ import { COUNTRY_METADATA, getCountryFromCoordinates } from './data/countries.js
 import { TopBar } from './components/TopBar.js?v=firefox-webgl-fallback-20261022';
 import { RegionalMap } from './components/RegionalMap.js?v=weather-academy-featured-20261130';
 import { LayerPanel } from './components/LayerPanel.js?v=publication-order-20261130';
-import { DetailPanel } from './components/DetailPanel.js?v=weather-academy-featured-20261130';
+import { DetailPanel } from './components/DetailPanel.js?v=caption-hint-20261130';
 import { LocalStorage } from './lib/storage.js?v=reading-save-20261004';
 import { Settings } from './lib/settings.js?v=local-colour-picker-20261012';
 import { LanguageManager } from './lib/language.js?v=topic-earth-meteo-draft-20260531';

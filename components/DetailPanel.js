@@ -10,7 +10,7 @@ import { getTopicStoryTheme, topicStoryThemeCss } from '../lib/topic-story-theme
 import { scanTopicZip } from '../lib/topic-importer.mjs?v=story-media-20261013';
 import { Settings } from '../lib/settings.js?v=world-regional-location-20261012';
 import { GitHubAuth } from '../lib/github-auth.mjs';
-import { buildCaptionEmbedUrl } from '../lib/video-captions.mjs?v=topic-earth-video-captions-20261003';
+import { buildCaptionEmbedUrl, renderYoutubeCaptionHint } from '../lib/video-captions.mjs?v=caption-hint-20261130';
 import { AppAccess } from '../lib/capabilities.js?v=local-admin-20261016';
 import { LanguageManager } from '../lib/language.js?v=topic-earth-fever-scenario-layer-20260521';
 import { ReadTranslationService } from '../lib/read-translation.js?v=translation-20261004';
@@ -11114,6 +11114,7 @@ Rules:
           ></iframe>
           <div class="media-token-watermark">${this.escapeHtml(normalized.watermarkText)}</div>
         </div>
+        ${this.renderVideoCaptionHint(normalized.embedUrl, normalized.videoLanguage)}
         ${sourceUrl ? `<a href="${this.escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${normalized.provider === 'youtube' ? 'Watch on YouTube' : 'Open source'}</a>` : ''}
       `;
     }
@@ -11517,7 +11518,7 @@ Rules:
     }
   }
 
-  getCaptionEmbedUrl(url, videoLanguage = '') {
+  getCaptionOptions(url, videoLanguage = '') {
     // Resolve original language from saved media or evidence metadata, never
     // from the topic's prose language or the user's interface language.
     const video = this.getVideoEmbedMeta(url);
@@ -11531,11 +11532,15 @@ Rules:
       ...(this.topicSources || [])
     ];
     const original = videoLanguage || records.find(item => item.videoLanguage && matchesVideo(item))?.videoLanguage || '';
-    return buildCaptionEmbedUrl(url, {
-      enabled: Settings.get().videoCaptionsFollowUi,
-      uiLanguage: this.getCurrentLanguage(),
-      videoLanguage: original
-    });
+    return {enabled: Settings.get().videoCaptionsFollowUi, uiLanguage: this.getCurrentLanguage(), videoLanguage: original};
+  }
+
+  getCaptionEmbedUrl(url, videoLanguage = '') {
+    return buildCaptionEmbedUrl(url, this.getCaptionOptions(url, videoLanguage));
+  }
+
+  renderVideoCaptionHint(url, videoLanguage = '') {
+    return renderYoutubeCaptionHint(url, this.getCaptionOptions(url, videoLanguage), value => this.escapeHtml(value));
   }
 
   openTopicEmbedViewer(target) {
@@ -11606,6 +11611,7 @@ Rules:
         <span>${this.escapeHtml(caption || 'Topic media')}</span>
         <button class="topic-media-zoom-close" data-action="close-topic-media-zoom" title="Close media zoom">Close</button>
       </div>
+      ${isVideoEmbed ? this.renderVideoCaptionHint(safeUrl, videoLanguage) : ''}
       ${isDirectVideo ? this.renderMediaTokenImage({ url: safeUrl, mediaType: 'video', portrait, sourceName: caption }, 'topic-media-image', caption) : isVideoEmbed ? `
         <iframe
           class="topic-media-zoom-video${portrait ? ' topic-media-zoom-video-portrait' : ''}"
