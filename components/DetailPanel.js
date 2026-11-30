@@ -1,4 +1,4 @@
-import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=pilot-20261130';
+import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=branding-20261130';
 import { unCommunAccordLinks } from '../data/un-commun-accord-topics.mjs?v=library-20261130';
 import { TopicStoryMedia } from '../lib/topic-story-media.mjs?v=story-media-20261013';
 import { scanZipContents } from '../lib/zip-content-scan.mjs?v=story-media-20261013';
@@ -3306,7 +3306,7 @@ Keep response concise (3-4 sentences).`;
       ${mediaHtml}
       ${topicStoryHtml}
       ${initiativeLinks}
-      ${['meteo-live','weather-academy'].includes(point.category) ? meteoContributorHtml(this.getCurrentLanguage(), value => this.escapeHtml(value)) : ''}
+      ${['meteo-live','weather-academy'].includes(point.category) ? meteoContributorHtml(this.getCurrentLanguage(), value => this.escapeHtml(value), {full:point.category==='weather-academy'}) : ''}
 
       <div class="detail-section">
         <div class="section-label">Summary</div>

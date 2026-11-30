@@ -1,3 +1,4 @@
+import { WEATHER_ACADEMY_PUBLICATION as publication } from './weather-academy-publication.mjs?v=branding-20261130';
 // Contributor pilot. Original editorial demonstration, not a Weather Academy forecast.
 export const WEATHER_ACADEMY_URL = 'https://www.linkedin.com/company/weatheracademy/';
 export const WEATHER_ACADEMY_LAYER = 'weather-academy';
@@ -7,6 +8,15 @@ const text = {
  nl:{title:'Weather Academy · Weerinzicht (pilot)',summary:'Voorbeeld in ontwikkeling: verbind weereducatie en analyses met actuele modelgegevens op de wereldbol en regionale kaart.',insight:'Een windstoot is een korte toename van de windsnelheid; de gemiddelde wind wordt over een bepaalde periode berekend. Vergelijk beide in Live Meteo. Dit voorbeeld is geschreven door topic.earth en is geen publicatie, voorspelling of officiële waarschuwing van Weather Academy.',label:'Weather Academy · educatieve pilot',link:'Ontdek Weather Academy',note:'Voorbeeld van topic.earth · geen voorspelling van de bijdrager'},
  de:{title:'Weather Academy · Wettereinblicke (Pilot)',summary:'Entwicklungsbeispiel: Wetterbildung und Analysen mit aktuellen Modelldaten auf dem Globus und der regionalen Karte verbinden.',insight:'Eine Böe ist eine kurze Zunahme der Windgeschwindigkeit; der mittlere Wind wird über einen bestimmten Zeitraum berechnet. Vergleichen Sie beide in Live Meteo. Dieses Beispiel stammt von topic.earth und ist keine Veröffentlichung, Vorhersage oder amtliche Warnung von Weather Academy.',label:'Weather Academy · Bildungspilot',link:'Weather Academy entdecken',note:'Beispiel von topic.earth · keine Vorhersage des Mitwirkenden'}
 };
+const labels = {
+ en:['Latest weather outlook','Latest video awaiting verification','Latest LinkedIn publications','Watch original video','Forecast validity not confirmed','Development pilot · branding supplied by project owner'],
+ fr:['Dernières tendances météo','Dernière vidéo en attente de vérification','Dernières publications LinkedIn','Voir la vidéo originale','Validité de la prévision non confirmée','Pilote en développement · visuels fournis par le porteur du projet'],
+ nl:['Laatste weersverwachting','Laatste video wacht op verificatie','Laatste LinkedIn-publicaties','Bekijk originele video','Geldigheid van de verwachting niet bevestigd','Pilot in ontwikkeling · beelden aangeleverd door projecteigenaar'],
+ de:['Aktueller Wetterausblick','Neuestes Video noch nicht verifiziert','Neueste LinkedIn-Beiträge','Originalvideo ansehen','Gültigkeit der Vorhersage nicht bestätigt','Entwicklungspilot · Bilder vom Projektinhaber bereitgestellt']
+};
+const latest = publication.latest;
+const videoId = /^[A-Za-z0-9_-]{11}$/.test(latest.videoId || '') ? latest.videoId : null;
+const postUrl = /^https:\/\/(www\.)?linkedin\.com\/posts\//.test(latest.linkedinPostUrl || '') || /^https:\/\/(www\.)?linkedin\.com\/feed\/update\//.test(latest.linkedinPostUrl || '') ? latest.linkedinPostUrl : WEATHER_ACADEMY_URL+'posts/';
 const {title,summary,insight}=text.en;
 const revision=JSON.stringify(['v1','en',title,summary,insight]);
 export const WEATHER_ACADEMY_TOPICS=[{
@@ -14,9 +24,16 @@ export const WEATHER_ACADEMY_TOPICS=[{
  locationNotes:'Example map anchor only; does not indicate contributor location or weather event.',
  contributor:{id:'weather-academy',status:'pilot',sourceUrl:WEATHER_ACADEMY_URL,officialWarning:false,phenomena:['wind'],validFrom:null,validUntil:null},
  translations:Object.fromEntries(['fr','nl','de'].map(language=>[language,{title:text[language].title,summary:text[language].summary,insight:text[language].insight,language,sourceRevision:revision,version:'v001',provider:'editorial'}])),
- researchSources:[{name:'Weather Academy · LinkedIn',url:WEATHER_ACADEMY_URL,category:'external-reference',verified:false,reliability:'needs-review',notes:'Contributor profile supplied by project owner; individual posts and data feed not yet verified.'}]
+ mediaTokens:videoId?[{id:'wa-latest-'+videoId,mediaType:'youtube',provider:'youtube',videoId,url:'https://i.ytimg.com/vi/'+videoId+'/hqdefault.jpg',thumbnailUrl:'https://i.ytimg.com/vi/'+videoId+'/hqdefault.jpg',sourceUrl:'https://www.youtube.com/watch?v='+videoId,embedUrl:'https://www.youtube-nocookie.com/embed/'+videoId,sourceName:'Weather Academy · latest video',generated:false}]:[],
+ researchSources:[{name:'Weather Academy · LinkedIn publications',url:postUrl,category:'external-reference',verified:false,reliability:'needs-review',notes:'Contributor profile supplied by project owner; individual posts and data feed not yet verified.'}]
 }];
-export function meteoContributorHtml(language, escape=String) {
- const lang=String(language||'en').split('-')[0], c=text[lang]||text.en;
- return '<details class="meteo-contributor-pilot" style="margin-top:8px"><summary style="cursor:pointer">'+escape(c.label)+'</summary><p>'+escape(c.insight)+'</p><small>'+escape(c.note)+'</small><p><a href="'+WEATHER_ACADEMY_URL+'" target="_blank" rel="noopener noreferrer">'+escape(c.link)+'</a></p></details>';
+export function meteoContributorHtml(language, escape=String, {full=false}={}) {
+ const lang=String(language||'en').split('-')[0], c=text[lang]||text.en, l=labels[lang]||labels.en;
+ const image = (url,style,alt) => '<img loading="lazy" referrerpolicy="no-referrer" src="'+escape(url)+'" alt="'+escape(alt)+'" style="'+style+'">';
+ const valid=latest.validUntil && Number.isFinite(Date.parse(latest.validUntil));
+ const expired=valid && Date.parse(latest.validUntil)<Date.now();
+ const watch=videoId?'https://www.youtube.com/watch?v='+videoId+'&hl='+encodeURIComponent(lang):null;
+ const heading=latest.title?.[lang]||latest.title?.en||l[1];
+ const body='<div style="overflow:hidden;border:1px solid #7dd3fc66;border-radius:12px;margin:8px 0;padding:10px">'+(full?image(publication.bannerUrl,'display:block;width:100%;height:auto;border-radius:8px','Weather Academy banner'):'')+'<div style="display:flex;gap:10px;align-items:center;margin:10px 0">'+image(publication.logoUrl,'width:48px;height:48px;object-fit:contain;border-radius:8px','Weather Academy logo')+'<div><strong>Weather Academy</strong><br><small>'+escape(l[0])+'</small></div></div><p><strong>'+escape(heading)+'</strong></p>'+(watch?'<a href="'+escape(watch)+'" target="_blank" rel="noopener noreferrer">'+image('https://i.ytimg.com/vi/'+videoId+'/hqdefault.jpg','width:100%;max-width:480px;border-radius:8px',heading)+'<br>'+escape(l[3])+'</a>':'')+(latest.publishedAt?'<p><small>'+escape(latest.publishedAt)+'</small></p>':'')+(latest.summary?.[lang]||latest.summary?.en?'<p>'+escape(latest.summary[lang]||latest.summary.en)+'</p>':'')+(videoId?'<p><small>'+escape(valid?(expired?'Expired / Expiré · ':'')+latest.validUntil:l[4])+'</small></p>':'')+'<p><a href="'+escape(postUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(l[2])+' ↗</a></p><small>'+escape(l[5])+'</small><p>'+escape(c.insight)+'</p></div>';
+ return '<details class="meteo-contributor-pilot" style="margin-top:8px"'+(full?' open':'')+'><summary style="cursor:pointer">'+escape(c.label)+'</summary>'+body+'</details>';
 }

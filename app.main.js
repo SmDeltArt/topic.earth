@@ -1,4 +1,4 @@
-import { WEATHER_ACADEMY_TOPICS } from './data/weather-academy-topics.mjs?v=pilot-20261130';
+import { WEATHER_ACADEMY_TOPICS } from './data/weather-academy-topics.mjs?v=branding-20261130';
 import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=regional-wind-20261022';
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
 import { ATLANTIC_STORM_TOPICS } from './data/atlantic-storm-topics.mjs?v=atlantic-20261127';
@@ -15,7 +15,7 @@ import { TopicStoryMedia } from './lib/topic-story-media.mjs?v=story-media-20261
 import { GlobeRenderer } from './lib/globe.js?v=regression-textures-20261103';
 import {PlanetaryBoundariesOverlay} from './lib/planetary-boundaries-overlay.mjs';
 import { AppAccess } from './lib/capabilities.js?v=local-admin-20261016';
-import { LAYERS } from './data/layers.js?v=weather-academy-20261130';
+import { LAYERS } from './data/layers.js?v=weather-academy-branding-20261130';
 import { METEO_CLOUD_LAYER_ID, METEO_REALTIME_LAYER_ID, fetchMeteoAtPoint, fetchRealtimeMeteoSnapshot } from './lib/meteo-realtime.js?v=weather-terrain-20261015';
 import { CLIMATE_LAYER_ID, fetchClimateIndicatorSnapshot } from './lib/climate-indicators.js?v=noaa-auto-20261127';
 import { REGIONAL_AMBASSADOR_TOPICS } from './data/regional-ambassador-topics.js?v=local-colour-picker-20261012';
@@ -27,9 +27,9 @@ import { CARBON_HISTORY_TOPICS } from './data/carbon-history-topics.js?v=topic-e
 import { fetchGoodInitiativesSnapshot } from './lib/good-initiatives.js?v=topic-earth-good-initiatives-watch-20260601';
 import { COUNTRY_METADATA, getCountryFromCoordinates } from './data/countries.js';
 import { TopBar } from './components/TopBar.js?v=firefox-webgl-fallback-20261022';
-import { RegionalMap } from './components/RegionalMap.js?v=weather-academy-20261130';
+import { RegionalMap } from './components/RegionalMap.js?v=weather-academy-branding-20261130';
 import { LayerPanel } from './components/LayerPanel.js?v=publication-order-20261130';
-import { DetailPanel } from './components/DetailPanel.js?v=weather-academy-20261130';
+import { DetailPanel } from './components/DetailPanel.js?v=weather-academy-branding-20261130';
 import { LocalStorage } from './lib/storage.js?v=reading-save-20261004';
 import { Settings } from './lib/settings.js?v=local-colour-picker-20261012';
 import { LanguageManager } from './lib/language.js?v=topic-earth-meteo-draft-20260531';
