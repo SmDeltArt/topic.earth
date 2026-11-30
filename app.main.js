@@ -2,6 +2,7 @@ import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=re
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
 import { ATLANTIC_STORM_TOPICS } from './data/atlantic-storm-topics.mjs?v=atlantic-20261127';
 import { LIMIT_WEEKLY_TOPICS } from './data/limit-weekly-topics.mjs?v=archive-link-20261127';
+import { UN_COMMUN_ACCORD_TOPICS } from './data/un-commun-accord-topics.mjs?v=20261130';
 import { EL_NINO_TOPICS } from './data/el-nino-topic.mjs?v=topic-proxy-bridge-20261013';
 import { PLANETARY_BOUNDARIES_TOPICS } from './data/planetary-boundaries-topic.mjs?v=planetary-20261103';
 import { BIODIVERSITY_TOPICS } from './data/biodiversity-topics.mjs?v=biodiversity-20261021';
@@ -152,7 +153,7 @@ class TopicEarthApp {
         .filter(Boolean)
         .map(point => [String(point.id), point])
     );
-    const basePoints = [...LIMIT_WEEKLY_TOPICS, ...ATLANTIC_STORM_TOPICS, ...EL_NINO_TOPICS, ...PLANETARY_BOUNDARIES_TOPICS, ...BIODIVERSITY_TOPICS, ...MOCK_POINTS, ...REGIONAL_AMBASSADOR_TOPICS, ...SPACE_TOPICS, ...CARBON_HISTORY_TOPICS, ...FEVER_TOPICS, ...TIPPING_POINT_TOPICS];
+    const basePoints = [...UN_COMMUN_ACCORD_TOPICS, ...LIMIT_WEEKLY_TOPICS, ...ATLANTIC_STORM_TOPICS, ...EL_NINO_TOPICS, ...PLANETARY_BOUNDARIES_TOPICS, ...BIODIVERSITY_TOPICS, ...MOCK_POINTS, ...REGIONAL_AMBASSADOR_TOPICS, ...SPACE_TOPICS, ...CARBON_HISTORY_TOPICS, ...FEVER_TOPICS, ...TIPPING_POINT_TOPICS];
 
     const mergedBasePoints = basePoints.map(point => {
       const customPoint = customPointById.get(String(point.id));
