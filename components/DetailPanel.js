@@ -1,3 +1,4 @@
+import { topicShareUrl } from '../lib/topic-router.mjs?v=20261201';
 import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=featured-20261130';
 import { unCommunAccordLinks } from '../data/un-commun-accord-topics.mjs?v=library-20261130';
 import { TopicStoryMedia } from '../lib/topic-story-media.mjs?v=story-media-20261013';
@@ -714,6 +715,12 @@ export class DetailPanel {
         this.toggleAMOCOverlay();
       } else if (action === 'toggle-detail-compact') {
         this.toggleCompactMode();
+      } else if (action === 'share-public-topic') {
+        const url=topicShareUrl(this.currentPoint);
+        if(url) {
+          if(navigator.clipboard?.writeText) navigator.clipboard.writeText(url).then(()=>{target.textContent='✓';}).catch(()=>window.prompt('Copy topic link',url));
+          else window.prompt('Copy topic link',url);
+        }
       } else if (action === 'navigate-topic') {
         this.navigateTopic(target.dataset.direction || 'next');
       } else if (action === 'jump-to-year') {
@@ -3293,6 +3300,7 @@ Keep response concise (3-4 sentences).`;
           ${layer.icon} ${layer.name}
         </div>
         <h2 class="detail-title">${this.escapeHtml(this.getDetailTitle(point))}</h2>
+        ${topicShareUrl(point) ? `<button type="button" class="btn-media-action" data-action="share-public-topic" title="${this.escapeHtml(({fr:'Copier le lien',nl:'Link kopiëren',de:'Link kopieren'})[this.getCurrentLanguage().split('-')[0]]||'Copy topic link')}" aria-label="${this.escapeHtml(({fr:'Copier le lien',nl:'Link kopiëren',de:'Link kopieren'})[this.getCurrentLanguage().split('-')[0]]||'Copy topic link')}">🔗</button>` : ''}
         ${['limit-weekly-earth-news','limit-weekly-archive'].includes(point.id) ? `<button type="button" class="btn-secondary" data-action="open-limit-companion">${point.id === 'limit-weekly-earth-news' ? (this.getCurrentLanguage().startsWith('fr') ? '📚 Archives LIMIT' : '📚 LIMIT archives') : (this.getCurrentLanguage().startsWith('fr') ? '🌍 À la une' : '🌍 Latest edition')}</button>` : ''}
         ${point.linkedWorldTopicId === 'earth_thwaites_doomsday_glacier' ? `<button class="btn-secondary" data-action="open-thwaites-topic">${this.escapeHtml(this.t('fever.thwaitesLink'))}</button>` : ''}
         <div class="detail-meta">

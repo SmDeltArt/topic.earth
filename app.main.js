@@ -1,3 +1,4 @@
+import { parseTopicLink, publicTopic, chooseTopicMode } from './lib/topic-router.mjs?v=20261201';
 import { WEATHER_ACADEMY_TOPICS } from './data/weather-academy-topics.mjs?v=featured-20261130';
 import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=regional-wind-20261022';
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
@@ -29,7 +30,7 @@ import { COUNTRY_METADATA, getCountryFromCoordinates } from './data/countries.js
 import { TopBar } from './components/TopBar.js?v=firefox-webgl-fallback-20261022';
 import { RegionalMap } from './components/RegionalMap.js?v=weather-academy-featured-20261130';
 import { LayerPanel } from './components/LayerPanel.js?v=layer-activity-20261201';
-import { DetailPanel } from './components/DetailPanel.js?v=caption-hint-20261130';
+import { DetailPanel } from './components/DetailPanel.js?v=topic-links-20261201';
 import { LocalStorage } from './lib/storage.js?v=reading-save-20261004';
 import { Settings } from './lib/settings.js?v=local-colour-picker-20261012';
 import { LanguageManager } from './lib/language.js?v=topic-earth-meteo-draft-20260531';
@@ -260,7 +261,9 @@ class TopicEarthApp {
     this.checkDailyUpdate();
 
     const requestedMode = new URLSearchParams(window.location.search).get('mode');
-    if (this.webglUnavailable) {
+    if (this.openSharedTopic()) {
+      // The shared topic selected its supported mode.
+    } else if (this.webglUnavailable) {
       this.switchLayerFilter('regional', { force: true });
     } else if (['main', 'regional', 'space', 'fever'].includes(requestedMode)) {
       this.switchLayerFilter(requestedMode);
@@ -270,6 +273,33 @@ class TopicEarthApp {
     this.hideLoadingScreen();
 
     this.initTutorialGuide();
+  }
+
+  openSharedTopic() {
+    const route=parseTopicLink(window.location.href);
+    if(!route) return false;
+    const point=this.allPoints.find(item=>String(item.id)===route.id && publicTopic(item));
+    if(!point) return false;
+    const modes=['main','regional','space','fever'].filter(mode=>this.isTopicVisibleInFilter(point,mode));
+    const radius=Settings.get().regionalRadiusKm||0;
+    const relevant=!this.regionalContext || !radius || this.getLayerById(point.category)?.ignoreRegionalRadius || RegionalLocationManager.distance(point,this.regionalContext)<=radius;
+    const mode=chooseTopicMode(modes,route.mode,{regionalRelevant:relevant,webglUnavailable:this.webglUnavailable});
+    if(!mode) return false;
+    this.openingSharedTopic=true;
+    try {
+      this.switchLayerFilter(mode,{force:true});
+      this.layerPanel?.setLayerActive?.(point.category,true);
+      this.layerPanel?.updateData?.(this.allLayers,this.allPoints);
+      this.updateMarkersByFilter(mode);
+      if(mode==='regional') {
+        this.cancelRegionalLayerPreview();
+        this.refreshRegionalMap(true);
+        this.focusRegionalTopic(point,{openDetail:true});
+      } else {
+        this.showPointDetail(point);
+      }
+    } finally { this.openingSharedTopic=false; }
+    return true;
   }
 
   getCurrentUiLanguage(settings = Settings.get()) {
@@ -1206,7 +1236,7 @@ class TopicEarthApp {
     }
 
     this.applyRegionalLayerPreview(['ambassadors'], 'ambassadors');
-    this.maybeAutoLocateRegionalMode();
+    if (!this.openingSharedTopic) this.maybeAutoLocateRegionalMode();
     document.body.classList.add('regional-mode');
     window.dispatchEvent(new CustomEvent('viewModeChanged', { detail: { mode: 'regional-map' } }));
   }

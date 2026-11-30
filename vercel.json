@@ -22,6 +22,38 @@
     {
       "source": "/mcp",
       "destination": "/api/mcp"
+    },
+    {
+      "source": "/un-commun-accord",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/weather-academy",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/limit-weekly",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/main/:slug([A-Za-z0-9_-]+)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/regional/:slug([A-Za-z0-9_-]+)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/space/:slug([A-Za-z0-9_-]+)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/fever/:slug([A-Za-z0-9_-]+)",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/topic/:slug([A-Za-z0-9_-]+)",
+      "destination": "/index.html"
     }
   ],
   "functions": {
