@@ -14,7 +14,7 @@ import { TopicStoryMedia } from './lib/topic-story-media.mjs?v=story-media-20261
 import { GlobeRenderer } from './lib/globe.js?v=regression-textures-20261103';
 import {PlanetaryBoundariesOverlay} from './lib/planetary-boundaries-overlay.mjs';
 import { AppAccess } from './lib/capabilities.js?v=local-admin-20261016';
-import { LAYERS } from './data/layers.js?v=limit-archive-20261127';
+import { LAYERS } from './data/layers.js?v=publication-order-20261130';
 import { METEO_CLOUD_LAYER_ID, METEO_REALTIME_LAYER_ID, fetchMeteoAtPoint, fetchRealtimeMeteoSnapshot } from './lib/meteo-realtime.js?v=weather-terrain-20261015';
 import { CLIMATE_LAYER_ID, fetchClimateIndicatorSnapshot } from './lib/climate-indicators.js?v=noaa-auto-20261127';
 import { REGIONAL_AMBASSADOR_TOPICS } from './data/regional-ambassador-topics.js?v=local-colour-picker-20261012';
@@ -27,7 +27,7 @@ import { fetchGoodInitiativesSnapshot } from './lib/good-initiatives.js?v=topic-
 import { COUNTRY_METADATA, getCountryFromCoordinates } from './data/countries.js';
 import { TopBar } from './components/TopBar.js?v=firefox-webgl-fallback-20261022';
 import { RegionalMap } from './components/RegionalMap.js?v=metres-20261016';
-import { LayerPanel } from './components/LayerPanel.js?v=regression-textures-20261103';
+import { LayerPanel } from './components/LayerPanel.js?v=publication-order-20261130';
 import { DetailPanel } from './components/DetailPanel.js?v=uca-library-20261130';
 import { LocalStorage } from './lib/storage.js?v=reading-save-20261004';
 import { Settings } from './lib/settings.js?v=local-colour-picker-20261012';
@@ -2697,13 +2697,13 @@ class TopicEarthApp {
       if (!AppAccess.isAdminMode()) return;
       const topics = event.detail.topics;
       const existing = new Set(this.customPoints.map(topic => String(topic.id)));
-      const additions = topics.filter(topic => !existing.has(String(topic.id)));
+      const additions = topics.filter(topic => !existing.has(String(topic.id))).map(topic => ({ ...topic, createdAt: topic.createdAt || new Date().toISOString() }));
       const points = [...this.customPoints, ...additions];
       const layers = [...this.customLayers];
       for (const topic of additions) {
         if (![...LAYERS, ...layers].some(layer => layer.id === topic.category)) {
           const mode = topic.regionalState || topic.regionalScope ? 'regional' : topic.isPlanet ? 'space' : topic.isFeverWarning || topic.isTippingPoint || topic.isAMOC ? 'fever' : 'main';
-          layers.push({ id: topic.category, name: topic.category, icon: 'ðŸ“¥', color: '#00d4ff', enabled: false, modeTabs: [mode] });
+          layers.push({ id: topic.category, name: topic.category, icon: 'ðŸ“¥', color: '#00d4ff', enabled: false, modeTabs: [mode], createdAt: new Date().toISOString() });
         }
       }
       const status = this.detailPanel.container.querySelector('#admin-topic-export-status');
@@ -3674,7 +3674,7 @@ class TopicEarthApp {
       return;
     }
 
-    this.customLayers.push(layer);
+    this.customLayers.push({ ...layer, createdAt: layer.createdAt || new Date().toISOString() });
     LocalStorage.saveCustomLayers(this.customLayers);
     this.rebuildAllLayers();
     
@@ -3703,6 +3703,7 @@ class TopicEarthApp {
       return;
     }
 
+    topic = { ...topic, createdAt: topic.createdAt || new Date().toISOString() };
     this.customPoints.push(topic);
     this.persistCustomPoints('the new topic');
     this.rebuildAllPoints();
@@ -3812,6 +3813,9 @@ class TopicEarthApp {
       console.warn('[Topic Update] Blocked update outside admin mode:', topic?.id || topic?.title || 'unknown topic');
       return;
     }
+
+    const previous = this.allPoints.find(point => String(point.id) === String(topic.id));
+    if (previous?.createdAt) topic = { ...topic, createdAt: previous.createdAt };
 
     // Check if it's a tipping point topic
     if (topic.isTippingPoint && topic.boundary) {

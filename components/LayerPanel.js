@@ -4,6 +4,7 @@
  */
 import { RegionalLocationManager } from '../lib/regional-location.mjs';
 import { LocalWorkspace } from '../lib/local-workspace.mjs';
+import { newestFirst, editorialTopicOrder } from '../lib/publication-order.mjs';
 import { Settings } from '../lib/settings.js?v=world-regional-location-20261012';
 import { AppAccess } from '../lib/capabilities.js?v=local-admin-20261016';
 import { LanguageManager } from '../lib/language.js?v=topic-earth-tab-layers-20260507';
@@ -198,7 +199,7 @@ export class LayerPanel {
   getFilteredLayers() {
     const topLevelLayers = this.layers.filter(layer => !layer.parentLayerId);
     const layers = topLevelLayers.filter(layer => this.layerBelongsToFilter(layer, this.layerFilter));
-    if (this.layerFilter !== 'regional' || !this.regionalContext) return layers;
+    if (this.layerFilter !== 'regional' || !this.regionalContext) return LocalWorkspace.sort(this.layerFilter === 'main' ? newestFirst(layers) : layers, 'layers');
     const nearest = layer => Math.min(...this.points.filter(point => point.category === layer.id).map(point => RegionalLocationManager.distance(point, this.regionalContext)));
     return LocalWorkspace.sort(layers.sort((a, b) => {
       if (a.id === 'ambassadors' || b.id === 'ambassadors') return Number(b.id === 'ambassadors') - Number(a.id === 'ambassadors');
@@ -451,7 +452,8 @@ export class LayerPanel {
       }
       if (layer.id !== 'space') {
         const previewLimit = Number(layer.previewLimit);
-        layerNews = layerNews.slice(0, Number.isFinite(previewLimit) && previewLimit > 0 ? previewLimit : 5);
+        if (this.layerFilter === 'main') layerNews = editorialTopicOrder(layerNews, layer);
+        layerNews = LocalWorkspace.sort(layerNews, 'topics').slice(0, Number.isFinite(previewLimit) && previewLimit > 0 ? previewLimit : 5);
       }
     }
 
@@ -756,7 +758,7 @@ export class LayerPanel {
         const item = kind === 'layers' ? this.layers.find(layer => String(layer.id) === itemId) : this.findPointById(itemId);
         if (!item) return;
         const siblings = kind === 'layers'
-          ? LocalWorkspace.sort(this.layers.filter(layer => (layer.parentLayerId || '') === (item.parentLayerId || '') && this.layerBelongsToFilter(layer, this.layerFilter)), 'layers')
+          ? (item.parentLayerId ? this.getChildLayers(this.getLayerById(item.parentLayerId)).filter(layer => this.layerBelongsToFilter(layer, this.layerFilter)) : this.getFilteredLayers())
           : this.getLayerNews(this.layers.find(layer => layer.id === item.category) || { id: item.category });
         this.callbacks.onWorkspaceItem?.({ kind, item, operation, siblings });
         break;
@@ -1186,7 +1188,8 @@ export class LayerPanel {
   }
 
   getChildLayers(layer) {
-    return this.layers.filter(candidate => candidate.parentLayerId === layer.id);
+    const children = this.layers.filter(candidate => candidate.parentLayerId === layer.id);
+    return LocalWorkspace.sort(this.layerFilter === 'main' ? newestFirst(children) : children, 'layers');
   }
 
   getDescendantLeafLayers(layer) {
