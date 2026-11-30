@@ -1,4 +1,5 @@
 export const LAYERS = [
+  { id:'weather-academy', name:'Weather Academy · Meteo Insights (pilot)', icon:'🌦️', color:'#7dd3fc', enabled:true, modeTabs:['main','regional'], publishedAt:'2026-11-30', defaultExpanded:true, ignoreRegionalRadius:true },
   { id:'limit-weekly', publishedAt:'2026-11-27', name:'LIMIT · Weekly Earth News', icon:'🌍', color:'#36a596', enabled:true, modeTabs:['main'], defaultExpanded:true, previewLimit:2, topicOrderField:'limitTopicOrder' },
   { id:'planetary-boundaries', publishedAt:'2026-11-03', name:'Planetary Boundaries · Earth Health Monitor · COP21–COP31', icon:'🌍', color:'#86d7c5', enabled:true, modeTabs:['main'], defaultExpanded:true, previewLimit:2, topicOrderField:'planetaryTopicOrder' },
   {id:'bike-tools',name:'Bike Ways',modeTabs:['regional'],isGroup:true,icon:'🚲',color:'#66bb6a',enabled:true,defaultExpanded:true},

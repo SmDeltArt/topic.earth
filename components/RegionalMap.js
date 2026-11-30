@@ -1,3 +1,4 @@
+import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=pilot-20261130';
 import {weatherSymbolSvg,weatherPreviewHtml} from '../lib/weather-visuals.mjs?v=weather-terrain-20261015';
 import {meteoMetricLines} from '../lib/meteo-realtime.js?v=weather-terrain-20261015';
 import {TerrainMeasureManager,elevationLabel,segmentSlope} from '../lib/terrain-measure.mjs?v=metres-20261016';
@@ -353,6 +354,7 @@ export class RegionalMap {
           <span>${this.escapeHtml(this.getMeteoSurfaceStateLabel(cloudSurfaceActive, warningSurfaceActive))}</span>
         </div>
         <small>${this.escapeHtml(primary.isAutoMeteoEvent ? (primary.summary || '') : this.getMeteoTooltipLine(primary))}</small>
+        ${meteoContributorHtml(this.getCurrentLanguage(), value => this.escapeHtml(value))}
       </div>
     `;
   }
