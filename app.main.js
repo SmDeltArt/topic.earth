@@ -2,7 +2,7 @@ import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=re
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
 import { ATLANTIC_STORM_TOPICS } from './data/atlantic-storm-topics.mjs?v=atlantic-20261127';
 import { LIMIT_WEEKLY_TOPICS } from './data/limit-weekly-topics.mjs?v=archive-link-20261127';
-import { UN_COMMUN_ACCORD_TOPICS } from './data/un-commun-accord-topics.mjs?v=20261130';
+import { UN_COMMUN_ACCORD_TOPICS } from './data/un-commun-accord-topics.mjs?v=library-20261130';
 import { EL_NINO_TOPICS } from './data/el-nino-topic.mjs?v=topic-proxy-bridge-20261013';
 import { PLANETARY_BOUNDARIES_TOPICS } from './data/planetary-boundaries-topic.mjs?v=planetary-20261103';
 import { BIODIVERSITY_TOPICS } from './data/biodiversity-topics.mjs?v=biodiversity-20261021';
@@ -28,7 +28,7 @@ import { COUNTRY_METADATA, getCountryFromCoordinates } from './data/countries.js
 import { TopBar } from './components/TopBar.js?v=firefox-webgl-fallback-20261022';
 import { RegionalMap } from './components/RegionalMap.js?v=metres-20261016';
 import { LayerPanel } from './components/LayerPanel.js?v=regression-textures-20261103';
-import { DetailPanel } from './components/DetailPanel.js?v=limit-link-brand-20261127';
+import { DetailPanel } from './components/DetailPanel.js?v=uca-library-20261130';
 import { LocalStorage } from './lib/storage.js?v=reading-save-20261004';
 import { Settings } from './lib/settings.js?v=local-colour-picker-20261012';
 import { LanguageManager } from './lib/language.js?v=topic-earth-meteo-draft-20260531';

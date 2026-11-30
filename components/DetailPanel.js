@@ -1,3 +1,4 @@
+import { unCommunAccordLinks } from '../data/un-commun-accord-topics.mjs?v=library-20261130';
 import { TopicStoryMedia } from '../lib/topic-story-media.mjs?v=story-media-20261013';
 import { scanZipContents } from '../lib/zip-content-scan.mjs?v=story-media-20261013';
 import { RegionalLocationManager } from '../lib/regional-location.mjs';
@@ -3282,6 +3283,7 @@ Keep response concise (3-4 sentences).`;
       ? `<div class="insight-content">${point.insight}</div>`
       : `<div class="section-content compact">${point.insight || 'No analysis available.'}</div>`;
     const topicStoryHtml = this.renderTopicStoryBadge(point.topicStory);
+    const initiativeLinks = point.id === 'un-commun-accord-france' ? unCommunAccordLinks(this.getCurrentLanguage()) : '';
 
     content.innerHTML = `
       ${point.category === 'tropical-cyclones' ? `<div class="topic-story-actions"><button type="button" class="btn-media-action" data-action="open-cyclone-enso">🌍 El Niño 2026–2027</button><button type="button" class="btn-media-action" data-action="refresh-cyclones">↻ ${this.getCurrentLanguage().startsWith('fr') ? 'Actualiser les cyclones' : 'Refresh cyclone data'}</button></div>` : ''}
@@ -3302,6 +3304,7 @@ Keep response concise (3-4 sentences).`;
       ${carbonHistoryBannerHtml}
       ${mediaHtml}
       ${topicStoryHtml}
+      ${initiativeLinks}
 
       <div class="detail-section">
         <div class="section-label">Summary</div>
