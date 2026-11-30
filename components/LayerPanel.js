@@ -4,7 +4,7 @@
  */
 import { RegionalLocationManager } from '../lib/regional-location.mjs';
 import { LocalWorkspace } from '../lib/local-workspace.mjs';
-import { newestFirst, editorialTopicOrder } from '../lib/publication-order.mjs';
+import { newestActiveLayers, editorialTopicOrder } from '../lib/publication-order.mjs?v=layer-activity-20261201';
 import { Settings } from '../lib/settings.js?v=world-regional-location-20261012';
 import { AppAccess } from '../lib/capabilities.js?v=local-admin-20261016';
 import { LanguageManager } from '../lib/language.js?v=topic-earth-tab-layers-20260507';
@@ -199,7 +199,7 @@ export class LayerPanel {
   getFilteredLayers() {
     const topLevelLayers = this.layers.filter(layer => !layer.parentLayerId);
     const layers = topLevelLayers.filter(layer => this.layerBelongsToFilter(layer, this.layerFilter));
-    if (this.layerFilter !== 'regional' || !this.regionalContext) return LocalWorkspace.sort(this.layerFilter === 'main' ? newestFirst(layers) : layers, 'layers');
+    if (this.layerFilter !== 'regional' || !this.regionalContext) return LocalWorkspace.sort(this.layerFilter === 'main' ? newestActiveLayers(layers, this.points) : layers, 'layers');
     const nearest = layer => Math.min(...this.points.filter(point => point.category === layer.id).map(point => RegionalLocationManager.distance(point, this.regionalContext)));
     return LocalWorkspace.sort(layers.sort((a, b) => {
       if (a.id === 'ambassadors' || b.id === 'ambassadors') return Number(b.id === 'ambassadors') - Number(a.id === 'ambassadors');
@@ -1189,7 +1189,7 @@ export class LayerPanel {
 
   getChildLayers(layer) {
     const children = this.layers.filter(candidate => candidate.parentLayerId === layer.id);
-    return LocalWorkspace.sort(this.layerFilter === 'main' ? newestFirst(children) : children, 'layers');
+    return LocalWorkspace.sort(this.layerFilter === 'main' ? newestActiveLayers(children, this.points) : children, 'layers');
   }
 
   getDescendantLeafLayers(layer) {
