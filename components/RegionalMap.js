@@ -1,4 +1,4 @@
-import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=branding-20261130';
+import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=featured-20261130';
 import {weatherSymbolSvg,weatherPreviewHtml} from '../lib/weather-visuals.mjs?v=weather-terrain-20261015';
 import {meteoMetricLines} from '../lib/meteo-realtime.js?v=weather-terrain-20261015';
 import {TerrainMeasureManager,elevationLabel,segmentSlope} from '../lib/terrain-measure.mjs?v=metres-20261016';
