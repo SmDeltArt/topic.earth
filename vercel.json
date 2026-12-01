@@ -54,6 +54,10 @@
     {
       "source": "/topic/:slug([A-Za-z0-9_-]+)",
       "destination": "/index.html"
+    },
+    {
+      "source": "/carbon-history",
+      "destination": "/index.html"
     }
   ],
   "functions": {

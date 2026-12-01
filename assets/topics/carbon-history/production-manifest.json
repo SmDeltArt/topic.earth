@@ -1,0 +1,809 @@
+{
+  "version": 1,
+  "image": {
+    "landscape": [
+      1200,
+      630
+    ],
+    "square": [
+      512,
+      512
+    ],
+    "format": "webp",
+    "attribution": "AI-generated educational illustration · topic.earth",
+    "embeddedText": false
+  },
+  "audio": {
+    "provider": "ElevenLabs (planned)",
+    "autoplay": false,
+    "musicOptional": true,
+    "voiceAndMusicSeparate": true,
+    "credentials": "Never store keys or private voice IDs in public repository"
+  },
+  "topics": [
+    {
+      "id": "carbon-history-tyndall-1859",
+      "stage": "existing",
+      "imageBrief": "Victorian laboratory heat absorption experiment, radiant heat source, gas tube and detector",
+      "preserveEvidence": true,
+      "number": 1,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-tyndall-1859/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-tyndall-1859/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-drake-well-1859",
+      "stage": "existing",
+      "imageBrief": "Historic Drake Well wooden derrick and early petroleum extraction",
+      "preserveEvidence": true,
+      "number": 2,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-drake-well-1859/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-drake-well-1859/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-arrhenius-1896",
+      "stage": "existing",
+      "imageBrief": "Early climate physics, scientist's calculation notebook and atmospheric infrared concept",
+      "preserveEvidence": true,
+      "number": 3,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-arrhenius-1896/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-arrhenius-1896/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-callendar-1938",
+      "stage": "existing",
+      "imageBrief": "1930s industrial landscape and comparison of historical temperature records",
+      "preserveEvidence": true,
+      "number": 4,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-callendar-1938/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-callendar-1938/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-keeling-curve-1958",
+      "stage": "existing",
+      "imageBrief": "Mauna Loa atmospheric sampling and seasonal carbon dioxide cycle",
+      "preserveEvidence": true,
+      "number": 5,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-keeling-curve-1958/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-keeling-curve-1958/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-santa-barbara-1969",
+      "stage": "existing",
+      "imageBrief": "Offshore drilling pollution reaching California coastal habitat",
+      "preserveEvidence": true,
+      "number": 6,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-santa-barbara-1969/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-santa-barbara-1969/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-ipcc-1988",
+      "stage": "existing",
+      "imageBrief": "International scientists reviewing climate evidence and measurements",
+      "preserveEvidence": true,
+      "number": 7,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-ipcc-1988/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-ipcc-1988/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-exxon-valdez-1989",
+      "stage": "existing",
+      "imageBrief": "Alaskan coastal ecosystem and oil spill cleanup",
+      "preserveEvidence": true,
+      "number": 8,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-exxon-valdez-1989/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-exxon-valdez-1989/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-unfccc-1992",
+      "stage": "existing",
+      "imageBrief": "Rio Earth Summit international environmental cooperation",
+      "preserveEvidence": true,
+      "number": 9,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-unfccc-1992/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-unfccc-1992/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-kyoto-1997",
+      "stage": "existing",
+      "imageBrief": "Kyoto climate treaty negotiations",
+      "preserveEvidence": true,
+      "number": 10,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-kyoto-1997/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-kyoto-1997/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-deepwater-horizon-2010",
+      "stage": "existing",
+      "imageBrief": "Offshore oil pollution and marine ecosystem restoration",
+      "preserveEvidence": true,
+      "number": 11,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-deepwater-horizon-2010/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-deepwater-horizon-2010/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-carbon-majors-2013",
+      "stage": "existing",
+      "imageBrief": "Fossil fuel and cement production supply chain, producer attribution concept",
+      "preserveEvidence": true,
+      "number": 12,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-carbon-majors-2013/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-carbon-majors-2013/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-paris-agreement-2015",
+      "stage": "existing",
+      "imageBrief": "Paris climate agreement international cooperation",
+      "preserveEvidence": true,
+      "number": 13,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-paris-agreement-2015/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-paris-agreement-2015/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-exxonmobil-projections-2023",
+      "stage": "existing",
+      "imageBrief": "Archival climate projections and scientific records, no fabricated chart data",
+      "preserveEvidence": true,
+      "number": 14,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-exxonmobil-projections-2023/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-exxonmobil-projections-2023/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-carbon-majors-2024",
+      "stage": "existing",
+      "imageBrief": "Research database linking historic fossil production and emissions",
+      "preserveEvidence": true,
+      "number": 15,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-carbon-majors-2024/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-carbon-majors-2024/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-hormuz-pump-prices-2026",
+      "stage": "existing",
+      "imageBrief": "Oil shipping chokepoint and European fuel station, no fabricated price labels",
+      "preserveEvidence": true,
+      "number": 16,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-hormuz-pump-prices-2026/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-hormuz-pump-prices-2026/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-preindustrial-carbon-cycle",
+      "title": "Pre-industrial carbon cycle",
+      "track": "science-understanding",
+      "stage": "editorial-draft",
+      "imageBrief": "Atmosphere, forest, soil, river and ocean carbon exchange; text-free arrows, no invented numerical values",
+      "preserveEvidence": true,
+      "number": 17,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-preindustrial-carbon-cycle/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-preindustrial-carbon-cycle/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-industrial-revolution",
+      "title": "Industrial Revolution",
+      "track": "fossil-carbon-system",
+      "stage": "editorial-draft",
+      "imageBrief": "Coal mines, steam engines and early industrial city",
+      "preserveEvidence": true,
+      "number": 18,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-industrial-revolution/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-industrial-revolution/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-great-acceleration",
+      "title": "Great Acceleration",
+      "track": "fossil-carbon-system",
+      "stage": "editorial-draft",
+      "imageBrief": "Postwar mass production, roads, urban growth and consumption",
+      "preserveEvidence": true,
+      "number": 19,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-great-acceleration/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-great-acceleration/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-russia-ukraine-energy",
+      "title": "Russia–Ukraine energy crisis",
+      "track": "energy-geopolitics",
+      "stage": "editorial-draft",
+      "imageBrief": "Energy trade networks and alternative supply routes, conceptual not a current map",
+      "preserveEvidence": true,
+      "number": 20,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-russia-ukraine-energy/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-russia-ukraine-energy/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-hormuz-recovery",
+      "title": "Hormuz recovery and energy security",
+      "track": "energy-geopolitics",
+      "stage": "editorial-draft",
+      "imageBrief": "Oil tankers in a strategic maritime passage, no claim of current traffic levels",
+      "preserveEvidence": true,
+      "number": 21,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-hormuz-recovery/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-hormuz-recovery/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-cop31",
+      "title": "COP31 and energy transition",
+      "track": "policy-and-accountability",
+      "stage": "editorial-draft",
+      "imageBrief": "Climate negotiation room with energy infrastructure contrasts, no invented outcome",
+      "preserveEvidence": true,
+      "number": 22,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-cop31/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-cop31/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-global-energy-transition",
+      "title": "Global energy transition",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Fossil generation alongside solar, wind and grid infrastructure",
+      "preserveEvidence": true,
+      "number": 23,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-global-energy-transition/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-global-energy-transition/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-tandem-solar",
+      "title": "Perovskite–silicon tandem solar",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Pedagogical cutaway of layered tandem photovoltaic cell absorbing light",
+      "preserveEvidence": true,
+      "number": 24,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-tandem-solar/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-tandem-solar/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-bifacial-solar",
+      "title": "Bifacial solar panels",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Front and rear light collection with reflected sunlight from ground",
+      "preserveEvidence": true,
+      "number": 25,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-bifacial-solar/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-bifacial-solar/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-floating-wind",
+      "title": "Floating offshore wind",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Floating wind turbine platform with mooring lines and subsea cable",
+      "preserveEvidence": true,
+      "number": 26,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-floating-wind/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-floating-wind/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-tidal-energy",
+      "title": "Tidal stream energy",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Underwater tidal turbine, bidirectional current concept, marine ecosystem",
+      "preserveEvidence": true,
+      "number": 27,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-tidal-energy/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-tidal-energy/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-river-current",
+      "title": "River-current energy",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Hydrokinetic turbine in flowing river without large dam",
+      "preserveEvidence": true,
+      "number": 28,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-river-current/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-river-current/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-wave-energy",
+      "title": "Wave energy",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Oscillating wave energy converter and generator concept",
+      "preserveEvidence": true,
+      "number": 29,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-wave-energy/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-wave-energy/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-pumped-hydro",
+      "title": "Pumped hydro storage",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Upper and lower reservoir connected by reversible pump turbine",
+      "preserveEvidence": true,
+      "number": 30,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-pumped-hydro/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-pumped-hydro/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-battery-storage",
+      "title": "Battery storage",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Grid battery installation balancing renewable electricity",
+      "preserveEvidence": true,
+      "number": 31,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-battery-storage/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-battery-storage/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-geothermal",
+      "title": "Geothermal energy",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Subsurface heat and production/reinjection well concept",
+      "preserveEvidence": true,
+      "number": 32,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-geothermal/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-geothermal/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-energy-independence",
+      "title": "Energy resilience and independence",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Integrated diverse renewable grid with storage and communities",
+      "preserveEvidence": true,
+      "number": 33,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-energy-independence/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-energy-independence/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    },
+    {
+      "id": "carbon-history-ai-energy-responsibility",
+      "title": "AI, energy, knowledge and responsibility",
+      "track": "energy-transition",
+      "stage": "editorial-draft",
+      "imageBrief": "Data center electricity and cooling alongside scientific climate research and human oversight",
+      "preserveEvidence": true,
+      "number": 34,
+      "media": {
+        "status": "pending",
+        "landscape": "assets/topics/carbon-history/carbon-history-ai-energy-responsibility/landscape.webp",
+        "square": "assets/topics/carbon-history/carbon-history-ai-energy-responsibility/square.webp"
+      },
+      "audio": {
+        "status": "planned",
+        "narration": {
+          "en": null,
+          "fr": null,
+          "nl": null,
+          "de": null
+        },
+        "music": null
+      }
+    }
+  ]
+}

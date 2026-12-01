@@ -1,0 +1,3 @@
+# Carbon History production library
+
+34 numbered records: 16 existing published milestones and 18 proposed editorial drafts. The introductory topic is separate and links to the current timeline. Do not publish draft topics until source review is complete, especially live conflicts, sanctions, COP31 and energy costs. Preserve authentic evidence images. New text-free illustrations are conceptual, not historical photographs. Generate each landscape 1200×630 and square 512×512 as WebP; manifest paths are reserved, not yet existing images. Add only validated assets to live media tokens. Audio later: ElevenLabs narration EN/FR/NL/DE, separate optional music, explicit play, text transcript, no public keys or private voice IDs. No audio generation or billing in this commit.

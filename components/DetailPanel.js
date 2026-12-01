@@ -1,4 +1,5 @@
-import { topicShareUrl } from '../lib/topic-router.mjs?v=20261201';
+import { carbonHistoryIntroAction } from '../data/carbon-history-intro.mjs?v=20261201';
+import { topicShareUrl } from '../lib/topic-router.mjs?v=carbon-intro-20261201';
 import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=featured-20261130';
 import { unCommunAccordLinks } from '../data/un-commun-accord-topics.mjs?v=library-20261130';
 import { TopicStoryMedia } from '../lib/topic-story-media.mjs?v=story-media-20261013';
@@ -715,6 +716,8 @@ export class DetailPanel {
         this.toggleAMOCOverlay();
       } else if (action === 'toggle-detail-compact') {
         this.toggleCompactMode();
+      } else if (action === 'explore-carbon-history') {
+        this.callbacks.onExploreCarbonHistory?.();
       } else if (action === 'share-public-topic') {
         const url=topicShareUrl(this.currentPoint);
         if(url) {
@@ -3310,6 +3313,7 @@ Keep response concise (3-4 sentences).`;
         <span data-topic-translation-status role="status">${translated ? this.escapeHtml(`${language.toUpperCase()} · saved translation`) : ''}</span>
       </div>
 
+      ${point.id==='carbon-history-intro' ? `<button type="button" class="btn-primary topic-action-btn" data-action="explore-carbon-history">🌍 ${this.escapeHtml(carbonHistoryIntroAction(this.getCurrentLanguage()))}</button>` : ''}
       ${carbonHistoryBannerHtml}
       ${mediaHtml}
       ${topicStoryHtml}
