@@ -805,5 +805,24 @@
         "music": null
       }
     }
+  ],
+  "introduction": {
+    "id": "carbon-history-intro",
+    "layer": "carbon-history",
+    "role": "pinned-prologue",
+    "media": {
+      "status": "pending",
+      "landscape": "assets/topics/carbon-history/intro/landscape.webp",
+      "square": "assets/topics/carbon-history/intro/square.webp"
+    }
+  },
+  "storyChapters": [
+    "Carbon cycle before industry",
+    "Discovering the greenhouse effect",
+    "Petroleum century",
+    "Evidence to cooperation",
+    "Energy security today",
+    "Possible energy futures",
+    "AI and responsibility"
   ]
 }

@@ -1,5 +1,5 @@
-import { CARBON_HISTORY_INTRO } from './data/carbon-history-intro.mjs?v=20261201';
-import { parseTopicLink, publicTopic, chooseTopicMode } from './lib/topic-router.mjs?v=carbon-intro-20261201';
+import { CARBON_HISTORY_INTRO } from './data/carbon-history-intro.mjs?v=story-20261201';
+import { parseTopicLink, publicTopic, chooseTopicMode } from './lib/topic-router.mjs?v=carbon-story-20261201';
 import { WEATHER_ACADEMY_TOPICS } from './data/weather-academy-topics.mjs?v=featured-20261130';
 import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=regional-wind-20261022';
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
@@ -30,8 +30,8 @@ import { fetchGoodInitiativesSnapshot } from './lib/good-initiatives.js?v=topic-
 import { COUNTRY_METADATA, getCountryFromCoordinates } from './data/countries.js';
 import { TopBar } from './components/TopBar.js?v=firefox-webgl-fallback-20261022';
 import { RegionalMap } from './components/RegionalMap.js?v=weather-academy-featured-20261130';
-import { LayerPanel } from './components/LayerPanel.js?v=layer-activity-20261201';
-import { DetailPanel } from './components/DetailPanel.js?v=carbon-intro-20261201';
+import { LayerPanel } from './components/LayerPanel.js?v=carbon-story-20261201';
+import { DetailPanel } from './components/DetailPanel.js?v=carbon-story-20261201';
 import { LocalStorage } from './lib/storage.js?v=reading-save-20261004';
 import { Settings } from './lib/settings.js?v=local-colour-picker-20261012';
 import { LanguageManager } from './lib/language.js?v=topic-earth-meteo-draft-20260531';
@@ -290,7 +290,6 @@ class TopicEarthApp {
     try {
       this.switchLayerFilter(mode,{force:true});
       this.layerPanel?.setLayerActive?.(point.category,true);
-      if(point.activateLayerId) this.layerPanel?.setLayerActive?.(point.activateLayerId,true);
       this.layerPanel?.updateData?.(this.allLayers,this.allPoints);
       this.updateMarkersByFilter(mode);
       if(mode==='regional') {
@@ -2906,11 +2905,6 @@ class TopicEarthApp {
   }
 
   selectPointFromPanel(point) {
-    if(point?.activateLayerId) {
-      this.layerPanel?.setLayerActive?.(point.activateLayerId,true);
-      this.layerPanel?.updateData?.(this.allLayers,this.allPoints);
-      this.updateMarkersByFilter(this.currentLayerFilter);
-    }
     if (this.hasRestorableRegionalTopicState(point)) {
       this.openRegionalTopicState(point, { openDetail: true });
       return;
@@ -3019,6 +3013,7 @@ class TopicEarthApp {
         const safeDateA = Number.isFinite(dateA) ? dateA : 0;
         const safeDateB = Number.isFinite(dateB) ? dateB : 0;
         const dateDelta = safeDateA - safeDateB;
+        if(layer.id==='carbon-history' && Boolean(a.isCarbonHistoryIntro)!==Boolean(b.isCarbonHistoryIntro)) return Number(Boolean(b.isCarbonHistoryIntro))-Number(Boolean(a.isCarbonHistoryIntro));
         const direction = layer.chronologySort === 'asc' ? 1 : -1;
         if (dateDelta !== 0) return direction * dateDelta;
         return String(a.title || '').localeCompare(String(b.title || ''));

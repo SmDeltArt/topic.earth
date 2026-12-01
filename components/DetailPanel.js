@@ -1,5 +1,5 @@
-import { carbonHistoryIntroAction } from '../data/carbon-history-intro.mjs?v=20261201';
-import { topicShareUrl } from '../lib/topic-router.mjs?v=carbon-intro-20261201';
+import { carbonHistoryIntroAction, carbonHistoryIntroStory } from '../data/carbon-history-intro.mjs?v=story-20261201';
+import { topicShareUrl } from '../lib/topic-router.mjs?v=carbon-story-20261201';
 import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=featured-20261130';
 import { unCommunAccordLinks } from '../data/un-commun-accord-topics.mjs?v=library-20261130';
 import { TopicStoryMedia } from '../lib/topic-story-media.mjs?v=story-media-20261013';
@@ -3293,7 +3293,7 @@ Keep response concise (3-4 sentences).`;
     const insightHtml = point.insight && point.insight.includes('<') 
       ? `<div class="insight-content">${point.insight}</div>`
       : `<div class="section-content compact">${point.insight || 'No analysis available.'}</div>`;
-    const topicStoryHtml = this.renderTopicStoryBadge(point.topicStory);
+    const topicStoryHtml = this.renderTopicStoryBadge(point.id==='carbon-history-intro' ? carbonHistoryIntroStory(this.getCurrentLanguage()) : point.topicStory);
     const initiativeLinks = point.id === 'un-commun-accord-france' ? unCommunAccordLinks(this.getCurrentLanguage()) : '';
 
     content.innerHTML = `

@@ -441,7 +441,7 @@ export class LayerPanel {
           });
       } else {
         const dateSortDirection = layer.chronologySort === 'asc' ? 1 : -1;
-        layerNews = layerNews.sort((a, b) => dateSortDirection * (new Date(a.date) - new Date(b.date)));
+        layerNews = layerNews.sort((a, b) => (layer.id==='carbon-history' ? Number(Boolean(b.isCarbonHistoryIntro))-Number(Boolean(a.isCarbonHistoryIntro)) : 0) || dateSortDirection * (new Date(a.date) - new Date(b.date)));
       }
 
       if (this.layerFilter === 'regional' && this.regionalContext && !layer.ignoreRegionalRadius) {
