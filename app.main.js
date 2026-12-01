@@ -1,6 +1,6 @@
 import { carbonNarration, carbonQueue } from './data/carbon-history-narration.mjs?v=20261201';
 import { CARBON_HISTORY_INTRO } from './data/carbon-history-intro.mjs?v=story-20261201';
-import { parseTopicLink, publicTopic, chooseTopicMode } from './lib/topic-router.mjs?v=carbon-read-20261201';
+import { parseTopicLink, publicTopic, chooseTopicMode } from './lib/topic-router.mjs?v=carbon-controls-20261201';
 import { WEATHER_ACADEMY_TOPICS } from './data/weather-academy-topics.mjs?v=featured-20261130';
 import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=regional-wind-20261022';
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
@@ -31,14 +31,14 @@ import { fetchGoodInitiativesSnapshot } from './lib/good-initiatives.js?v=topic-
 import { COUNTRY_METADATA, getCountryFromCoordinates } from './data/countries.js';
 import { TopBar } from './components/TopBar.js?v=firefox-webgl-fallback-20261022';
 import { RegionalMap } from './components/RegionalMap.js?v=weather-academy-featured-20261130';
-import { LayerPanel } from './components/LayerPanel.js?v=carbon-read-20261201';
-import { DetailPanel } from './components/DetailPanel.js?v=carbon-read-20261201';
+import { LayerPanel } from './components/LayerPanel.js?v=carbon-controls-20261201';
+import { DetailPanel } from './components/DetailPanel.js?v=carbon-controls-20261201';
 import { LocalStorage } from './lib/storage.js?v=reading-save-20261004';
 import { Settings } from './lib/settings.js?v=local-colour-picker-20261012';
 import { LanguageManager } from './lib/language.js?v=topic-earth-meteo-draft-20260531';
 import { ReadTranslationService } from './lib/read-translation.js?v=translation-20261004';
 import { TopicTranslations, plainTopicText, topicSourceRevision } from './lib/topic-translations.mjs?v=reading-save-20261004';
-import { TTSManager } from './lib/tts.js?v=topic-proxy-bridge-20261013';
+import { TTSManager } from './lib/tts.js?v=carbon-controls-20261201';
 import { TutorialGuide } from './lib/tutorial-guide.js?v=topic-earth-meteo-draft-20260531';
 import { FeverDebugAdapter, TippingTopicDraftState } from './lib/fever-debug.js';
 import { FeverDebugBar } from './components/FeverDebugBar.js?v=topic-earth-warning-panel-collapse-20260430';
@@ -2127,7 +2127,7 @@ class TopicEarthApp {
     const index=Math.max(0,queue.findIndex(item=>item.id===point?.id));
     if(!queue.length) return;
     this.stopCarbonHistoryRead();
-    const run={queue,index};
+    const run={queue,index,paused:false,stopped:false,started:false};
     this.carbonHistoryRead=run;
     this.playCarbonHistoryChapter(run);
   }
@@ -2136,10 +2136,37 @@ class TopicEarthApp {
     this.carbonHistoryRead=null;
   }
 
+  controlCarbonHistory(action) {
+    const run=this.ttsVignetteState?.carbonRun;
+    if(!run) return;
+    if(action==='carbon-previous'||action==='carbon-next') {
+      const index=run.index+(action==='carbon-next'?1:-1);
+      if(index<0||index>=run.queue.length) return;
+      this.carbonHistoryRead=null;
+      this.updateTTSVignette({cancelled:true});
+      this.ttsManager?.stop();
+      this.carbonHistoryRead={queue:run.queue,index,paused:false,stopped:false,started:false};
+      this.playCarbonHistoryChapter(this.carbonHistoryRead);
+    } else if(action==='carbon-pause' && this.carbonHistoryRead===run && run.started && !run.stopped) {
+      if(run.paused) {
+        this.ttsManager?.resumePlayback();
+        run.paused=false;
+        this.startTTSHighlight();
+        this.updateTTSVignette({status:'Reading timeline…'});
+      } else {
+        this.ttsManager?.pausePlayback();
+        run.paused=true;
+        this.stopTTSHighlight({clear:false});
+        this.updateTTSVignette({status:'Paused'});
+      }
+    }
+  }
+
   playCarbonHistoryChapter(run) {
     if(this.carbonHistoryRead!==run || this.currentLayerFilter!=='main') return;
     const topic=run.queue[run.index];
     if(!topic) {this.stopCarbonHistoryRead();return;}
+    run.started=false;run.paused=false;run.stopped=false;
     this.showPointDetail(topic);
     const text=carbonNarration(topic);
     // Browser speech only for continuous playback; never start paid AI requests automatically.
@@ -2261,7 +2288,10 @@ class TopicEarthApp {
         <div class="tts-vignette-text translated" data-tts-vignette-translated contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Editable text to read" spellcheck="true"></div>
       </div>
       <div class="tts-vignette-actions">
+        <button type="button" class="tts-vignette-btn" data-tts-vignette-action="carbon-previous" aria-label="Previous chapter" hidden>⏮</button>
         <button type="button" class="tts-vignette-btn" data-tts-vignette-action="replay">Read</button>
+        <button type="button" class="tts-vignette-btn" data-tts-vignette-action="carbon-pause" aria-label="Pause" hidden>⏸</button>
+        <button type="button" class="tts-vignette-btn" data-tts-vignette-action="carbon-next" aria-label="Next chapter" hidden>⏭</button>
         <button type="button" class="tts-vignette-btn stop" data-tts-vignette-action="stop">Stop</button>
         <button type="button" class="tts-vignette-btn" data-tts-vignette-action="save-json" aria-label="Save JSON locally" title="Save this text in the topic JSON and future ZIP exports">💾 JSON</button>
         <button type="button" class="tts-vignette-btn" data-tts-vignette-action="save-html" title="Save story layout, translated text and media" hidden>💾 HTML</button>
@@ -2289,7 +2319,9 @@ class TopicEarthApp {
       const action = event.target.closest('[data-tts-vignette-action]')?.dataset.ttsVignetteAction;
       if (!action) return;
 
-      if (action === 'save-json') {
+      if (action.startsWith('carbon-')) {
+        this.controlCarbonHistory(action);
+      } else if (action === 'save-json') {
         this.saveVignetteJSON();
       } else if (action === 'save-html') {
         this.saveVignetteHTML();
@@ -2298,13 +2330,23 @@ class TopicEarthApp {
       } else if (action === 'close') {
         this.removeTTSVignette({ stopAudio: true });
       } else if (action === 'stop') {
+        if(this.ttsVignetteState?.carbonRun) this.ttsVignetteState.carbonRun.stopped=true;
+        this.updateTTSVignette({cancelled:true});
         this.stopCarbonHistoryRead();
         this.ttsManager?.stop();
         this.stopTTSHighlight();
         this.updateTTSVignette({ status: 'Stopped', cancelled: true });
       } else if (action === 'replay') {
         const state = this.ttsVignetteState;
-        if (state?.translatedText) {
+        if (state?.carbonRun) {
+          const old=state.carbonRun;
+          const index=Math.min(old.index,old.queue.length-1);
+          this.carbonHistoryRead=null;
+          this.updateTTSVignette({cancelled:true});
+          this.ttsManager?.stop();
+          this.carbonHistoryRead={queue:old.queue,index,paused:false,stopped:false,started:false};
+          this.playCarbonHistoryChapter(this.carbonHistoryRead);
+        } else if (state?.translatedText) {
           this.updateTTSVignette({ status: 'Reading again...', cancelled: false });
           this.speakFromVignette(state.translatedText, state.speechLang || speechLang);
         }
@@ -2348,8 +2390,17 @@ class TopicEarthApp {
     };
 
     const state = this.ttsVignetteState;
+    const run=state.carbonRun;
+    for(const action of ['carbon-previous','carbon-pause','carbon-next']){
+      const button=this.ttsVignette.querySelector('[data-tts-vignette-action="'+action+'"]');
+      if(!button) continue;
+      button.hidden=!run;
+      if(!run) continue;
+      button.disabled=action==='carbon-previous'?run.index<=0:action==='carbon-next'?run.index>=run.queue.length-1:!run.started||run.stopped||this.carbonHistoryRead!==run;
+      if(action==='carbon-pause'){button.textContent=run.paused?'▶':'⏸';button.setAttribute('aria-label',run.paused?'Resume':'Pause');}
+    }
     const editor = this.ttsVignette.querySelector('[data-tts-vignette-translated]');
-    if (editor) editor.contentEditable = state.translatedText && !state.storySourceHtml ? 'plaintext-only' : 'false';
+    if (editor) editor.contentEditable = state.translatedText && !state.storySourceHtml && !state.carbonRun ? 'plaintext-only' : 'false';
     const htmlButton = this.ttsVignette.querySelector('[data-tts-vignette-action="save-html"]');
     if (htmlButton) { htmlButton.hidden = !state.storySourceHtml; htmlButton.disabled = !state.storyHtml; }
     if (Object.prototype.hasOwnProperty.call(update,'storyHtml') && state.storyHtml) {
@@ -2377,7 +2428,7 @@ class TopicEarthApp {
 
     this.ttsVignette.querySelector('.tts-vignette-kicker').textContent =
       state.languageLabel ? `${state.mode || 'Read'} - ${state.languageLabel}` : (state.mode || 'Read');
-    this.ttsVignette.querySelector('.tts-vignette-status').textContent = state.status || 'Ready';
+    this.ttsVignette.querySelector('.tts-vignette-status').textContent = (run ? Math.min(run.index+1,run.queue.length)+' / '+run.queue.length+' · ' : '')+(state.status || 'Ready');
     const debugBadge = this.ttsVignette.querySelector('[data-tts-vignette-debug]');
     if (debugBadge) {
       debugBadge.textContent = state.debugLabel || '';
@@ -2509,6 +2560,7 @@ class TopicEarthApp {
   speakFromVignette(text, speechLang) {
     const vignetteId = this.ttsVignetteState?.id;
     const carbonRun=this.ttsVignetteState?.carbonRun;
+    if(carbonRun) carbonRun.started=false;
     this.updateTTSVignette({
       translatedText: text,
       speechLang,
@@ -2530,7 +2582,8 @@ class TopicEarthApp {
         if (this.ttsVignetteState?.id === vignetteId) this.updateTTSVignette({ audioBlob: blob });
       },
       onStart: ({ source } = {}) => {
-        if (this.ttsVignetteState?.id !== vignetteId) return;
+        if (!this.isActiveTTSVignette(vignetteId)) return;
+        if(carbonRun) carbonRun.started=true;
         this.startTTSHighlight();
         const statusBySource = {
           ai: 'Reading with linked OpenAI voice...',
@@ -2554,11 +2607,11 @@ class TopicEarthApp {
         });
       },
       onBoundary: (event) => {
-        if (this.ttsVignetteState?.id !== vignetteId) return;
+        if (!this.isActiveTTSVignette(vignetteId)) return;
         this.handleTTSBoundary(event.charIndex || 0);
       },
       onEnd: () => {
-        if (this.ttsVignetteState?.id !== vignetteId) return;
+        if (!this.isActiveTTSVignette(vignetteId)) return;
         this.stopTTSHighlight();
         this.updateTTSVignette({
           status: 'Finished',
@@ -2568,12 +2621,13 @@ class TopicEarthApp {
         if(carbonRun && this.carbonHistoryRead===carbonRun && this.currentLayerFilter==='main' && this.detailPanel?.currentPoint?.id===carbonRun.queue[carbonRun.index]?.id) {
           carbonRun.index++;
           if(carbonRun.index<carbonRun.queue.length) this.playCarbonHistoryChapter(carbonRun);
-          else {this.stopCarbonHistoryRead();this.updateTTSVignette({status:'Carbon History complete'});}
+          else {carbonRun.index=carbonRun.queue.length-1;carbonRun.stopped=true;this.stopCarbonHistoryRead();this.updateTTSVignette({status:'Carbon History complete'});}
         }
       },
       onError: (error) => {
-        if (this.ttsVignetteState?.id !== vignetteId) return;
+        if (!this.isActiveTTSVignette(vignetteId)) return;
         this.stopTTSHighlight();
+        if(carbonRun) carbonRun.stopped=true;
         this.stopCarbonHistoryRead();
         console.warn('[Read Test] Browser speech failed:', error?.message || error);
         this.updateTTSVignette({
@@ -2687,6 +2741,7 @@ class TopicEarthApp {
   removeTTSVignette({ stopAudio = false, preserveCarbonRun = false } = {}) {
     if(!preserveCarbonRun) this.stopCarbonHistoryRead();
     if (stopAudio) {
+      if(this.ttsVignetteState) this.ttsVignetteState.cancelled=true;
       this.ttsManager?.stop();
     }
 

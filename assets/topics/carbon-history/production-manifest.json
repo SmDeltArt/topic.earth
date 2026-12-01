@@ -18,7 +18,15 @@
     "autoplay": false,
     "musicOptional": true,
     "voiceAndMusicSeparate": true,
-    "credentials": "Never store keys or private voice IDs in public repository"
+    "credentials": "Never store keys or private voice IDs in public repository",
+    "production": {
+      "status": "planned",
+      "narrator": "one consistent voice; localized pronunciation and intonation",
+      "music": "recurring motif evolving by era; optional independent track",
+      "sfx": "separate track",
+      "video": "optional scene clips, independently reviewed",
+      "sync": "recorded narration timestamps define scene cues; browser Read fallback"
+    }
   },
   "topics": [
     {
@@ -41,6 +49,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Victorian laboratory heat absorption experiment, radiant heat source, gas tube and detector",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -63,6 +102,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Historic Drake Well wooden derrick and early petroleum extraction",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -85,6 +155,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Early climate physics, scientist's calculation notebook and atmospheric infrared concept",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -107,6 +208,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "1930s industrial landscape and comparison of historical temperature records",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -129,6 +261,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Mauna Loa atmospheric sampling and seasonal carbon dioxide cycle",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -151,6 +314,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Offshore drilling pollution reaching California coastal habitat",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -173,6 +367,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "International scientists reviewing climate evidence and measurements",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -195,6 +420,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Alaskan coastal ecosystem and oil spill cleanup",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -217,6 +473,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Rio Earth Summit international environmental cooperation",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -239,6 +526,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Kyoto climate treaty negotiations",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -261,6 +579,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Offshore oil pollution and marine ecosystem restoration",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -283,6 +632,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Fossil fuel and cement production supply chain, producer attribution concept",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -305,6 +685,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Paris climate agreement international cooperation",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -327,6 +738,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Archival climate projections and scientific records, no fabricated chart data",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -349,6 +791,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Research database linking historic fossil production and emissions",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -371,6 +844,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": "data/carbon-history-narration.mjs",
+        "scene": {
+          "brief": "Oil shipping chokepoint and European fuel station, no fabricated price labels",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -395,6 +899,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Atmosphere, forest, soil, river and ocean carbon exchange; text-free arrows, no invented numerical values",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -419,6 +954,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Coal mines, steam engines and early industrial city",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -443,6 +1009,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Postwar mass production, roads, urban growth and consumption",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -467,6 +1064,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Energy trade networks and alternative supply routes, conceptual not a current map",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -491,6 +1119,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Oil tankers in a strategic maritime passage, no claim of current traffic levels",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -515,6 +1174,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Climate negotiation room with energy infrastructure contrasts, no invented outcome",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -539,6 +1229,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Fossil generation alongside solar, wind and grid infrastructure",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -563,6 +1284,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Pedagogical cutaway of layered tandem photovoltaic cell absorbing light",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -587,6 +1339,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Front and rear light collection with reflected sunlight from ground",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -611,6 +1394,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Floating wind turbine platform with mooring lines and subsea cable",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -635,6 +1449,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Underwater tidal turbine, bidirectional current concept, marine ecosystem",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -659,6 +1504,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Hydrokinetic turbine in flowing river without large dam",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -683,6 +1559,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Oscillating wave energy converter and generator concept",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -707,6 +1614,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Upper and lower reservoir connected by reversible pump turbine",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -731,6 +1669,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Grid battery installation balancing renewable electricity",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -755,6 +1724,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Subsurface heat and production/reinjection well concept",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -779,6 +1779,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Integrated diverse renewable grid with storage and communities",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     },
     {
@@ -803,6 +1834,37 @@
           "de": null
         },
         "music": null
+      },
+      "production": {
+        "status": "planned",
+        "narrationScript": null,
+        "scene": {
+          "brief": "Data center electricity and cooling alongside scientific climate research and human oversight",
+          "referenceImages": [],
+          "actors": [],
+          "animationCues": []
+        },
+        "voice": {
+          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
+          "pronunciationNotes": []
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": null,
+            "fr": null,
+            "nl": null,
+            "de": null
+          },
+          "music": null,
+          "sfx": null
+        },
+        "video": null,
+        "cues": [],
+        "review": {
+          "historicalReferences": "pending",
+          "visualAccuracy": "pending",
+          "sync": "pending"
+        }
       }
     }
   ],
@@ -824,5 +1886,11 @@
     "Energy security today",
     "Possible energy futures",
     "AI and responsibility"
-  ]
+  ],
+  "editorial": {
+    "narration": "BenDes Writing DNA B (Authentic), fallback profile",
+    "evidence": "A (Natural)",
+    "publisher": "topic.earth ASBL",
+    "status": "editorial direction; independent DNA source not loaded"
+  }
 }
