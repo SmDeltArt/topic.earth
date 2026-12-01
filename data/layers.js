@@ -190,7 +190,7 @@ export const LAYERS = [
     modeTabs: ['main'],
     icon: '\uD83D\uDD70\uFE0F',
     color: '#f6c85f',
-    enabled: false,
+    enabled: true,
     chronologySort: 'asc'
   },
   {
