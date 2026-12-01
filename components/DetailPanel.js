@@ -1,5 +1,5 @@
 import { carbonHistoryIntroAction, carbonHistoryIntroStory } from '../data/carbon-history-intro.mjs?v=story-20261201';
-import { topicShareUrl } from '../lib/topic-router.mjs?v=carbon-story-20261201';
+import { topicShareUrl } from '../lib/topic-router.mjs?v=carbon-read-20261201';
 import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=featured-20261130';
 import { unCommunAccordLinks } from '../data/un-commun-accord-topics.mjs?v=library-20261130';
 import { TopicStoryMedia } from '../lib/topic-story-media.mjs?v=story-media-20261013';
@@ -716,6 +716,8 @@ export class DetailPanel {
         this.toggleAMOCOverlay();
       } else if (action === 'toggle-detail-compact') {
         this.toggleCompactMode();
+      } else if (action === 'read-carbon-history') {
+        this.callbacks.onReadCarbonHistory?.(this.currentPoint);
       } else if (action === 'explore-carbon-history') {
         this.callbacks.onExploreCarbonHistory?.();
       } else if (action === 'share-public-topic') {
@@ -3314,6 +3316,7 @@ Keep response concise (3-4 sentences).`;
       </div>
 
       ${point.id==='carbon-history-intro' ? `<button type="button" class="btn-primary topic-action-btn" data-action="explore-carbon-history">🌍 ${this.escapeHtml(carbonHistoryIntroAction(this.getCurrentLanguage()))}</button>` : ''}
+      ${point.category==='carbon-history' ? `<button type="button" class="btn-primary topic-action-btn" data-action="read-carbon-history">▶ ${this.escapeHtml(({fr:'Écouter la chronologie (EN)',nl:'Luister naar de tijdlijn (EN)',de:'Zeitleiste anhören (EN)'})[this.getCurrentLanguage().split('-')[0]]||'Read timeline (EN)')}</button>` : ''}
       ${carbonHistoryBannerHtml}
       ${mediaHtml}
       ${topicStoryHtml}

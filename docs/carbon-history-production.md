@@ -1,3 +1,7 @@
 # Carbon History production library
 
 34 numbered records: 16 existing published milestones and 18 proposed editorial drafts. The introductory topic belongs to the existing carbon-history layer, pinned as a prologue before ascending dated milestones. No additional layer or climate-category duplicate. Its seven-chapter Topic Story is a narrative overview; planned topics remain drafts. Do not publish draft topics until source review is complete, especially live conflicts, sanctions, COP31 and energy costs. Preserve authentic evidence images. New text-free illustrations are conceptual, not historical photographs. Generate each landscape 1200×630 and square 512×512 as WebP; manifest paths are reserved, not yet existing images. Add only validated assets to live media tokens. Audio later: ElevenLabs narration EN/FR/NL/DE, separate optional music, explicit play, text transcript, no public keys or private voice IDs. No audio generation or billing in this commit.
+
+## Read timeline prototype
+
+Published 16 milestones have editorial English narration derived from existing topic records, not newly verified sources. Individual Read uses existing Translate + Read; continuous playback initially uses English browser speech, never automatic paid synthesis. Advance on speech completion, stop on manual navigation, close, stop or mode change. New topics and multilingual narration review remain pending. No audio files generated.
