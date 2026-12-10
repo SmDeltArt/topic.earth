@@ -387,31 +387,52 @@ export const CARBON_HISTORY_TOPICS = [
   }),
   makeCarbonHistoryTopic({
   "id": "carbon-history-hormuz-pump-prices-2026",
-  "sequence": 160,
-  "track": "fossil-carbon-system",
-  "title": "Hormuz: oil routes and everyday fuel costs",
-  "date": "2026-01-01",
-  "chronologyType": "context",
-  "country": "Oman / Iran",
+  "sequence": 200,
+  "track": "energy-geopolitics",
+  "title": "Iran war and the Hormuz shipping crisis",
+  "date": "2026-02-28",
+  "chronologyType": "milestone",
+  "country": "Iran / Oman",
   "region": "Strait of Hormuz · global energy trade",
   "lat": 26.56,
   "lon": 56.25,
-  "sourceName": "U.S. Energy Information Administration",
-  "sourceUrl": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
-  "summary": "The Strait of Hormuz connects the Persian Gulf with the Gulf of Oman and is a major route for the international oil trade. This chapter links that supply chain with everyday fuel use: disruptions can affect shipping costs and oil markets, while refining, distribution and taxes also shape prices at the pump.",
-  "insight": "The year 2026 is a context marker for this explanatory chapter. The map pin identifies the Strait of Hormuz as the reference geography. The supplied AI video uses conceptual shipping and fuel-station imagery; its opening vessel is not an accurate oil-tanker depiction. It should not be read as documentary footage of a particular incident. Pump prices vary by place and time, and this chapter does not assert a specific current price or supply disruption.",
+  "sourceName": "House of Commons Library / Congressional Research Service",
+  "sourceUrl": "https://commonslibrary.parliament.uk/research-briefings/cbp-10636/",
+  "summary": "On 28 February 2026, U.S. forces and Israel’s military (the IDF) began a new series of strikes against Iran. Iranian retaliation, threats and attacks on commercial shipping then largely halted traffic through the Strait of Hormuz, disrupting a major route for oil and gas.",
+  "insight": "<h3>2024: direct exchanges</h3><p>Iran and Israel exchanged direct attacks in April and October 2024. These confrontations should not be confused with the later U.S. bombing campaign or the broad Hormuz shipping disruption.</p><h3>June 2025: war and a closure threat</h3><p>Israel began a major attack on Iran on 13 June 2025. U.S. strikes on Iranian nuclear facilities followed on 22 June, local time in Iran. Iran’s parliament supported closing Hormuz, but the strait was not broadly blocked during that conflict.</p><h3>2026: shipping largely halted</h3><p>After the new U.S. and Israeli attacks began on 28 February 2026, Iranian threats and attacks severely restricted commercial passage. This is the shipping crisis dated by this topic. Restricted passage and a de facto blockage are distinct from a legally recognized closure of an international strait.</p><p>Dependence on fossil-fuel routes carries regional conflict into wider supply and price risks. The approved AI video illustrates shipping and energy dependence; it is not documentary footage of an attack.</p>",
   "sensitivity": "sensitive",
   "sources": [
     {
-      "name": "EIA: World Oil Transit Chokepoints",
-      "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+      "name": "House of Commons Library: Israel-Iran April 2024",
+      "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10002/",
       "category": "official",
       "reliability": "primary",
       "verified": true
     },
     {
-      "name": "EIA: Factors affecting gasoline prices (U.S. explanation of price components)",
-      "url": "https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php",
+      "name": "House of Commons Library: Israel-Iran October 2024",
+      "url": "https://commonslibrary.parliament.uk/research-briefings/CBP-10113/",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "CRS: Iran Conflict and the Strait of Hormuz — August 2025",
+      "url": "https://www.everycrsreport.com/files/2025-08-04_R45281_fe60a9c59825e6012014ecf9161d6665767f2060.html",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "CRS: U.S. Conflict with Iran — March 2026",
+      "url": "https://www.everycrsreport.com/files/2026-03-26_R48887_de993fa1b70f2604d3f96612a7a49621e441404a.html",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "House of Commons Library: Reopening the Strait of Hormuz",
+      "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10636/",
       "category": "official",
       "reliability": "primary",
       "verified": true
@@ -590,118 +611,26 @@ export const CARBON_HISTORY_TOPICS = [
 }), { hideGlobeMarker: true, isEditorialConclusion: true })
 ];
 
+// Former film URLs resolve to the single historical topic for each event.
+export const CARBON_HISTORY_TOPIC_ALIASES = Object.freeze({
+  "carbon-history-film-ch04-callendar-1938": "carbon-history-callendar-1938",
+  "carbon-history-film-ch06-santa-barbara-1969": "carbon-history-santa-barbara-1969",
+  "carbon-history-film-ch07-ipcc-1988": "carbon-history-ipcc-1988",
+  "carbon-history-film-ch08-exxon-valdez-1989": "carbon-history-exxon-valdez-1989",
+  "carbon-history-film-ch09-unfccc-1992": "carbon-history-unfccc-1992",
+  "carbon-history-film-ch10-kyoto-1997": "carbon-history-kyoto-1997",
+  "carbon-history-film-ch11-deepwater-horizon-2010": "carbon-history-deepwater-horizon-2010",
+  "carbon-history-film-ch12-carbon-majors-2013": "carbon-history-carbon-majors-2013",
+  "carbon-history-film-ch13-paris-agreement-2015": "carbon-history-paris-agreement-2015",
+  "carbon-history-film-ch14-exxonmobil-projections-2023": "carbon-history-exxonmobil-projections-2023",
+  "carbon-history-film-ch15-carbon-majors-2024": "carbon-history-carbon-majors-2024",
+  "carbon-history-film-ch16-hormuz-pump-prices-2026": "carbon-history-hormuz-pump-prices-2026",
+  "carbon-history-film-ch17-preindustrial-carbon-cycle": "carbon-history-preindustrial-carbon-cycle",
+  "carbon-history-film-ch18-industrial-revolution": "carbon-history-industrial-revolution",
+  "carbon-history-film-ch19-hormuz-pump-prices-2026": "carbon-history-hormuz-pump-prices-2026",
+  "carbon-history-film-ch20-russia-ukraine-energy": "carbon-history-russia-ukraine-energy"
+});
 
-// Additional film topics approved by the author; historical topic records remain intact.
-const approvedFilmChapters = [
-  {
-    "id": "carbon-history-film-ch04-callendar-1938",
-    "originalId": "carbon-history-callendar-1938",
-    "title": "CH04 · Callendar, 1938 · Evidence of warming",
-    "chapter": 4
-  },
-  {
-    "id": "carbon-history-film-ch06-santa-barbara-1969",
-    "originalId": "carbon-history-santa-barbara-1969",
-    "title": "CH06 — Santa Barbara, 1969 · Oil reaches the coast",
-    "chapter": 6
-  },
-  {
-    "id": "carbon-history-film-ch07-ipcc-1988",
-    "originalId": "carbon-history-ipcc-1988",
-    "title": "CH07 — IPCC, 1988 · Bringing the evidence together",
-    "chapter": 7
-  },
-  {
-    "id": "carbon-history-film-ch08-exxon-valdez-1989",
-    "originalId": "carbon-history-exxon-valdez-1989",
-    "title": "CH08 — Exxon Valdez, 1989 · The risks of moving oil",
-    "chapter": 8
-  },
-  {
-    "id": "carbon-history-film-ch09-unfccc-1992",
-    "originalId": "carbon-history-unfccc-1992",
-    "title": "CH09 — Rio, 1992 · A shared climate framework",
-    "chapter": 9
-  },
-  {
-    "id": "carbon-history-film-ch10-kyoto-1997",
-    "originalId": "carbon-history-kyoto-1997",
-    "title": "CH10 — Kyoto, 1997 · From cooperation to commitments",
-    "chapter": 10
-  },
-  {
-    "id": "carbon-history-film-ch11-deepwater-horizon-2010",
-    "originalId": "carbon-history-deepwater-horizon-2010",
-    "title": "CH11 — Deepwater Horizon, 2010 · The risks beneath the surface",
-    "chapter": 11
-  },
-  {
-    "id": "carbon-history-film-ch12-carbon-majors-2013",
-    "originalId": "carbon-history-carbon-majors-2013",
-    "title": "CH12 — Carbon Majors, 2013 · Tracing emissions to their origins",
-    "chapter": 12
-  },
-  {
-    "id": "carbon-history-film-ch13-paris-agreement-2015",
-    "originalId": "carbon-history-paris-agreement-2015",
-    "title": "CH13 — Paris Agreement, 2015 · A common direction",
-    "chapter": 13
-  },
-  {
-    "id": "carbon-history-film-ch14-exxonmobil-projections-2023",
-    "originalId": "carbon-history-exxonmobil-projections-2023",
-    "title": "CH14 — ExxonMobil projections study, 2023 · Looking back at what was understood",
-    "chapter": 14
-  },
-  {
-    "id": "carbon-history-film-ch15-carbon-majors-2024",
-    "originalId": "carbon-history-carbon-majors-2024",
-    "title": "CH15 — Carbon Majors database, 2024 · Making the record accessible",
-    "chapter": 15
-  },
-  {
-    "id": "carbon-history-film-ch16-hormuz-pump-prices-2026",
-    "originalId": "carbon-history-hormuz-pump-prices-2026",
-    "title": "CH16 — Hormuz · How energy dependency travels",
-    "chapter": 16
-  },
-  {
-    "id": "carbon-history-film-ch17-preindustrial-carbon-cycle",
-    "originalId": "carbon-history-preindustrial-carbon-cycle",
-    "title": "CH17 — Before industry · The natural carbon cycle",
-    "chapter": 17
-  },
-  {
-    "id": "carbon-history-film-ch18-industrial-revolution",
-    "originalId": "carbon-history-industrial-revolution",
-    "title": "CH18 — Industrial Revolution · Energy from underground",
-    "chapter": 18
-  },
-  {
-    "id": "carbon-history-film-ch19-hormuz-pump-prices-2026",
-    "originalId": "carbon-history-hormuz-pump-prices-2026",
-    "title": "CH19 · Hormuz, 2026 · War and energy dependence",
-    "chapter": 19
-  },
-  {
-    "id": "carbon-history-film-ch20-russia-ukraine-energy",
-    "originalId": "carbon-history-russia-ukraine-energy",
-    "title": "CH20 — The 2022 energy crisis · Dependence becomes visible",
-    "chapter": 20
-  }
-];
-for (const film of approvedFilmChapters) {
-  const original = CARBON_HISTORY_TOPICS.find(topic => topic.id === film.originalId);
-  if (!original) throw new Error(`Missing Carbon History chapter: ${film.originalId}`);
-  const topic = { ...original, id: film.id, title: film.title, relatedTopicId: original.id, carbonHistory: { ...original.carbonHistory, sequence: original.carbonHistory.sequence + 0.1, filmChapter: film.chapter, relatedTopicId: original.id }, insight: `${original.insight}<p><a href="/main/${original.id}">Explore the related historical chapter</a></p>` };
-  if (film.chapter === 19) {
-    topic.date = "2026-02-28";
-    topic.carbonHistory = { ...topic.carbonHistory, chronologyType: "milestone", periodStart: topic.date };
-    topic.summary = "On 28 February 2026, U.S. forces and Israel’s military (the IDF) began strikes against Iran. Iranian counter-strikes and restrictions on shipping through the Strait of Hormuz disrupted a major route for oil and gas.";
-    topic.insight = `The conflict shows how fossil-fuel dependence transmits a regional war into wider economic risks. Disrupted shipping, insurance costs and supply uncertainty can affect energy prices far beyond the Gulf. The AI-generated ship scene is an illustration, not footage of an attack.<p><a href="/main/${original.id}">Explore the related Hormuz chapter</a></p>`;
-    topic.source = "House of Commons Library";
-    topic.sourceUrl = "https://commonslibrary.parliament.uk/research-briefings/cbp-10636/";
-    topic.researchSources = [{ name: "House of Commons Library: Israel/US-Iran conflict 2026 — Reopening the Strait of Hormuz", url: topic.sourceUrl, category: "official", reliability: "primary", verified: true }];
-  }
-  CARBON_HISTORY_TOPICS.push(topic);
-}
+// Historical dates, rather than export filenames, determine the timeline order.
+CARBON_HISTORY_TOPICS.sort((a, b) => a.date.localeCompare(b.date) || a.carbonHistory.sequence - b.carbonHistory.sequence);
+CARBON_HISTORY_TOPICS.forEach((topic, index) => { topic.carbonHistory.sequence = (index + 1) * 10; });

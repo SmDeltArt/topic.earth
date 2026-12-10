@@ -255,11 +255,14 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-04.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-04.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
-          "muted": false
+          "muted": false,
+          "durationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
@@ -375,12 +378,12 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-06.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-06.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 4.01,
+          "durationSeconds": 8,
           "width": 1280,
           "height": 720
         },
@@ -438,7 +441,7 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-07.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-07.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
@@ -501,7 +504,7 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-08.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-08.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
@@ -564,7 +567,7 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-09.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-09.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
@@ -627,7 +630,7 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-10.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-10.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
@@ -690,12 +693,12 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-11.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-11.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 4.01,
+          "durationSeconds": 8,
           "width": 1280,
           "height": 720
         },
@@ -753,12 +756,12 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-12.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-12.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8.064,
+          "durationSeconds": 8,
           "width": 1280,
           "height": 720
         },
@@ -816,12 +819,12 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-13.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-13.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 4.01,
+          "durationSeconds": 8,
           "width": 1280,
           "height": 720
         },
@@ -879,7 +882,7 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-14.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-14.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
@@ -942,12 +945,12 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-15.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-15.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 6.016,
+          "durationSeconds": 8,
           "width": 1280,
           "height": 720
         },
@@ -1005,7 +1008,7 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-16.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-19.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
@@ -1089,7 +1092,7 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-17.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-17.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
@@ -1164,14 +1167,14 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-18.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-18.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 11.22,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
@@ -1321,7 +1324,7 @@
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-20.mp4",
+          "src": "assets/topics/carbon-history/videos/approved-chapter-20.mp4",
           "mimeType": "video/mp4",
           "audio": "embedded",
           "autoplay": true,
@@ -2222,1140 +2225,6 @@
           "verified": true
         }
       ]
-    },
-    {
-      "id": "carbon-history-film-ch04-callendar-1938",
-      "stage": "existing",
-      "imageBrief": "1930s industrial landscape and comparison of historical temperature records",
-      "preserveEvidence": true,
-      "number": 36,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-callendar-1938/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-callendar-1938/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "1930s industrial landscape and comparison of historical temperature records",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-04.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1920,
-          "height": 1080
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "pending",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 4,
-      "relatedTopicId": "carbon-history-callendar-1938",
-      "title": "CH04 · Callendar, 1938 · Evidence of warming"
-    },
-    {
-      "id": "carbon-history-film-ch06-santa-barbara-1969",
-      "stage": "existing",
-      "imageBrief": "Offshore drilling pollution reaching California coastal habitat",
-      "preserveEvidence": true,
-      "number": 37,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-santa-barbara-1969/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-santa-barbara-1969/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "Offshore drilling pollution reaching California coastal habitat",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-06.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "pending",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 6,
-      "relatedTopicId": "carbon-history-santa-barbara-1969",
-      "title": "CH06 — Santa Barbara, 1969 · Oil reaches the coast"
-    },
-    {
-      "id": "carbon-history-film-ch07-ipcc-1988",
-      "stage": "existing",
-      "imageBrief": "International scientists reviewing climate evidence and measurements",
-      "preserveEvidence": true,
-      "number": 38,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-ipcc-1988/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-ipcc-1988/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "International scientists reviewing climate evidence and measurements",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-07.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "pending",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 7,
-      "relatedTopicId": "carbon-history-ipcc-1988",
-      "title": "CH07 — IPCC, 1988 · Bringing the evidence together"
-    },
-    {
-      "id": "carbon-history-film-ch08-exxon-valdez-1989",
-      "stage": "existing",
-      "imageBrief": "Alaskan coastal ecosystem and oil spill cleanup",
-      "preserveEvidence": true,
-      "number": 39,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-exxon-valdez-1989/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-exxon-valdez-1989/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "Alaskan coastal ecosystem and oil spill cleanup",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-08.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "pending",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 8,
-      "relatedTopicId": "carbon-history-exxon-valdez-1989",
-      "title": "CH08 — Exxon Valdez, 1989 · The risks of moving oil"
-    },
-    {
-      "id": "carbon-history-film-ch09-unfccc-1992",
-      "stage": "existing",
-      "imageBrief": "Rio Earth Summit international environmental cooperation",
-      "preserveEvidence": true,
-      "number": 40,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-unfccc-1992/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-unfccc-1992/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "Rio Earth Summit international environmental cooperation",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-09.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "pending",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 9,
-      "relatedTopicId": "carbon-history-unfccc-1992",
-      "title": "CH09 — Rio, 1992 · A shared climate framework"
-    },
-    {
-      "id": "carbon-history-film-ch10-kyoto-1997",
-      "stage": "existing",
-      "imageBrief": "Kyoto climate treaty negotiations",
-      "preserveEvidence": true,
-      "number": 41,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-kyoto-1997/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-kyoto-1997/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "Kyoto climate treaty negotiations",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-10.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "pending",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 10,
-      "relatedTopicId": "carbon-history-kyoto-1997",
-      "title": "CH10 — Kyoto, 1997 · From cooperation to commitments"
-    },
-    {
-      "id": "carbon-history-film-ch11-deepwater-horizon-2010",
-      "stage": "existing",
-      "imageBrief": "Offshore oil pollution and marine ecosystem restoration",
-      "preserveEvidence": true,
-      "number": 42,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-deepwater-horizon-2010/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-deepwater-horizon-2010/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "Offshore oil pollution and marine ecosystem restoration",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-11.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "pending",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 11,
-      "relatedTopicId": "carbon-history-deepwater-horizon-2010",
-      "title": "CH11 — Deepwater Horizon, 2010 · The risks beneath the surface"
-    },
-    {
-      "id": "carbon-history-film-ch12-carbon-majors-2013",
-      "stage": "existing",
-      "imageBrief": "Fossil fuel and cement production supply chain, producer attribution concept",
-      "preserveEvidence": true,
-      "number": 43,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-carbon-majors-2013/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-carbon-majors-2013/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "Fossil fuel and cement production supply chain, producer attribution concept",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-12.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "pending",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 12,
-      "relatedTopicId": "carbon-history-carbon-majors-2013",
-      "title": "CH12 — Carbon Majors, 2013 · Tracing emissions to their origins"
-    },
-    {
-      "id": "carbon-history-film-ch13-paris-agreement-2015",
-      "stage": "existing",
-      "imageBrief": "Paris climate agreement international cooperation",
-      "preserveEvidence": true,
-      "number": 44,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-paris-agreement-2015/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-paris-agreement-2015/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "Paris climate agreement international cooperation",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-13.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "pending",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 13,
-      "relatedTopicId": "carbon-history-paris-agreement-2015",
-      "title": "CH13 — Paris Agreement, 2015 · A common direction"
-    },
-    {
-      "id": "carbon-history-film-ch14-exxonmobil-projections-2023",
-      "stage": "existing",
-      "imageBrief": "Archival climate projections and scientific records, no fabricated chart data",
-      "preserveEvidence": true,
-      "number": 45,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-exxonmobil-projections-2023/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-exxonmobil-projections-2023/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "Archival climate projections and scientific records, no fabricated chart data",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-14.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "pending",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 14,
-      "relatedTopicId": "carbon-history-exxonmobil-projections-2023",
-      "title": "CH14 — ExxonMobil projections study, 2023 · Looking back at what was understood"
-    },
-    {
-      "id": "carbon-history-film-ch15-carbon-majors-2024",
-      "stage": "existing",
-      "imageBrief": "Research database linking historic fossil production and emissions",
-      "preserveEvidence": true,
-      "number": 46,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-carbon-majors-2024/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-carbon-majors-2024/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "Research database linking historic fossil production and emissions",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-15.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "pending",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 15,
-      "relatedTopicId": "carbon-history-carbon-majors-2024",
-      "title": "CH15 — Carbon Majors database, 2024 · Making the record accessible"
-    },
-    {
-      "id": "carbon-history-film-ch16-hormuz-pump-prices-2026",
-      "stage": "existing",
-      "imageBrief": "Oil shipping chokepoint and European fuel station, no fabricated price labels",
-      "preserveEvidence": true,
-      "number": 47,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-hormuz-pump-prices-2026/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-hormuz-pump-prices-2026/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "Oil shipping chokepoint and European fuel station, no fabricated price labels",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-16.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "source-reviewed",
-          "visualAccuracy": "pending",
-          "sync": "pending",
-          "notes": "Generic cargo-vessel opening retained pending user replacement; topic wording now explains oil routes and fuel costs without a dated price claim."
-        }
-      },
-      "chapterNumber": 16,
-      "title": "CH16 — Hormuz · How energy dependency travels",
-      "sources": [
-        {
-          "name": "EIA: World Oil Transit Chokepoints",
-          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
-          "category": "official",
-          "reliability": "primary",
-          "verified": true
-        },
-        {
-          "name": "EIA: Factors affecting gasoline prices (U.S. explanation of price components)",
-          "url": "https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php",
-          "category": "official",
-          "reliability": "primary",
-          "verified": true
-        }
-      ],
-      "relatedTopicId": "carbon-history-hormuz-pump-prices-2026"
-    },
-    {
-      "id": "carbon-history-film-ch17-preindustrial-carbon-cycle",
-      "title": "CH17 — Before industry · The natural carbon cycle",
-      "track": "science-understanding",
-      "stage": "existing",
-      "imageBrief": "Atmosphere, forest, soil, river and ocean carbon exchange; text-free arrows, no invented numerical values",
-      "preserveEvidence": true,
-      "number": 48,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-preindustrial-carbon-cycle/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-preindustrial-carbon-cycle/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-topics.js",
-        "scene": {
-          "brief": "Atmosphere, forest, soil, river and ocean carbon exchange; text-free arrows, no invented numerical values",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-17.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "source-reviewed",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 17,
-      "sources": [
-        {
-          "name": "NASA: The Carbon Cycle",
-          "url": "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/",
-          "category": "official",
-          "reliability": "primary",
-          "verified": true
-        }
-      ],
-      "relatedTopicId": "carbon-history-preindustrial-carbon-cycle"
-    },
-    {
-      "id": "carbon-history-film-ch18-industrial-revolution",
-      "title": "CH18 — Industrial Revolution · Energy from underground",
-      "track": "fossil-carbon-system",
-      "stage": "existing",
-      "imageBrief": "Coal mines, steam engines and early industrial city",
-      "preserveEvidence": true,
-      "number": 49,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-industrial-revolution/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-industrial-revolution/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-topics.js",
-        "scene": {
-          "brief": "Coal mines, steam engines and early industrial city",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-18.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 11.22,
-          "width": 1920,
-          "height": 1080
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "source-reviewed",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 18,
-      "sources": [
-        {
-          "name": "Science Museum: Steaming Through the Centuries",
-          "url": "https://blog.sciencemuseum.org.uk/steaming-through-the-centuries/",
-          "category": "official",
-          "reliability": "primary",
-          "verified": true
-        },
-        {
-          "name": "Science Museum: In Pursuit of Power",
-          "url": "https://blog.sciencemuseum.org.uk/a-new-age/",
-          "category": "official",
-          "reliability": "primary",
-          "verified": true
-        }
-      ],
-      "relatedTopicId": "carbon-history-industrial-revolution"
-    },
-    {
-      "id": "carbon-history-film-ch19-hormuz-pump-prices-2026",
-      "stage": "existing",
-      "imageBrief": "Oil shipping chokepoint and European fuel station, no fabricated price labels",
-      "preserveEvidence": true,
-      "number": 50,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-hormuz-pump-prices-2026/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-hormuz-pump-prices-2026/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-narration.mjs",
-        "scene": {
-          "brief": "Oil shipping chokepoint and European fuel station, no fabricated price labels",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-19.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "source-reviewed",
-          "visualAccuracy": "pending",
-          "sync": "pending",
-          "notes": "Generic cargo-vessel opening retained pending user replacement; topic wording now explains oil routes and fuel costs without a dated price claim."
-        }
-      },
-      "chapterNumber": 19,
-      "title": "CH19 · Hormuz, 2026 · War and energy dependence",
-      "sources": [
-        {
-          "name": "EIA: World Oil Transit Chokepoints",
-          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
-          "category": "official",
-          "reliability": "primary",
-          "verified": true
-        },
-        {
-          "name": "EIA: Factors affecting gasoline prices (U.S. explanation of price components)",
-          "url": "https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php",
-          "category": "official",
-          "reliability": "primary",
-          "verified": true
-        }
-      ],
-      "relatedTopicId": "carbon-history-hormuz-pump-prices-2026"
-    },
-    {
-      "id": "carbon-history-film-ch20-russia-ukraine-energy",
-      "title": "CH20 — The 2022 energy crisis · Dependence becomes visible",
-      "track": "energy-geopolitics",
-      "stage": "existing",
-      "imageBrief": "Energy trade networks and alternative supply routes, conceptual not a current map",
-      "preserveEvidence": true,
-      "number": 51,
-      "media": {
-        "status": "pending",
-        "landscape": "assets/topics/carbon-history/carbon-history-russia-ukraine-energy/landscape.webp",
-        "square": "assets/topics/carbon-history/carbon-history-russia-ukraine-energy/square.webp"
-      },
-      "audio": {
-        "status": "embedded-video-audio",
-        "narration": {
-          "en": null,
-          "fr": null,
-          "nl": null,
-          "de": null
-        },
-        "music": null,
-        "tts": false
-      },
-      "production": {
-        "status": "video-available",
-        "narrationScript": "data/carbon-history-topics.js",
-        "scene": {
-          "brief": "Energy trade networks and alternative supply routes, conceptual not a current map",
-          "referenceImages": [],
-          "actors": [],
-          "animationCues": []
-        },
-        "voice": {
-          "intonation": "natural, curious, clear; adapt to subject, avoid sensationalism",
-          "pronunciationNotes": []
-        },
-        "audio": {
-          "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
-          },
-          "music": null,
-          "sfx": null
-        },
-        "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-20.mp4",
-          "mimeType": "video/mp4",
-          "audio": "embedded",
-          "autoplay": true,
-          "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
-        },
-        "cues": [],
-        "review": {
-          "historicalReferences": "source-reviewed",
-          "visualAccuracy": "pending",
-          "sync": "pending"
-        }
-      },
-      "chapterNumber": 20,
-      "sources": [
-        {
-          "name": "IEA: 2022 Energy Crisis",
-          "url": "https://www.iea.org/topics/2022-energy-crisis",
-          "category": "official",
-          "reliability": "primary",
-          "verified": true
-        },
-        {
-          "name": "IEA: Gas Market Report Q1-2023",
-          "url": "https://www.iea.org/reports/gas-market-report-q1-2023",
-          "category": "official",
-          "reliability": "primary",
-          "verified": true
-        }
-      ],
-      "relatedTopicId": "carbon-history-russia-ukraine-energy"
     }
   ],
   "introduction": {

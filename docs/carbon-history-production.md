@@ -46,3 +46,8 @@ Replaced chapters 07–10 with the author-supplied eight-second 1280×720 export
 ## Additional approved film topics — 10 December 2026
 
 Added sixteen independent film topics for CH04 and CH06–CH20, retaining all prior historical topics and their mappings. Each film topic links to its historical chapter, has its own video path, retains visible text and uses original embedded audio without TTS. CH19 is explicitly assigned to Hormuz per the author’s correction, with U.S./IDF strikes on Iran and shipping disruption sourced to the House of Commons Library briefing. CH18 retains its supplied 11.22-second duration; the other new clips are eight seconds. Media were fully decoded and original AAC packet hashes checked. Upload Git blob hashes are verified against prepared files.
+
+
+## Consolidated historical chronology — 10 December 2026
+
+Merged sixteen additional film topics into the original historical records, leaving one public topic per event. Latest approved videos now play on canonical topic URLs; former film URLs resolve to their historical record. The newer CH19 Hormuz export supersedes the earlier CH16 shipping illustration; the approved CH20 export remains assigned to the 24 February 2022 Ukraine energy-crisis topic, regardless of filename ordering. All historical records sort by their event dates. Hormuz is dated 28 February 2026 and distinguishes the 2024 exchanges, June 2025 attacks and closure threat, and the 2026 de facto shipping blockage. Existing unrelated catalogue drafts are unchanged.
