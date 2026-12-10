@@ -1,4 +1,4 @@
-import { CARBON_HISTORY_VIDEOS, isCarbonHistoryTopic, renderCarbonHistoryVideo, mountCarbonHistoryVideo } from '../lib/carbon-history-video.mjs?v=20261210-ch10';
+import { CARBON_HISTORY_VIDEOS, isCarbonHistoryTopic, renderCarbonHistoryVideo, mountCarbonHistoryVideo } from '../lib/carbon-history-video.mjs?v=20261210-ch15';
 import { carbonHistoryIntroAction, carbonHistoryIntroStory } from '../data/carbon-history-intro.mjs?v=story-20261201';
 import { topicShareUrl } from '../lib/topic-router.mjs?v=carbon-read-20261201';
 import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=featured-20261130';

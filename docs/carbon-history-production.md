@@ -21,3 +21,7 @@ Chapter videos request autoplay with sound, provide native controls, and show an
 ## CH06–CH10 embedded exports — 10 December 2026
 
 Added the author-supplied chapter exports for Santa Barbara (1969), IPCC (1988), Exxon Valdez (1989), Rio/UNFCCC (1992), and Kyoto (1997). The supplied edits run about 4.01 seconds each, except Rio/UNFCCC at about 3.54 seconds. CH06, CH07, CH08, and CH10 are 1280×720; CH09 is 1920×1080. Web copies preserve these resolutions, the supplied timing, and the original AAC audio streams, verified by matching audio-stream hashes. No silence, extra narration, or artificial duration was added. Existing video controls, audible-autoplay fallback, visible topic text, and Carbon History TTS behavior are unchanged.
+
+## CH11–CH15 embedded exports — 10 December 2026
+
+Added the author-supplied exports for Deepwater Horizon (2010), Carbon Majors research (2013), Paris Agreement (2015), ExxonMobil projections study (2023), and Carbon Majors database (2024). All are 1280×720. Supplied durations are about 4.01, 8.064, 4.01, 8.00, and 6.016 seconds respectively. The web copies preserve supplied timings and original AAC audio streams, verified with matching audio-stream hashes. No added speech or artificial duration. Chapters 01–15 now have mapped videos; the complete layer list and chronological navigation remain available. Historical/visual accuracy remains pending review, separate from technical playback verification.

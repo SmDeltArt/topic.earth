@@ -656,17 +656,18 @@
         "square": "assets/topics/carbon-history/carbon-history-deepwater-horizon-2010/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Offshore oil pollution and marine ecosystem restoration",
@@ -688,7 +689,16 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-11.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 4.01,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -709,17 +719,18 @@
         "square": "assets/topics/carbon-history/carbon-history-carbon-majors-2013/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Fossil fuel and cement production supply chain, producer attribution concept",
@@ -741,7 +752,16 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-12.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 8.064,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -762,17 +782,18 @@
         "square": "assets/topics/carbon-history/carbon-history-paris-agreement-2015/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Paris climate agreement international cooperation",
@@ -794,7 +815,16 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-13.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 4.01,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -815,17 +845,18 @@
         "square": "assets/topics/carbon-history/carbon-history-exxonmobil-projections-2023/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Archival climate projections and scientific records, no fabricated chart data",
@@ -847,7 +878,16 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-14.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 8,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -868,17 +908,18 @@
         "square": "assets/topics/carbon-history/carbon-history-carbon-majors-2024/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Research database linking historic fossil production and emissions",
@@ -900,7 +941,16 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-15.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 6.016,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
