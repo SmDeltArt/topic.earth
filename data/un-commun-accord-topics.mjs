@@ -6,11 +6,23 @@ const title = 'Un commun accord · France';
 const libraryUrl = 'https://topic.earth/assets/topics/un-commun-accord/index.html';
 const ulule = 'https://fr.ulule.com/un-commun-accord-presidentielle-assemblee-150-citoyens-jancovici/';
 const libraryLabels = {"en":["Official video library","Translated posters","Official crowdfunding · Ulule","Open all videos on YouTube","Play official uploads","Translated adaptations by topic.earth, not original official artwork. Original campaign: Un commun accord.","Choose Audio track or Subtitles → Auto-translate in YouTube if available.","Official hearings and news"],"fr":["Vidéothèque officielle","Affiches traduites","Financement participatif officiel · Ulule","Toutes les vidéos sur YouTube","Lire les vidéos officielles","Adaptations traduites par topic.earth, distinctes des visuels officiels. Campagne originale : Un commun accord.","Choisissez Piste audio ou Sous-titres → Traduire automatiquement si disponible.","Auditions et actualités officielles"],"nl":["Officiële videotheek","Vertaalde posters","Officiële crowdfunding · Ulule","Alle video's op YouTube","Officiële video's afspelen","Vertaalde bewerkingen door topic.earth, geen originele officiële afbeeldingen. Originele campagne: Un commun accord.","Kies Audiotrack of Ondertiteling → Automatisch vertalen indien beschikbaar.","Officiële hoorzittingen en nieuws"],"de":["Offizielle Videothek","Übersetzte Plakate","Offizielles Crowdfunding · Ulule","Alle Videos auf YouTube","Offizielle Videos abspielen","Übersetzte Bearbeitungen von topic.earth, keine offiziellen Originalgrafiken. Originalkampagne: Un commun accord.","Wählen Sie Audiospur oder Untertitel → Automatisch übersetzen, sofern verfügbar.","Offizielle Anhörungen und Nachrichten"]};
+const mobilizationVideo = 'https://www.youtube.com/shorts/Bf545U0Vfec';
+const campaignDeadline = Date.parse('2026-12-12T00:00:00+01:00');
+function unCommunAccordCampaignNotice() {
+ const campaignLabel = Date.now() < campaignDeadline
+  ? 'Apporter un soutien symbolique de 1 € sur Ulule'
+  : 'Consulter la campagne sur Ulule';
+ return '<section lang="fr" aria-label="Appel de mobilisation du 10 décembre 2026">' +
+  '<p><strong>Un commun accord · dernière ligne droite jusqu’au vendredi 11 décembre 2026 à minuit (heure de Paris)</strong></p>' +
+  '<p>Dans leur appel du 10 décembre, les organisateurs annoncent plus de 450 000 soutiens. Il reste environ 50 000 personnes à mobiliser pour atteindre l’objectif de 500 000 soutiens.</p>' +
+  '<p>Cette assemblée citoyenne indépendante et apartisane réunit 150 personnes tirées au sort en France. Elle cherche des terrains d’entente sur des sujets comme l’alimentation, les transports, l’intelligence artificielle et la gestion de l’eau.</p>' +
+  '<p>' + link(ulule,campaignLabel) + ' · ' + link(mobilizationVideo,'Voir la vidéo de mobilisation') + '</p></section>';
+}
 export function unCommunAccordLinks(language) {
  const lang = String(language || 'en').split('-')[0];
  const c = libraryLabels[lang] || libraryLabels.en;
  const href = libraryUrl + '?lang=' + (libraryLabels[lang] ? lang : 'en');
- return '<details style="margin:12px 0;padding:10px;border:1px solid #89945a;border-radius:8px"><summary style="cursor:pointer">✓ '+c[0]+'</summary><p>'+link(href+'#videos',c[0])+' · '+link('https://www.youtube.com/@Un_commun_accord/videos',c[3])+'</p><p>'+c[6]+'</p></details><p>'+link(href+'#gallery','▧ '+c[1])+'</p><p>'+link(ulule,'↗ '+c[2])+'</p>';
+ return unCommunAccordCampaignNotice() + '<details style="margin:12px 0;padding:10px;border:1px solid #89945a;border-radius:8px"><summary style="cursor:pointer">✓ '+c[0]+'</summary><p>'+link(href+'#videos',c[0])+' · '+link('https://www.youtube.com/@Un_commun_accord/videos',c[3])+'</p><p>'+c[6]+'</p></details><p>'+link(href+'#gallery','▧ '+c[1])+'</p><p>'+link(ulule,'↗ '+c[2])+'</p>';
 }
 const copy = {
  en: {
@@ -53,5 +65,5 @@ export const UN_COMMUN_ACCORD_TOPICS = [{
  locationNotes:'Paris is the city hosting the deliberation weekends; not a precise venue.',
  mediaTokens:[{id:'uca-introduction',mediaType:'youtube',provider:'youtube',videoId,url:thumbnail,thumbnailUrl:thumbnail,sourceUrl:watch,embedUrl:'https://www.youtube-nocookie.com/embed/'+videoId,sourceName:'Un commun accord · introduction',watermarkText:'Un commun accord · YouTube',generated:false}],
  researchSources:[{name:'Un commun accord · official website',url:site,category:'primary',verified:true,reliability:'medium',notes:'Initiative’s own description; not independent verification.'},{name:'Official video library',url:'https://www.youtube.com/@Un_commun_accord/videos',category:'media',verified:true,reliability:'medium'},{name:'Introduction video',url:watch,category:'media',verified:false,reliability:'needs-review',notes:'Transcript and translated tracks not verified.'},{name:'Official crowdfunding · Ulule',url:ulule,category:'primary',verified:true,reliability:'medium',notes:'External funding page; no funds collected by topic.earth.'}],
- topicStory:{enabled:true,title,style:'story-card',themeMode:'world',html:story,createdAt:'2026-11-30T00:00:00Z',updatedAt:'2026-11-30T00:00:00Z'}
+ topicStory:{enabled:true,title,style:'story-card',themeMode:'world',html:story,createdAt:'2026-11-30T00:00:00Z',updatedAt:'2026-12-10T00:00:00Z'}
 }];
