@@ -1,0 +1,4 @@
+/* The complete chronology scrolls with the layer panel instead of being clipped. */
+.layer-item[data-layer-id="carbon-history"].expanded .layer-news {
+  max-height: none;
+}

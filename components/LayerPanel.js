@@ -453,7 +453,10 @@ export class LayerPanel {
       if (layer.id !== 'space') {
         const previewLimit = Number(layer.previewLimit);
         if (this.layerFilter === 'main') layerNews = editorialTopicOrder(layerNews, layer);
-        layerNews = LocalWorkspace.sort(layerNews, 'topics').slice(0, Number.isFinite(previewLimit) && previewLimit > 0 ? previewLimit : 5);
+        layerNews = LocalWorkspace.sort(layerNews, 'topics');
+        if (layer.previewLimit !== 'all') {
+          layerNews = layerNews.slice(0, Number.isFinite(previewLimit) && previewLimit > 0 ? previewLimit : 5);
+        }
       }
     }
 
