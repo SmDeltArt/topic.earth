@@ -25,3 +25,9 @@ Added the author-supplied chapter exports for Santa Barbara (1969), IPCC (1988),
 ## CH11–CH15 embedded exports — 10 December 2026
 
 Added the author-supplied exports for Deepwater Horizon (2010), Carbon Majors research (2013), Paris Agreement (2015), ExxonMobil projections study (2023), and Carbon Majors database (2024). All are 1280×720. Supplied durations are about 4.01, 8.064, 4.01, 8.00, and 6.016 seconds respectively. The web copies preserve supplied timings and original AAC audio streams, verified with matching audio-stream hashes. No added speech or artificial duration. Chapters 01–15 now have mapped videos; the complete layer list and chronological navigation remain available. Historical/visual accuracy remains pending review, separate from technical playback verification.
+
+## CH16–CH20 embedded exports — 10 December 2026
+
+Mapped the supplied Hormuz, natural carbon cycle, Industrial Revolution, Great Acceleration and 2022 energy-crisis clips to production chapters 16–20. Chapters 17–20 now have source-checked topic records. Dates for the pre-industrial cycle, Industrial Revolution and Great Acceleration are contextual period markers, explained in the topic text. The public timeline remains chronological, so these contextual chapters appear at their historical dates rather than production-number order.
+
+Source durations are 8 seconds for CH16, CH17, CH18 and CH20, and 11.6 seconds for CH19. Web copies preserve source resolutions and original AAC audio streams, verified with matching audio-stream hashes. Source review is separate from visual accuracy; CH18 includes a note about later industrial features in the conceptual reconstruction. No additional drafts were promoted.

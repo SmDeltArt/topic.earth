@@ -971,17 +971,18 @@
         "square": "assets/topics/carbon-history/carbon-history-hormuz-pump-prices-2026/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Oil shipping chokepoint and European fuel station, no fabricated price labels",
@@ -1003,20 +1004,30 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-16.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 8,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
         }
-      }
+      },
+      "chapterNumber": 16
     },
     {
       "id": "carbon-history-preindustrial-carbon-cycle",
       "title": "Pre-industrial carbon cycle",
       "track": "science-understanding",
-      "stage": "editorial-draft",
+      "stage": "existing",
       "imageBrief": "Atmosphere, forest, soil, river and ocean carbon exchange; text-free arrows, no invented numerical values",
       "preserveEvidence": true,
       "number": 17,
@@ -1026,18 +1037,19 @@
         "square": "assets/topics/carbon-history/carbon-history-preindustrial-carbon-cycle/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
-        "narrationScript": null,
+        "status": "video-available",
+        "narrationScript": "data/carbon-history-topics.js",
         "scene": {
           "brief": "Atmosphere, forest, soil, river and ocean carbon exchange; text-free arrows, no invented numerical values",
           "referenceImages": [],
@@ -1058,20 +1070,39 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-17.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 8,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
-          "historicalReferences": "pending",
+          "historicalReferences": "source-reviewed",
           "visualAccuracy": "pending",
           "sync": "pending"
         }
-      }
+      },
+      "chapterNumber": 17,
+      "sources": [
+        {
+          "name": "NASA: The Carbon Cycle",
+          "url": "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/",
+          "category": "official",
+          "reliability": "primary",
+          "verified": true
+        }
+      ]
     },
     {
       "id": "carbon-history-industrial-revolution",
       "title": "Industrial Revolution",
       "track": "fossil-carbon-system",
-      "stage": "editorial-draft",
+      "stage": "existing",
       "imageBrief": "Coal mines, steam engines and early industrial city",
       "preserveEvidence": true,
       "number": 18,
@@ -1081,18 +1112,19 @@
         "square": "assets/topics/carbon-history/carbon-history-industrial-revolution/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
-        "narrationScript": null,
+        "status": "video-available",
+        "narrationScript": "data/carbon-history-topics.js",
         "scene": {
           "brief": "Coal mines, steam engines and early industrial city",
           "referenceImages": [],
@@ -1113,20 +1145,46 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-18.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 8,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
-          "historicalReferences": "pending",
+          "historicalReferences": "source-reviewed",
           "visualAccuracy": "pending",
           "sync": "pending"
         }
-      }
+      },
+      "chapterNumber": 18,
+      "sources": [
+        {
+          "name": "Science Museum: Steaming Through the Centuries",
+          "url": "https://blog.sciencemuseum.org.uk/steaming-through-the-centuries/",
+          "category": "official",
+          "reliability": "primary",
+          "verified": true
+        },
+        {
+          "name": "Science Museum: In Pursuit of Power",
+          "url": "https://blog.sciencemuseum.org.uk/a-new-age/",
+          "category": "official",
+          "reliability": "primary",
+          "verified": true
+        }
+      ]
     },
     {
       "id": "carbon-history-great-acceleration",
       "title": "Great Acceleration",
       "track": "fossil-carbon-system",
-      "stage": "editorial-draft",
+      "stage": "existing",
       "imageBrief": "Postwar mass production, roads, urban growth and consumption",
       "preserveEvidence": true,
       "number": 19,
@@ -1136,18 +1194,19 @@
         "square": "assets/topics/carbon-history/carbon-history-great-acceleration/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
-        "narrationScript": null,
+        "status": "video-available",
+        "narrationScript": "data/carbon-history-topics.js",
         "scene": {
           "brief": "Postwar mass production, roads, urban growth and consumption",
           "referenceImages": [],
@@ -1168,20 +1227,39 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-19.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 11.6,
+          "width": 1920,
+          "height": 1080
+        },
         "cues": [],
         "review": {
-          "historicalReferences": "pending",
+          "historicalReferences": "source-reviewed",
           "visualAccuracy": "pending",
           "sync": "pending"
         }
-      }
+      },
+      "chapterNumber": 19,
+      "sources": [
+        {
+          "name": "The trajectory of the Anthropocene: The Great Acceleration",
+          "url": "https://www.stockholmresilience.org/publications/publications/2016-04-18-the-trajectory-of-the-anthropocene-the-great-acceleration.html",
+          "category": "scientific",
+          "reliability": "scholarly",
+          "verified": true
+        }
+      ]
     },
     {
       "id": "carbon-history-russia-ukraine-energy",
       "title": "Russia–Ukraine energy crisis",
       "track": "energy-geopolitics",
-      "stage": "editorial-draft",
+      "stage": "existing",
       "imageBrief": "Energy trade networks and alternative supply routes, conceptual not a current map",
       "preserveEvidence": true,
       "number": 20,
@@ -1191,18 +1269,19 @@
         "square": "assets/topics/carbon-history/carbon-history-russia-ukraine-energy/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
-        "narrationScript": null,
+        "status": "video-available",
+        "narrationScript": "data/carbon-history-topics.js",
         "scene": {
           "brief": "Energy trade networks and alternative supply routes, conceptual not a current map",
           "referenceImages": [],
@@ -1223,14 +1302,40 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-20.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 8,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
-          "historicalReferences": "pending",
+          "historicalReferences": "source-reviewed",
           "visualAccuracy": "pending",
           "sync": "pending"
         }
-      }
+      },
+      "chapterNumber": 20,
+      "sources": [
+        {
+          "name": "IEA: 2022 Energy Crisis",
+          "url": "https://www.iea.org/topics/2022-energy-crisis",
+          "category": "official",
+          "reliability": "primary",
+          "verified": true
+        },
+        {
+          "name": "IEA: Gas Market Report Q1-2023",
+          "url": "https://www.iea.org/reports/gas-market-report-q1-2023",
+          "category": "official",
+          "reliability": "primary",
+          "verified": true
+        }
+      ]
     },
     {
       "id": "carbon-history-hormuz-recovery",

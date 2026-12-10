@@ -24,6 +24,7 @@ const makeCarbonHistoryTopic = ({
   title,
   date,
   periodEnd = '',
+  chronologyType = 'milestone',
   country,
   region,
   lat,
@@ -55,7 +56,7 @@ const makeCarbonHistoryTopic = ({
   carbonHistory: {
     sequence,
     track,
-    chronologyType: 'milestone',
+    chronologyType,
     periodStart: date,
     periodEnd,
     confidence,
@@ -405,5 +406,120 @@ export const CARBON_HISTORY_TOPICS = [
       source('IEA: Oil markets strain to plug the Middle East supply gap', 'https://www.iea.org/commentaries/oil-markets-strain-to-plug-the-gap-left-by-middle-east-supply-shortfall', 'scientific'),
       source('AP: Strait of Hormuz, oil exports and prices', 'https://apnews.com/article/2b126da67b09de2f328846eb656abe0e', 'media')
     ]
-  })
+  }),
+  Object.assign(makeCarbonHistoryTopic({
+  "id": "carbon-history-preindustrial-carbon-cycle",
+  "sequence": 170,
+  "track": "science-understanding",
+  "title": "Before industry: the natural carbon cycle",
+  "date": "1750-01-01",
+  "chronologyType": "context",
+  "country": "Global",
+  "region": "Pre-industrial context",
+  "lat": 0,
+  "lon": 0,
+  "sourceName": "NASA Earth Observatory",
+  "sourceUrl": "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/",
+  "summary": "Before large-scale industrial emissions, carbon already moved between the atmosphere, living organisms, soils, oceans and rocks. Plants and ocean life take up carbon; respiration, decomposition and other processes return it. These exchanges operate over very different timescales.",
+  "insight": "This is a contextual chapter, not an event on a particular day. The displayed year 1750 is a reference point for the pre-industrial period. The natural carbon cycle was dynamic, not perfectly static. Burning fossil fuels adds carbon that was stored underground over geological timescales.",
+  "sources": [
+    {
+      "name": "NASA: The Carbon Cycle",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-carbon-cycle/",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    }
+  ]
+}), { hideGlobeMarker: true }),
+  makeCarbonHistoryTopic({
+  "id": "carbon-history-industrial-revolution",
+  "sequence": 180,
+  "track": "fossil-carbon-system",
+  "title": "Coal and steam transform industrial production",
+  "date": "1760-01-01",
+  "periodEnd": "1830-12-31",
+  "chronologyType": "period",
+  "country": "United Kingdom",
+  "region": "Britain · Industrial Revolution",
+  "lat": 52.478,
+  "lon": -1.902,
+  "sourceName": "Science Museum",
+  "sourceUrl": "https://blog.sciencemuseum.org.uk/steaming-through-the-centuries/",
+  "summary": "During Britain's Industrial Revolution, coal-fired steam engines supplied mechanical power for mines and factories. Industrialization developed gradually and alongside water, wind, human and animal power; it did not begin everywhere at the same time.",
+  "insight": "The period 1760–1830 follows the Science Museum's framing of the British Industrial Revolution. It is an approximate historical period, not a single invention date. The supplied reconstruction illustrates machinery and working conditions; it is not evidence of a particular documented factory. The supplied AI video contains later industrial features, including large cooling towers. It is a conceptual industrial montage rather than a literal reconstruction of Britain in 1760–1830.",
+  "sources": [
+    {
+      "name": "Science Museum: Steaming Through the Centuries",
+      "url": "https://blog.sciencemuseum.org.uk/steaming-through-the-centuries/",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "Science Museum: In Pursuit of Power",
+      "url": "https://blog.sciencemuseum.org.uk/a-new-age/",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    }
+  ]
+}),
+  Object.assign(makeCarbonHistoryTopic({
+  "id": "carbon-history-great-acceleration",
+  "sequence": 190,
+  "track": "fossil-carbon-system",
+  "title": "The Great Acceleration changes humanity's planetary footprint",
+  "date": "1950-01-01",
+  "chronologyType": "period",
+  "country": "Global",
+  "region": "Post-1950 world",
+  "lat": 0,
+  "lon": 0,
+  "sourceName": "Stockholm Resilience Centre",
+  "sourceUrl": "https://www.stockholmresilience.org/publications/publications/2016-04-18-the-trajectory-of-the-anthropocene-the-great-acceleration.html",
+  "summary": "Many indicators of production, transport, consumption and environmental change accelerated after 1950. Researchers describe these linked socioeconomic and Earth-system trends as the Great Acceleration.",
+  "insight": "Growth and responsibility were distributed unequally between societies and income groups. This chapter introduces a historical pattern, not a claim that every indicator rose everywhere at the same rate. The year 1950 is a period marker rather than a precise start date.",
+  "sources": [
+    {
+      "name": "The trajectory of the Anthropocene: The Great Acceleration",
+      "url": "https://www.stockholmresilience.org/publications/publications/2016-04-18-the-trajectory-of-the-anthropocene-the-great-acceleration.html",
+      "category": "scientific",
+      "reliability": "scholarly",
+      "verified": true
+    }
+  ]
+}), { hideGlobeMarker: true }),
+  makeCarbonHistoryTopic({
+  "id": "carbon-history-russia-ukraine-energy",
+  "sequence": 200,
+  "track": "energy-geopolitics",
+  "title": "Russia's invasion of Ukraine exposes energy dependence",
+  "date": "2022-02-24",
+  "country": "Europe",
+  "region": "European energy systems",
+  "lat": 50.85,
+  "lon": 4.35,
+  "sourceName": "International Energy Agency",
+  "sourceUrl": "https://www.iea.org/topics/2022-energy-crisis",
+  "summary": "Russia's full-scale invasion of Ukraine in February 2022 intensified an existing global energy crisis. Reduced Russian pipeline gas deliveries pushed Europe to seek alternative supplies, including liquefied natural gas, while prices and supply pressures affected consumers beyond Europe.",
+  "insight": "This is a dated historical chapter about the 2022 crisis. The supplied video is a representative reconstruction of civilian energy infrastructure, not footage of an attack, a specific terminal or current trade routes. Energy security, affordability and emissions reduction must be considered together.",
+  "sensitivity": "sensitive",
+  "sources": [
+    {
+      "name": "IEA: 2022 Energy Crisis",
+      "url": "https://www.iea.org/topics/2022-energy-crisis",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "IEA: Gas Market Report Q1-2023",
+      "url": "https://www.iea.org/reports/gas-market-report-q1-2023",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    }
+  ]
+})
 ];
