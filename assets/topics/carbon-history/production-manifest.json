@@ -341,17 +341,18 @@
         "square": "assets/topics/carbon-history/carbon-history-santa-barbara-1969/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Offshore drilling pollution reaching California coastal habitat",
@@ -373,7 +374,16 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-06.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 4.01,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -394,17 +404,18 @@
         "square": "assets/topics/carbon-history/carbon-history-ipcc-1988/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "International scientists reviewing climate evidence and measurements",
@@ -426,7 +437,16 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-07.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 4.01,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -447,17 +467,18 @@
         "square": "assets/topics/carbon-history/carbon-history-exxon-valdez-1989/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Alaskan coastal ecosystem and oil spill cleanup",
@@ -479,7 +500,16 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-08.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 4.01,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -500,17 +530,18 @@
         "square": "assets/topics/carbon-history/carbon-history-unfccc-1992/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Rio Earth Summit international environmental cooperation",
@@ -532,7 +563,16 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-09.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 3.539002,
+          "width": 1920,
+          "height": 1080
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -553,17 +593,18 @@
         "square": "assets/topics/carbon-history/carbon-history-kyoto-1997/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Kyoto climate treaty negotiations",
@@ -585,7 +626,16 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-10.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 4.01,
+          "width": 1280,
+          "height": 720
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
