@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topic-earth-shell-v54-carbon-video-ch20';
+const CACHE_NAME = 'topic-earth-shell-v55-carbon-complete';
 const APP_SHELL = [
   './lib/weather-models.mjs?v=weather-mesh-20261015',
   './assets/models/weather-symbols.glb?v=weather-mesh-20261015',

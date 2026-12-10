@@ -386,27 +386,38 @@ export const CARBON_HISTORY_TOPICS = [
     ]
   }),
   makeCarbonHistoryTopic({
-    id: 'carbon-history-hormuz-pump-prices-2026',
-    sequence: 160,
-    track: 'fossil-carbon-system',
-    title: 'Hormuz disruption reaches European fuel pumps',
-    date: '2026-09-14',
-    country: 'European Union',
-    region: 'Europe',
-    lat: 50.85,
-    lon: 4.35,
-    sourceName: 'European Commission Weekly Oil Bulletin',
-    sourceUrl: 'https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en',
-    summary: 'With Middle East oil flows still disrupted, the EU weekly average reached about EUR 1.92 per litre for Euro 95 petrol and EUR 2.08 per litre for diesel. The pump-price rise made a distant shipping crisis visible in everyday transport costs across Europe.',
-    insight: 'This is a dated market snapshot, not a claim that crude was trading at USD 120 per barrel. The IEA reported a 2026 peak near USD 105 per barrel on 23 July and North Sea Dated near USD 92 in August; renewed disruption then pushed benchmark prices upward again. Pump prices also reflect refining margins, taxes, exchange rates, inventories, and time lags. Venezuela remains part of the wider supply picture, but should be linked only when a source demonstrates its specific contribution to this price move.',
-    sensitivity: 'sensitive',
-    sources: [
-      source('European Commission: Weekly Oil Bulletin', 'https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en'),
-      source('IEA: Oil Market Report, September 2026', 'https://www.iea.org/reports/oil-market-report-september-2026', 'scientific'),
-      source('IEA: Oil markets strain to plug the Middle East supply gap', 'https://www.iea.org/commentaries/oil-markets-strain-to-plug-the-gap-left-by-middle-east-supply-shortfall', 'scientific'),
-      source('AP: Strait of Hormuz, oil exports and prices', 'https://apnews.com/article/2b126da67b09de2f328846eb656abe0e', 'media')
-    ]
-  }),
+  "id": "carbon-history-hormuz-pump-prices-2026",
+  "sequence": 160,
+  "track": "fossil-carbon-system",
+  "title": "Hormuz: oil routes and everyday fuel costs",
+  "date": "2026-01-01",
+  "chronologyType": "context",
+  "country": "Oman / Iran",
+  "region": "Strait of Hormuz · global energy trade",
+  "lat": 26.56,
+  "lon": 56.25,
+  "sourceName": "U.S. Energy Information Administration",
+  "sourceUrl": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+  "summary": "The Strait of Hormuz connects the Persian Gulf with the Gulf of Oman and is a major route for the international oil trade. This chapter links that supply chain with everyday fuel use: disruptions can affect shipping costs and oil markets, while refining, distribution and taxes also shape prices at the pump.",
+  "insight": "The year 2026 is a context marker for this explanatory chapter. The map pin identifies the Strait of Hormuz as the reference geography. The supplied AI video uses conceptual shipping and fuel-station imagery; its opening vessel is not an accurate oil-tanker depiction. It should not be read as documentary footage of a particular incident. Pump prices vary by place and time, and this chapter does not assert a specific current price or supply disruption.",
+  "sensitivity": "sensitive",
+  "sources": [
+    {
+      "name": "EIA: World Oil Transit Chokepoints",
+      "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "EIA: Factors affecting gasoline prices (U.S. explanation of price components)",
+      "url": "https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    }
+  ]
+}),
   Object.assign(makeCarbonHistoryTopic({
   "id": "carbon-history-preindustrial-carbon-cycle",
   "sequence": 170,
@@ -521,5 +532,60 @@ export const CARBON_HISTORY_TOPICS = [
       "verified": true
     }
   ]
-})
+}),
+  Object.assign(makeCarbonHistoryTopic({
+  "id": "carbon-history-shared-future-2026",
+  "sequence": 210,
+  "track": "policy-and-accountability",
+  "title": "The future we are handing over",
+  "date": "2026-12-10",
+  "chronologyType": "editorial-conclusion",
+  "country": "Global",
+  "region": "2026 · Shared future",
+  "lat": 0,
+  "lon": 0,
+  "sourceName": "UNEP, WMO and UNICEF",
+  "sourceUrl": "https://www.unep.org/en/publications/report/emissions-gap-report-2026",
+  "summary": "An editorial conclusion to Carbon History, grounded in the climate evidence available in December 2026. UNEP reports a continuing gap between climate action and agreed goals; WMO documents continuing climate impacts; UNICEF describes overlapping risks to children's lives and rights. Youth protests in 2026 connected climate justice with education, living costs and the future.",
+  "insight": "<p>This editorial conclusion connects the cited climate evidence and youth voices with a call for intergenerational responsibility. Responsibility for emissions, capacity to act and exposure to harm are unequal.</p><h3>We know</h3><p>Twenty twenty-six. We know the damage. Yet we keep burning, extracting, and handing the bill to tomorrow.</p><h3>An inherited future</h3><p>Young people inherit risks they did not choose. Many look at our promises and see their future slipping away.</p><h3>The right to be heard</h3><p>They march, organize, and demand to be heard. They are asking us to protect the world they must live in.</p><h3>Responsibility</h3><p>We cannot undo every loss. But every fraction of warming matters. Their future is still our responsibility.</p><p>Youth protests bring different demands and experiences together. Reports from 2026 document calls for climate justice, education and a more secure future. Decisions taken now will shape the severity of future warming and the risks inherited by younger generations.</p>",
+  "sensitivity": "sensitive",
+  "reviewStatus": "editorial",
+  "sources": [
+    {
+      "name": "UNEP: Emissions Gap Report 2026",
+      "url": "https://www.unep.org/en/publications/report/emissions-gap-report-2026",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "WMO: State of the Climate Update for COP31",
+      "url": "https://wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "UNICEF: Children's Climate Risk Report 2026",
+      "url": "https://www.unicef.org/reports/childrens-climate-risk-report-2026",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "Reuters: Student protests across Europe, 20 November 2026",
+      "url": "https://www.investing.com/news/world-news/student-protests-held-across-europe-with-demands-from-school-funding-to-climate-5042267",
+      "category": "media",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "United Nations: Hear Us",
+      "url": "https://www.un.org/en/peaceandsecurity/hear-us",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    }
+  ]
+}), { hideGlobeMarker: true, isEditorialConclusion: true })
 ];

@@ -1016,12 +1016,30 @@
         },
         "cues": [],
         "review": {
-          "historicalReferences": "pending",
+          "historicalReferences": "source-reviewed",
           "visualAccuracy": "pending",
-          "sync": "pending"
+          "sync": "pending",
+          "notes": "Generic cargo-vessel opening retained pending user replacement; topic wording now explains oil routes and fuel costs without a dated price claim."
         }
       },
-      "chapterNumber": 16
+      "chapterNumber": 16,
+      "title": "Hormuz: oil routes and everyday fuel costs",
+      "sources": [
+        {
+          "name": "EIA: World Oil Transit Chokepoints",
+          "url": "https://www.eia.gov/international/content/analysis/special_topics/World_Oil_Transit_Chokepoints/",
+          "category": "official",
+          "reliability": "primary",
+          "verified": true
+        },
+        {
+          "name": "EIA: Factors affecting gasoline prices (U.S. explanation of price components)",
+          "url": "https://www.eia.gov/energyexplained/gasoline/factors-affecting-gasoline-prices.php",
+          "category": "official",
+          "reliability": "primary",
+          "verified": true
+        }
+      ]
     },
     {
       "id": "carbon-history-preindustrial-carbon-cycle",
@@ -2106,6 +2124,104 @@
           "sync": "pending"
         }
       }
+    },
+    {
+      "id": "carbon-history-shared-future-2026",
+      "number": 35,
+      "chapterNumber": 21,
+      "title": "The future we are handing over",
+      "stage": "existing",
+      "track": "policy-and-accountability",
+      "preserveEvidence": true,
+      "media": {
+        "status": "video-available"
+      },
+      "audio": {
+        "status": "embedded-video-audio",
+        "tts": false
+      },
+      "production": {
+        "status": "video-available",
+        "narrationScript": "data/carbon-history-topics.js",
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-21.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 32,
+          "width": 1920,
+          "height": 1080
+        },
+        "scenes": [
+          {
+            "id": "CH21-S01",
+            "title": "We know",
+            "targetSeconds": 8,
+            "status": "included-in-author-approved-export"
+          },
+          {
+            "id": "CH21-S02",
+            "title": "An inherited future",
+            "targetSeconds": 8,
+            "status": "included-in-author-approved-export"
+          },
+          {
+            "id": "CH21-S03",
+            "title": "The right to be heard",
+            "targetSeconds": 8,
+            "status": "included-in-author-approved-export"
+          },
+          {
+            "id": "CH21-S04",
+            "title": "Responsibility",
+            "targetSeconds": 8,
+            "status": "included-in-author-approved-export"
+          }
+        ],
+        "review": {
+          "historicalReferences": "source-reviewed",
+          "visualAccuracy": "pending",
+          "sync": "author-approved-export"
+        }
+      },
+      "sources": [
+        {
+          "name": "UNEP: Emissions Gap Report 2026",
+          "url": "https://www.unep.org/en/publications/report/emissions-gap-report-2026",
+          "category": "official",
+          "reliability": "primary",
+          "verified": true
+        },
+        {
+          "name": "WMO: State of the Climate Update for COP31",
+          "url": "https://wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31",
+          "category": "official",
+          "reliability": "primary",
+          "verified": true
+        },
+        {
+          "name": "UNICEF: Children's Climate Risk Report 2026",
+          "url": "https://www.unicef.org/reports/childrens-climate-risk-report-2026",
+          "category": "official",
+          "reliability": "primary",
+          "verified": true
+        },
+        {
+          "name": "Reuters: Student protests across Europe, 20 November 2026",
+          "url": "https://www.investing.com/news/world-news/student-protests-held-across-europe-with-demands-from-school-funding-to-climate-5042267",
+          "category": "media",
+          "reliability": "primary",
+          "verified": true
+        },
+        {
+          "name": "United Nations: Hear Us",
+          "url": "https://www.un.org/en/peaceandsecurity/hear-us",
+          "category": "official",
+          "reliability": "primary",
+          "verified": true
+        }
+      ]
     }
   ],
   "introduction": {
@@ -2140,5 +2256,10 @@
     "tts": false,
     "textVisible": true,
     "blockedAutoplay": "Explicit play with sound; never silently mute"
+  },
+  "documentary": {
+    "finalChapter": 21,
+    "closingChapterId": "carbon-history-shared-future-2026",
+    "chapterNumbers": "Production identifiers; the public timeline remains sorted by historical date."
   }
 }
