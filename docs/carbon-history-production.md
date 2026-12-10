@@ -41,3 +41,8 @@ Added the author-approved CH21 conclusion, The Future We Are Handing Over, with 
 ## CH07–CH10 eight-second replacements — 10 December 2026
 
 Replaced chapters 07–10 with the author-supplied eight-second 1280×720 exports. Original AAC audio streams are preserved and checked against the supplied files. Existing topic IDs, video paths, autoplay behavior, visible text and chronological navigation are retained. Binary uploads are assembled from bounded chunks and their Git blob hashes must match the prepared files before publication. CH06 retains its prior published media.
+
+
+## Additional approved film topics — 10 December 2026
+
+Added sixteen independent film topics for CH04 and CH06–CH20, retaining all prior historical topics and their mappings. Each film topic links to its historical chapter, has its own video path, retains visible text and uses original embedded audio without TTS. CH19 is explicitly assigned to Hormuz per the author’s correction, with U.S./IDF strikes on Iran and shipping disruption sourced to the House of Commons Library briefing. CH18 retains its supplied 11.22-second duration; the other new clips are eight seconds. Media were fully decoded and original AAC packet hashes checked. Upload Git blob hashes are verified against prepared files.
