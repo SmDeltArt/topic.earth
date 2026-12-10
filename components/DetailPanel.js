@@ -1,3 +1,4 @@
+import { CARBON_HISTORY_VIDEOS, isCarbonHistoryTopic, renderCarbonHistoryVideo, mountCarbonHistoryVideo } from '../lib/carbon-history-video.mjs?v=20261210';
 import { carbonHistoryIntroAction, carbonHistoryIntroStory } from '../data/carbon-history-intro.mjs?v=story-20261201';
 import { topicShareUrl } from '../lib/topic-router.mjs?v=carbon-read-20261201';
 import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=featured-20261130';
@@ -717,7 +718,7 @@ export class DetailPanel {
       } else if (action === 'toggle-detail-compact') {
         this.toggleCompactMode();
       } else if (action === 'read-carbon-history') {
-        this.callbacks.onReadCarbonHistory?.(this.currentPoint);
+        this.readCurrentTopic();
       } else if (action === 'explore-carbon-history') {
         this.callbacks.onExploreCarbonHistory?.();
       } else if (action === 'share-public-topic') {
@@ -3076,6 +3077,8 @@ Keep response concise (3-4 sentences).`;
     this.container.querySelectorAll('.detail-translate-btn, .detail-read-btn').forEach(button => {
       button.hidden = !available;
     });
+    const read = this.container.querySelector('.detail-read-btn');
+    if (read && isCarbonHistoryTopic(this.currentPoint)) read.hidden = true;
     const translate = this.container.querySelector('.detail-translate-btn');
     if (translate) {
       translate.querySelector('[data-topic-language-code]').textContent = language.toUpperCase();
@@ -3105,6 +3108,10 @@ Keep response concise (3-4 sentences).`;
   readCurrentTopic() {
     const topic = this.currentPoint;
     if (!topic) return;
+    if (isCarbonHistoryTopic(topic)) {
+      this.container.querySelector('[data-carbon-history-video]')?.play()?.catch(() => {});
+      return;
+    }
     this.callbacks.onReadTopic?.(topic);
   }
 
@@ -3117,6 +3124,8 @@ Keep response concise (3-4 sentences).`;
   }
 
   renderDetail(point) {
+    this.disposeCarbonHistoryVideo?.();
+    this.disposeCarbonHistoryVideo = null;
     this.updateTopicLanguageControls();
     const originalPoint = point;
     const language = this.getTopicTranslationLanguage();
@@ -3176,7 +3185,8 @@ Keep response concise (3-4 sentences).`;
 
     let mediaHtml = '';
     const mediaTokens = this.getMediaTokensForPoint(point);
-    const hasCarbonHistory = point.isCarbonHistory || point.carbonHistory;
+    const hasCarbonHistory = isCarbonHistoryTopic(point);
+    const carbonHistoryVideoHtml = renderCarbonHistoryVideo(point, value => this.escapeHtml(value));
     const hasCarbonHistoryBanner = hasCarbonHistory && mediaTokens.length > 0;
     const bannerToken = hasCarbonHistoryBanner ? mediaTokens[0] : null;
     const mediaGridTokens = hasCarbonHistoryBanner ? mediaTokens.slice(1) : mediaTokens;
@@ -3193,7 +3203,7 @@ Keep response concise (3-4 sentences).`;
           ${this.renderMediaTokenImage(bannerToken, 'carbon-history-banner-image', `${point.title || 'Carbon History'} banner`)}
         </button>
       </div>
-    ` : (hasCarbonHistory ? this.renderGeneratedCarbonHistoryBanner(point) : '');
+    ` : (hasCarbonHistory && !CARBON_HISTORY_VIDEOS[point.id] ? this.renderGeneratedCarbonHistoryBanner(point) : '');
 
     if (mediaGridTokens.length > 0) {
       mediaHtml = `
@@ -3316,7 +3326,7 @@ Keep response concise (3-4 sentences).`;
       </div>
 
       ${point.id==='carbon-history-intro' ? `<button type="button" class="btn-primary topic-action-btn" data-action="explore-carbon-history">🌍 ${this.escapeHtml(carbonHistoryIntroAction(this.getCurrentLanguage()))}</button>` : ''}
-      ${point.category==='carbon-history' ? `<button type="button" class="btn-primary topic-action-btn" data-action="read-carbon-history">▶ ${this.escapeHtml(({fr:'Écouter la chronologie (EN)',nl:'Luister naar de tijdlijn (EN)',de:'Zeitleiste anhören (EN)'})[this.getCurrentLanguage().split('-')[0]]||'Read timeline (EN)')}</button>` : ''}
+      ${carbonHistoryVideoHtml}
       ${carbonHistoryBannerHtml}
       ${mediaHtml}
       ${topicStoryHtml}
@@ -3352,6 +3362,10 @@ Keep response concise (3-4 sentences).`;
 
       ${topicActions}
     `;
+    if (hasCarbonHistory) {
+      window.ttsManager?.stop?.();
+      this.disposeCarbonHistoryVideo = mountCarbonHistoryVideo(content);
+    }
     this.initFeverScenarioTransparencyChart(point);
     this.updateCompactSummary();
   }
@@ -12825,6 +12839,8 @@ Rules:
   }
   
   hide() {
+    this.disposeCarbonHistoryVideo?.();
+    this.disposeCarbonHistoryVideo = null;
     this.closeTopicStoryViewer?.();
     this.closeTopicEmbedViewer?.();
     this.container.querySelectorAll('video').forEach(video => video.pause());

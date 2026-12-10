@@ -41,17 +41,18 @@
         "square": "assets/topics/carbon-history/carbon-history-tyndall-1859/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Victorian laboratory heat absorption experiment, radiant heat source, gas tube and detector",
@@ -73,7 +74,13 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-01.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -94,17 +101,18 @@
         "square": "assets/topics/carbon-history/carbon-history-drake-well-1859/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Historic Drake Well wooden derrick and early petroleum extraction",
@@ -126,7 +134,13 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-02.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -147,17 +161,18 @@
         "square": "assets/topics/carbon-history/carbon-history-arrhenius-1896/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Early climate physics, scientist's calculation notebook and atmospheric infrared concept",
@@ -179,7 +194,13 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-03.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -200,17 +221,18 @@
         "square": "assets/topics/carbon-history/carbon-history-callendar-1938/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "1930s industrial landscape and comparison of historical temperature records",
@@ -232,7 +254,13 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-04.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -253,17 +281,18 @@
         "square": "assets/topics/carbon-history/carbon-history-keeling-curve-1958/square.webp"
       },
       "audio": {
-        "status": "planned",
+        "status": "embedded-video-audio",
         "narration": {
           "en": null,
           "fr": null,
           "nl": null,
           "de": null
         },
-        "music": null
+        "music": null,
+        "tts": false
       },
       "production": {
-        "status": "planned",
+        "status": "video-available",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Mauna Loa atmospheric sampling and seasonal carbon dioxide cycle",
@@ -285,7 +314,13 @@
           "music": null,
           "sfx": null
         },
-        "video": null,
+        "video": {
+          "src": "assets/topics/carbon-history/videos/chapter-05.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded",
+          "autoplay": true,
+          "muted": false
+        },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
@@ -1892,5 +1927,13 @@
     "evidence": "A (Natural)",
     "publisher": "topic.earth ASBL",
     "status": "editorial direction; independent DNA source not loaded"
+  },
+  "videoPlayback": {
+    "autoplay": true,
+    "muted": false,
+    "audio": "embedded",
+    "tts": false,
+    "textVisible": true,
+    "blockedAutoplay": "Explicit play with sound; never silently mute"
   }
 }
