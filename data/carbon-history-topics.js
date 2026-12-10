@@ -608,7 +608,76 @@ export const CARBON_HISTORY_TOPICS = [
       "verified": true
     }
   ]
-}), { hideGlobeMarker: true, isEditorialConclusion: true })
+}), { hideGlobeMarker: true, isEditorialConclusion: true }),
+  makeCarbonHistoryTopic({
+  "id": "carbon-history-crawford-lake-proposal-2023",
+  "sequence": 145,
+  "track": "science-understanding",
+  "title": "Crawford Lake selected as the Anthropocene reference candidate",
+  "date": "2023-07-11",
+  "country": "Canada",
+  "region": "Crawford Lake · Milton, Ontario",
+  "lat": 43.468,
+  "lon": -79.948,
+  "sourceName": "Brock University / Anthropocene Working Group",
+  "sourceUrl": "https://brocku.ca/brock-news/2023/07/international-experts-choose-brock-led-proposal-for-crawford-lake-as-site-for-proposed-anthropocene/",
+  "summary": "On 11 July 2023, the Anthropocene Working Group announced Crawford Lake as its preferred reference site for a proposed Anthropocene epoch. Annual sediment layers preserve evidence of industrial pollution and nuclear-weapons fallout. This was selection of a scientific candidate, not final recognition of a new epoch.",
+  "insight": "<p>Researchers count annual layers, called varves, and measure chemical and radioactive signals in sediment cores. The final proposal placed its boundary at a layer representing 1952, using an increase in plutonium fallout as the primary marker.</p><p>The international comparison also included Sihailongwan Maar Lake in China. Its plutonium record helps connect local sediment layers to a worldwide signal from atmospheric nuclear tests. Plutonium fallout and industrial fly ash are different indicators; the nuclear signal is not caused by burning coal.</p><p>Human environmental changes began much earlier. This proposed mid-twentieth-century boundary was intended as a precise reference for a geological unit, not the first human impact on nature.</p><p><a href=\"/main/carbon-history-anthropocene-decision-2024\">Continue to the 2024 decision</a></p>",
+  "sources": [
+    {
+      "name": "Brock University: Crawford Lake selection — 11 July 2023",
+      "url": "https://brocku.ca/brock-news/2023/07/international-experts-choose-brock-led-proposal-for-crawford-lake-as-site-for-proposed-anthropocene/",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "ICS: October 2023 formal proposal and supporting sites",
+      "url": "https://quaternary.stratigraphy.org/working-groups/anthropocene",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "Han et al. (2023): Sihailongwan Maar Lake — UCL repository",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10168947/",
+      "category": "scientific",
+      "reliability": "scholarly",
+      "verified": true
+    }
+  ]
+}),
+  Object.assign(makeCarbonHistoryTopic({
+  "id": "carbon-history-anthropocene-decision-2024",
+  "sequence": 147,
+  "track": "science-understanding",
+  "title": "Anthropocene epoch proposal: formal rejection confirmed",
+  "date": "2024-03-26",
+  "country": "Global",
+  "region": "International geological time scale",
+  "lat": 0,
+  "lon": 0,
+  "sourceName": "International Commission on Stratigraphy / IUGS",
+  "sourceUrl": "https://quaternary.stratigraphy.org/working-groups/anthropocene",
+  "summary": "A joint IUGS–ICS statement dated 26 March 2024 confirmed rejection of the proposal to make the Anthropocene a formal epoch of the Geological Time Scale. The 2023 selection of Crawford Lake therefore did not become a ratified geological boundary.",
+  "insight": "<p>The date here is the date printed on the joint statement hosted by the International Commission on Stratigraphy. It is separate from the 2023 site-selection announcement and earlier stages of the 2024 voting process.</p><p>The decision concerns the formal division of geological time. It does not erase the measured fallout, pollution, ecological changes or human influence recorded in sediments. Anthropocene continues to be used as a research and public-discussion concept.</p><p><a href=\"/main/carbon-history-crawford-lake-proposal-2023\">Review the 2023 Crawford Lake proposal</a></p>",
+  "sources": [
+    {
+      "name": "IUGS–ICS joint statement — 26 March 2024 on the ICS site",
+      "url": "https://quaternary.stratigraphy.org/working-groups/anthropocene",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    },
+    {
+      "name": "IUGS: Anthropocene decision statement",
+      "url": "https://www.iugs.org/the-anthropocene-iugs-ics-statement/",
+      "category": "official",
+      "reliability": "primary",
+      "verified": true
+    }
+  ]
+}), { hideGlobeMarker: true })
 ];
 
 // Former film URLs resolve to the single historical topic for each event.

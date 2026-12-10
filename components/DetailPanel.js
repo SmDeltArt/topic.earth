@@ -1,4 +1,5 @@
-import { CARBON_HISTORY_VIDEOS, isCarbonHistoryTopic, renderCarbonHistoryVideo, mountCarbonHistoryVideo } from '../lib/carbon-history-video.mjs?v=20261210-chronology';
+import { carbonHistoryTime } from '../lib/carbon-history-timeline.mjs?v=20261210-reader';
+import { CARBON_HISTORY_VIDEOS, isCarbonHistoryTopic, renderCarbonHistoryVideo, mountCarbonHistoryVideo } from '../lib/carbon-history-video.mjs?v=20261210-reader';
 import { carbonHistoryIntroAction, carbonHistoryIntroStory } from '../data/carbon-history-intro.mjs?v=story-20261201';
 import { topicShareUrl } from '../lib/topic-router.mjs?v=carbon-read-20261201';
 import { meteoContributorHtml } from '../data/weather-academy-topics.mjs?v=featured-20261130';
@@ -1225,8 +1226,8 @@ export class DetailPanel {
     const title = String(point.title || 'Untitled topic').trim();
     if (!point?.isCarbonHistory && !point?.carbonHistory) return title;
 
-    const year = this.getTopicYear(point);
-    if (!year || title.startsWith(`${year}:`) || title.startsWith(`${year} -`)) {
+    const year = carbonHistoryTime(point, this.getCurrentLanguage()).badge;
+    if (year === 'Overview' || title.startsWith(`${year}:`) || title.startsWith(`${year} -`)) {
       return title;
     }
 
@@ -3320,7 +3321,7 @@ Keep response concise (3-4 sentences).`;
         ${point.linkedWorldTopicId === 'earth_thwaites_doomsday_glacier' ? `<button class="btn-secondary" data-action="open-thwaites-topic">${this.escapeHtml(this.t('fever.thwaitesLink'))}</button>` : ''}
         <div class="detail-meta">
           <span>&#128205; ${point.region}, ${point.country}</span>
-          <span>&#128197; ${point.date}</span>
+          <span>${hasCarbonHistory ? this.escapeHtml(carbonHistoryTime(point, this.getCurrentLanguage()).detail) : `&#128197; ${this.escapeHtml(point.date)}`}</span>
         </div>
         <span data-topic-translation-status role="status">${translated ? this.escapeHtml(`${language.toUpperCase()} · saved translation`) : ''}</span>
       </div>
@@ -3364,7 +3365,7 @@ Keep response concise (3-4 sentences).`;
     `;
     if (hasCarbonHistory) {
       window.ttsManager?.stop?.();
-      this.disposeCarbonHistoryVideo = mountCarbonHistoryVideo(content);
+      this.disposeCarbonHistoryVideo = mountCarbonHistoryVideo(content, { onNext: () => this.navigateTopic('next'), hasNext: () => Boolean(this.getAdjacentTopic('next')) });
     }
     this.initFeverScenarioTransparencyChart(point);
     this.updateCompactSummary();

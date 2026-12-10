@@ -1,6 +1,6 @@
 import { carbonNarration, carbonQueue } from './data/carbon-history-narration.mjs?v=20261201';
 import { CARBON_HISTORY_INTRO } from './data/carbon-history-intro.mjs?v=story-20261201';
-import { parseTopicLink, publicTopic, chooseTopicMode } from './lib/topic-router.mjs?v=carbon-controls-20261201';
+import { parseTopicLink, publicTopic, chooseTopicMode } from './lib/topic-router.mjs?v=carbon-reader-20261210';
 import { WEATHER_ACADEMY_TOPICS } from './data/weather-academy-topics.mjs?v=featured-20261130';
 import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=regional-wind-20261022';
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
@@ -26,13 +26,13 @@ import { MOCK_POINTS, TIPPING_BOUNDARIES } from './data/points.js?v=local-colour
 import { FEVER_TOPICS } from './data/fever-topics.js?v=fever-land-cover-20261008-3';
 import { TIPPING_POINT_TOPICS } from './data/points.js?v=local-colour-picker-20261012';
 import { SPACE_TOPICS } from './data/space-topics.js?v=planetary-defenders-embed-20261127';
-import { CARBON_HISTORY_TOPICS, CARBON_HISTORY_TOPIC_ALIASES } from './data/carbon-history-topics.js?v=carbon-chronology-20261210';
+import { CARBON_HISTORY_TOPICS, CARBON_HISTORY_TOPIC_ALIASES } from './data/carbon-history-topics.js?v=carbon-reader-20261210';
 import { fetchGoodInitiativesSnapshot } from './lib/good-initiatives.js?v=topic-earth-good-initiatives-watch-20260601';
 import { COUNTRY_METADATA, getCountryFromCoordinates } from './data/countries.js';
 import { TopBar } from './components/TopBar.js?v=firefox-webgl-fallback-20261022';
 import { RegionalMap } from './components/RegionalMap.js?v=weather-academy-featured-20261130';
 import { LayerPanel } from './components/LayerPanel.js?v=carbon-controls-20261201';
-import { DetailPanel } from './components/DetailPanel.js?v=carbon-chronology-20261210';
+import { DetailPanel } from './components/DetailPanel.js?v=carbon-reader-20261210';
 import { LocalStorage } from './lib/storage.js?v=reading-save-20261004';
 import { Settings } from './lib/settings.js?v=local-colour-picker-20261012';
 import { LanguageManager } from './lib/language.js?v=topic-earth-meteo-draft-20260531';

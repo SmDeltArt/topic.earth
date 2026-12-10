@@ -51,3 +51,8 @@ Added sixteen independent film topics for CH04 and CH06–CH20, retaining all pr
 ## Consolidated historical chronology — 10 December 2026
 
 Merged sixteen additional film topics into the original historical records, leaving one public topic per event. Latest approved videos now play on canonical topic URLs; former film URLs resolve to their historical record. The newer CH19 Hormuz export supersedes the earlier CH16 shipping illustration; the approved CH20 export remains assigned to the 24 February 2022 Ukraine energy-crisis topic, regardless of filename ordering. All historical records sort by their event dates. Hormuz is dated 28 February 2026 and distinguishes the 2024 exchanges, June 2025 attacks and closure threat, and the 2026 de facto shipping blockage. Existing unrelated catalogue drafts are unchanged.
+
+
+## Dated Anthropocene milestones and reading mode — 10 December 2026
+
+Added the 11 July 2023 Crawford Lake site-selection announcement and the 26 March 2024 IUGS–ICS statement confirming rejection of the formal epoch proposal as separate historical events. Both records have source links and are text-only until their videos are produced. Timeline badges and detail metadata now show historical years or periods rather than month/day posting-style badges. Added an expanded reading view and opt-in Auto-next, which advances chronologically after video completion, pauses at text-only milestones, and stops at the final topic. Expanded view and Auto-next choices carry between chapters in the current page session; media and listeners are disposed on navigation/close. Other layers retain their existing date display and panel layout.

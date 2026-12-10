@@ -2225,6 +2225,42 @@
           "verified": true
         }
       ]
+    },
+    {
+      "id": "carbon-history-crawford-lake-proposal-2023",
+      "number": 36,
+      "stage": "existing",
+      "date": "2023-07-11",
+      "preserveEvidence": true,
+      "media": {
+        "status": "pending"
+      },
+      "audio": {
+        "status": "not-produced",
+        "tts": false
+      },
+      "production": {
+        "status": "text-available-video-pending",
+        "video": null
+      }
+    },
+    {
+      "id": "carbon-history-anthropocene-decision-2024",
+      "number": 37,
+      "stage": "existing",
+      "date": "2024-03-26",
+      "preserveEvidence": true,
+      "media": {
+        "status": "pending"
+      },
+      "audio": {
+        "status": "not-produced",
+        "tts": false
+      },
+      "production": {
+        "status": "text-available-video-pending",
+        "video": null
+      }
     }
   ],
   "introduction": {

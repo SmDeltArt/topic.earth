@@ -1,3 +1,4 @@
+import { carbonHistoryTime } from '../lib/carbon-history-timeline.mjs?v=20261210-reader';
 /**
  * Layer control panel component
  * Manages data layer toggles and news items
@@ -585,11 +586,9 @@ export class LayerPanel {
     const title = String(point.title || '');
     if (!point.isCarbonHistory && !point.carbonHistory) return title;
 
-    const yearSource = point.carbonHistory?.periodStart || point.date || '';
-    const match = String(yearSource).match(/^(\d{4})/);
-    const year = match?.[1] || '';
-    if (!year || title.startsWith(`${year}:`) || title.startsWith(`${year} -`)) return title;
-    return `${year}: ${title}`;
+    const label = carbonHistoryTime(point, this.getCurrentLanguage()).badge;
+    if (label === 'Overview' || title.startsWith(`${label}:`)) return title;
+    return `${label}: ${title}`;
   }
 
   getNewsThumbnail(point = {}) {
@@ -640,8 +639,9 @@ export class LayerPanel {
     ` : '';
 
     const date = new Date(point.date);
-    const shortDate = `${String(date.getMonth() + 1).padStart(2, '0')}/${String(date.getDate()).padStart(2, '0')}`;
-    const fullDate = date.toLocaleDateString(this.getCurrentLanguage(), { year: 'numeric', month: 'long', day: 'numeric' });
+    const historicalTime = point.category === 'carbon-history' ? carbonHistoryTime(point, this.getCurrentLanguage()) : null;
+    const shortDate = historicalTime?.badge || `${String(date.getMonth() + 1).padStart(2, '0')}/${String(date.getDate()).padStart(2, '0')}`;
+    const fullDate = historicalTime?.detail || date.toLocaleDateString(this.getCurrentLanguage(), { year: 'numeric', month: 'long', day: 'numeric' });
     const metaLine = this.getNewsMetaLine(point);
     const tags = this.getNewsTags(point);
     const tagsHtml = tags.map(tag => `<span class="news-tag">${this.escapeHtml(tag)}</span>`).join('');
