@@ -443,7 +443,7 @@
           "audio": "embedded",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 4.01,
+          "durationSeconds": 8,
           "width": 1280,
           "height": 720
         },
@@ -506,7 +506,7 @@
           "audio": "embedded",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 4.01,
+          "durationSeconds": 8,
           "width": 1280,
           "height": 720
         },
@@ -569,9 +569,9 @@
           "audio": "embedded",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 3.539002,
-          "width": 1920,
-          "height": 1080
+          "durationSeconds": 8,
+          "width": 1280,
+          "height": 720
         },
         "cues": [],
         "review": {
@@ -632,7 +632,7 @@
           "audio": "embedded",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 4.01,
+          "durationSeconds": 8,
           "width": 1280,
           "height": 720
         },
