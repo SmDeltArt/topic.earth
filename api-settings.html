@@ -1,26 +1,92 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
   <head>
-    <base href="./api/" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Restricted edition head: local icons only, not indexed -->
     <title>CAD-DELTAI API Settings</title>
-    <!-- Favicon: animated delta triangle managed by initAnimatedFavicon() in api-settings.js -->
-    <link
-      rel="icon"
-      id="dynamicFavicon"
-      type="image/svg+xml"
-      href="cad-deltai-logo-128.svg"
-    />
+    <meta name="description" content="Configure your own AI provider keys and local models. Keys stay on this device." />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="icon" type="image/x-icon" href="./api-settings/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="./api-settings/assets/favicon/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./api-settings/assets/favicon/apple-touch-icon-180.png" />
+    <script>
+      if (new URLSearchParams(location.search).get("portable") === "true")
+        document.documentElement.classList.add("portable-mode");
+    </script>
+    <style>
+      .portable-ollama-card {
+        display: none;
+      }
+
+      .portable-mode .portable-ollama-card {
+        display: block;
+        margin-bottom: 14px;
+        padding: 14px;
+        border: 1px solid rgba(74, 222, 128, 0.42);
+        border-radius: 10px;
+        background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(96, 165, 250, 0.08));
+      }
+
+      .portable-ollama-card h2 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 5px;
+        color: #86efac;
+        font-size: 1rem;
+      }
+
+      .portable-ollama-card h2 img {
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+        object-fit: contain;
+      }
+
+      .portable-ollama-card p {
+        margin: 0 0 10px;
+        color: #cbd5e1;
+        font-size: 0.82rem;
+      }
+
+      .portable-ollama-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .portable-ollama-actions button,
+      .portable-ollama-actions a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 7px 10px;
+        border: 1px solid rgba(74, 222, 128, 0.48);
+        border-radius: 7px;
+        background: rgba(15, 23, 42, 0.58);
+        color: #e2e8f0;
+        font: inherit;
+        font-size: 0.78rem;
+        text-decoration: none;
+        cursor: pointer;
+      }
+    </style>
     <script>
       const apiSettingsParams = new URLSearchParams(location.search);
+      const hasApiSettingsHost =
+        window.self !== window.top ||
+        apiSettingsParams.get("embed") === "true" ||
+        apiSettingsParams.get("app") === "api";
       document.documentElement.classList.add(
         window.self === window.top ? "detached-mode" : "in-iframe",
       );
       if (apiSettingsParams.get("embed") === "true")
         document.documentElement.classList.add("embed-mode");
-      if (apiSettingsParams.get("portable") === "true")
-        document.documentElement.classList.add("portable-mode");
+      if (hasApiSettingsHost)
+        document.documentElement.classList.add("hosted-mode");
     </script>
     <script>
       // Marker required by sync validation; canonical config remains in domain-config.js
@@ -28,19 +94,12 @@
       window.SMART_CDN_POLICY = window.SMART_CDN_POLICY || {};
     </script>
     <!-- Domain & CDN guard — edit domain-config.js to change allowed hosts -->
-    <script src="domain-config.js"></script>
-    <link rel="stylesheet" href="shared/smart-spa-base.css" />
+    <script src="api-settings/src/restricted-edition-policy.js?v=20261211-restricted2"></script>
+    <script src="api-settings/domain-config.js?v=20261211-restricted2"></script>
+    <link rel="stylesheet" href="api-settings/shared/smart-spa-base.css" />
     <!-- smart-favicon.js and smart-nav-manager.js NOT loaded here:
          api-settings has its own initAnimatedFavicon() and handleApiSettingsBack() -->
 
-    <!-- Brand meta from brand/brand.json (shared with index.html + banner). -->
-    <script type="module">
-      import { applyBrandMeta } from "./brand/source/brand-meta.js";
-      applyBrandMeta({
-        pageUrl: "https://api.caddeltai.com/api-settings",
-        keepTitle: true,
-      }).catch((e) => console.warn("brand-meta:", e));
-    </script>
     <style>
       :root {
         --primary-color: #6d9eeb;
@@ -136,69 +195,6 @@
         overflow: visible;
       }
 
-      .portable-mode #apiSettingsVersionBadge,
-      .portable-mode #managedProxyStatus,
-      .portable-mode #advancedDeveloperSettings {
-        display: none !important;
-      }
-
-      .portable-ollama-card {
-        display: none;
-      }
-
-      .portable-mode .portable-ollama-card {
-        display: block;
-        margin-bottom: 14px;
-        padding: 14px;
-        border: 1px solid rgba(74, 222, 128, 0.42);
-        border-radius: 10px;
-        background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(96, 165, 250, 0.08));
-      }
-
-      .portable-ollama-card h2 {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin: 0 0 5px;
-        color: #86efac;
-        font-size: 1rem;
-      }
-
-      .portable-ollama-card h2 img {
-        width: 28px;
-        height: 28px;
-        flex: 0 0 28px;
-        object-fit: contain;
-      }
-
-      .portable-ollama-card p {
-        margin: 0 0 10px;
-        color: #cbd5e1;
-        font-size: 0.82rem;
-      }
-
-      .portable-ollama-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-
-      .portable-ollama-actions button,
-      .portable-ollama-actions a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 34px;
-        padding: 7px 10px;
-        border: 1px solid rgba(74, 222, 128, 0.48);
-        border-radius: 7px;
-        background: rgba(15, 23, 42, 0.58);
-        color: #e2e8f0;
-        font: inherit;
-        font-size: 0.78rem;
-        text-decoration: none;
-        cursor: pointer;
-      }
-
       .main-container {
         width: 100%;
         height: auto;
@@ -213,9 +209,12 @@
         position: relative;
       }
 
-      /* Embed mode - keep overlay controls visible for parent app return */
-      .embed-mode .back-btn {
+      /* Back only exists when API Settings was opened from an app host. */
+      html:not(.hosted-mode) .back-btn {
         display: none !important;
+      }
+      .hosted-mode .back-btn {
+        display: flex !important;
       }
       .embed-mode .close-btn {
         display: flex !important;
@@ -515,17 +514,6 @@
         text-decoration: underline;
       }
 
-      .release-proxy-status {
-        display: none;
-        margin-bottom: 10px;
-        padding: 8px 10px;
-        border: 1px solid rgba(74, 222, 128, 0.35);
-        border-radius: 6px;
-        background: rgba(74, 222, 128, 0.08);
-        color: #86efac;
-        font-size: 0.82em;
-        font-weight: 600;
-      }
 
       .release-connection-line {
         display: none;
@@ -862,6 +850,64 @@
         border-radius: 6px;
         margin-bottom: 12px;
       }
+      .pricing-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 4px;
+        margin-bottom: 10px;
+        padding: 3px;
+        border: 1px solid #4a5568;
+        border-radius: 6px;
+        background: #1c2541;
+      }
+
+      .pricing-tab {
+        min-height: 32px;
+        padding: 5px 6px;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: #9ca3af;
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.76em;
+      }
+
+      .pricing-tab[aria-selected="true"] {
+        background: #3b82f6;
+        color: #fff;
+      }
+
+      .pricing-panel[hidden] {
+        display: none;
+      }
+
+      .pricing-method-note {
+        margin: 0 0 8px;
+        color: #9ca3af;
+        font-size: 0.74em;
+        line-height: 1.4;
+      }
+
+      .pricing-table {
+        width: 100%;
+        background: #2d3a5a;
+        color: #d4e1f5;
+        border-radius: 6px;
+        font-size: 0.75em;
+        border-collapse: collapse;
+      }
+
+      .pricing-table th,
+      .pricing-table td {
+        padding: 8px;
+        text-align: left;
+        border-bottom: 1px solid #4a5568;
+      }
+
+      .pricing-table th {
+        background: #232946;
+      }
 
       #priceTable {
         width: 100%;
@@ -1161,7 +1207,8 @@
         <h1>
           <span class="header-title-text">
             <img
-              src="https://res.cloudinary.com/dsbfcgtdv/image/upload/v1785945660/cad-deltai/api/assets/brand/favicon/svg/smai-cad-deltai-brand-favicon-animated-192x192-en-v001.svg"
+              id="apiSettingsBrandLogo"
+              src="api-settings/cad-deltai-logo-128.svg"
               alt="CAD-ΔI"
               style="
                 height: 2em;
@@ -1176,21 +1223,7 @@
               Settings</span
             >
           </span>
-          <a
-            id="apiSettingsVersionBadge"
-            href="?dev=1#advancedDeveloperSettings"
-            title="Open developer proxy settings"
-            style="
-              font-size: 0.4em;
-              color: #4ade80;
-              font-weight: 300;
-              margin-left: 8px;
-              opacity: 0.8;
-              cursor: pointer;
-              text-decoration: none;
-            "
-            >v2.3 ✅</a
-          >
+          <span id="apiSettingsVersionBadge" aria-label="Version 2.3" style="font-size: 0.4em; color: #4ade80; font-weight: 300; margin-left: 8px; opacity: 0.8; cursor: default; user-select: none;">v2.3 ✅</span>
         </h1>
         <p style="font-size: 0.9em; opacity: 0.8; margin: 0">
           Configure your AI API providers and test connections
@@ -1199,7 +1232,7 @@
 
       <div class="api-settings-container">
         <section class="portable-ollama-card" aria-labelledby="portableOllamaTitle">
-          <h2 id="portableOllamaTitle"><img src="https://res.cloudinary.com/dsbfcgtdv/image/upload/v1785945660/cad-deltai/api/assets/brand/favicon/svg/smai-cad-deltai-brand-favicon-animated-192x192-en-v001.svg" alt="" aria-hidden="true" />Free local AI for learning</h2>
+          <h2 id="portableOllamaTitle"><img src="api-settings/cad-deltai-logo-128.svg" alt="" aria-hidden="true" />Free local AI for learning</h2>
           <p>
             Ollama runs on this computer, needs no API key, and keeps classroom prompts local.
             Install it, add any model that fits the computer, then let this page detect it.
@@ -1210,10 +1243,6 @@
             <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">Official download</a>
           </div>
         </section>
-        <div id="managedProxyStatus" class="release-proxy-status">
-          🟢 Connected via CAD-DELTΔI Secure API
-        </div>
-
         <!-- Text API Category -->
         <div class="api-category" data-category="text">
           <button class="api-category-btn" data-category="text">
@@ -1332,6 +1361,8 @@
                     style="font-size: 0.85em"
                   >
                     <optgroup label="⚡ Text (Current)">
+                      <option value="gpt-5.6-sol">gpt-5.6-sol (Flagship)</option>
+                      <option value="gpt-5.6-luna">gpt-5.6-luna (Cost-sensitive)</option>
                       <option value="gpt-5.5" selected>
                         gpt-5.5 (Default, $$)
                       </option>
@@ -1341,14 +1372,6 @@
                       </option>
                       <option value="gpt-5">gpt-5 (500K TPM, $$)</option>
                       <option value="gpt-5.1">gpt-5.1 (500K TPM, $$$)</option>
-                    </optgroup>
-                    <optgroup label="🌙 Aliases (mapped → valid IDs)">
-                      <option value="gpt-5.6 luna">
-                        gpt-5.6 luna (→ gpt-5.5)
-                      </option>
-                      <option value="gpt-5.6 sol">
-                        gpt-5.6 sol (→ gpt-5.5)
-                      </option>
                     </optgroup>
                     <optgroup label="💻 Coding">
                       <option value="gpt-5.3-codex">
@@ -1398,17 +1421,19 @@
                     >Kimi Model:</label
                   >
                   <select id="kimiTextModel" class="api-select">
-                    <option value="kimi-k3" selected>
-                      Kimi K3 · $3 in / $15 out · 1M · vision
+                    <option value="kimi-k3.1-pro" selected>Kimi K3.1 Pro</option>
+                    <option value="kimi-k3.1-pro-highspeed">Kimi K3.1 Pro Highspeed</option>
+                    <option value="kimi-k3">
+                      Kimi K3 (previous-generation)
                     </option>
                     <option value="kimi-k2.7-code">
-                      Kimi K2.7 Code · $0.95 in / $4 out · 256K
+                      Kimi K2.7 Code (existing accounts only)
                     </option>
                     <option value="kimi-k2.7-code-highspeed">
-                      Kimi K2.7 Code Highspeed · coding
+                      Kimi K2.7 Code Highspeed (existing accounts only)
                     </option>
                     <option value="kimi-k2.6">
-                      Kimi K2.6 · $0.95 in / $4 out · vision · 256K
+                      Kimi K2.6 (legacy)
                     </option>
                   </select>
                   <label style="font-size: 0.75em; color: #888"
@@ -3180,6 +3205,14 @@
                 "
               ></div>
 
+              <div class="pricing-tabs" role="tablist" aria-label="Pricing period">
+                <button class="pricing-tab" id="pricingTabCurrent" type="button" role="tab" aria-selected="true" aria-controls="pricingPanelCurrent" data-pricing-tab="current">Current</button>
+                <button class="pricing-tab" id="pricingTabLegacy" type="button" role="tab" aria-selected="false" aria-controls="pricingPanelLegacy" data-pricing-tab="legacy">Before Jun 2026</button>
+                <button class="pricing-tab" id="pricingTabShift" type="button" role="tab" aria-selected="false" aria-controls="pricingPanelShift" data-pricing-tab="shift">Price shift</button>
+              </div>
+
+              <div class="pricing-panel" id="pricingPanelCurrent" role="tabpanel" aria-labelledby="pricingTabCurrent" data-pricing-panel="current">
+
               <!-- Price Comparison Table -->
               <div class="table-container">
                 <table id="priceTable">
@@ -3210,6 +3243,32 @@
                   margin-bottom: 12px;
                 "
               ></div>
+              </div>
+
+              <div class="pricing-panel" id="pricingPanelLegacy" role="tabpanel" aria-labelledby="pricingTabLegacy" data-pricing-panel="legacy" hidden>
+                <p class="pricing-method-note" id="legacyPricingNote"></p>
+                <div class="table-container">
+                  <table class="pricing-table">
+                    <thead>
+                      <tr><th>API</th><th>Model</th><th>Legacy price</th><th>Est. quality</th><th>Notes</th></tr>
+                    </thead>
+                    <tbody id="legacyPriceTableBody"></tbody>
+                  </table>
+                </div>
+                <div id="legacyBudgetSummary" class="pricing-method-note"></div>
+              </div>
+
+              <div class="pricing-panel" id="pricingPanelShift" role="tabpanel" aria-labelledby="pricingTabShift" data-pricing-panel="shift" hidden>
+                <p class="pricing-method-note" id="priceShiftMethod"></p>
+                <div class="table-container">
+                  <table class="pricing-table">
+                    <thead>
+                      <tr><th>API</th><th>Before</th><th>Current</th><th>Ratio</th><th>Interpretation</th></tr>
+                    </thead>
+                    <tbody id="priceShiftTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
             </div>
 
             <!-- Smart API Selector Section -->
@@ -3491,15 +3550,15 @@
           </div>
         </div>
 
-        <!-- sync:begin developer-admin -->
+        <!-- Advanced provider tools (BYOG / BYOK) -->
         <!-- ═══════════════════════════════════════════════════════════════
-             🛡 API ACCESS
+             BYOG / BYOK · ADVANCED PROVIDER TOOLS
              ═══════════════════════════════════════════════════════════════ -->
         <div
           class="api-category"
           data-category="provider-mode"
-          id="advancedDeveloperSettings"
-          style="border-color: #6d9eeb40; background: #1a2847; display: none"
+          id="advancedProviderTools"
+          style="border-color: #6d9eeb40; background: #1a2847"
         >
           <button
             class="api-category-btn"
@@ -3519,8 +3578,8 @@
                 stroke-width="1.5"
               />
             </svg>
-            <span class="category-label">🚫 API Access</span>
-            <span class="category-status" id="providerModeStatus">🔵</span>
+            <span class="category-label">🔑 BYOG / BYOK · Advanced Provider Tools</span>
+            <span class="category-status" id="providerModeStatus">🔑</span>
           </button>
           <div
             class="api-category-content"
@@ -3528,96 +3587,35 @@
             style="background: #131c30; padding: 14px"
           >
             <div
+              id="fixedExecutionMode"
+              data-execution-mode="byok"
+              role="note"
               style="
                 display: flex;
                 flex-direction: column;
-                gap: 8px;
-                margin-bottom: 12px;
+                gap: 4px;
+                padding: 10px 12px;
+                margin-bottom: 10px;
+                background: #1e2a47;
+                border: 1px solid #3a4a6a;
+                border-radius: 6px;
               "
             >
-              <label
-                style="
-                  display: flex;
-                  align-items: flex-start;
-                  gap: 10px;
-                  padding: 10px;
-                  background: #1e2a47;
-                  border: 1px solid #3a4a6a;
-                  border-radius: 6px;
-                  cursor: pointer;
-                "
+              <span style="font-weight: 600; color: #e0e0e0"
+                >🔑 BYOG / BYOK
+                <span style="font-size: 0.75em; color: #fbbf24"
+                  >(Bring Your Own GPU / Keys)</span
+                ></span
               >
-                <input
-                  type="radio"
-                  name="providerMode"
-                  id="modeByok"
-                  value="byok"
-                  checked
-                  style="margin-top: 2px; accent-color: #6d9eeb"
-                />
-                <span>
-                  <span style="font-weight: 600; color: #e0e0e0"
-                    >🔑 Local BYOK
-                    <span style="font-size: 0.75em; color: #fbbf24"
-                      >(Bring Your Own Keys)</span
-                    ></span
-                  >
-                  <span
-                    style="
-                      display: block;
-                      font-size: 0.78em;
-                      color: #9ca3af;
-                      margin-top: 2px;
-                    "
-                    >Enter your own API keys. Stored only on this device.</span
-                  >
-                </span>
-              </label>
-
-              <label
-                style="
-                  display: flex;
-                  align-items: flex-start;
-                  gap: 10px;
-                  padding: 10px;
-                  background: #1e2a47;
-                  border: 1px solid #3a4a6a;
-                  border-radius: 6px;
-                  cursor: pointer;
-                "
+              <span style="font-size: 0.78em; color: #9ca3af"
+                >Fixed execution mode. Requests go directly from this browser
+                to the provider or local model you choose.</span
               >
-                <input
-                  type="radio"
-                  name="providerMode"
-                  id="modeProxy"
-                  value="proxy"
-                  style="margin-top: 2px; accent-color: #6d9eeb"
-                />
-                <span>
-                  <span style="font-weight: 600; color: #e0e0e0"
-                    >🚫 Secure Proxy
-                    <span style="font-size: 0.75em; color: #4ade80"
-                      >(Production)</span
-                    ></span
-                  >
-                  <span
-                    style="
-                      display: block;
-                      font-size: 0.78em;
-                      color: #9ca3af;
-                      margin-top: 2px;
-                    "
-                    >API keys stay on the server. Keys never sent to
-                    browser.</span
-                  >
-                </span>
-              </label>
             </div>
 
             <div
               id="byokWarning"
               style="
-                display: none;
                 padding: 10px 12px;
                 background: rgba(251, 191, 36, 0.1);
                 border: 1px solid #f59e0b;
@@ -3632,157 +3630,7 @@
               Do not use this mode on shared or public computers.
             </div>
 
-            <div id="proxyConfig" style="display: none">
-              <div
-                id="proxyHealthRow"
-                style="
-                  display: flex;
-                  align-items: center;
-                  gap: 8px;
-                  margin-bottom: 10px;
-                "
-              >
-                <span style="font-size: 0.8em; color: #9ca3af"
-                  >Proxy health:</span
-                >
-                <span
-                  id="proxyHealthStatus"
-                  style="font-size: 0.8em; color: #6b7280"
-                  >Not checked</span
-                >
-                <button
-                  type="button"
-                  id="checkProxyHealthBtn"
-                  style="
-                    padding: 3px 8px;
-                    background: #3b82f6;
-                    color: white;
-                    border: none;
-                    border-radius: 4px;
-                    font-size: 0.75em;
-                    cursor: pointer;
-                  "
-                >
-                  🔍 Check
-                </button>
-              </div>
-
-              <label
-                style="
-                  font-size: 0.78em;
-                  color: #9ca3af;
-                  display: block;
-                  margin-bottom: 3px;
-                "
-                >Proxy base URL:</label
-              >
-              <input
-                type="text"
-                id="proxyBaseUrl"
-                class="api-key-input"
-                placeholder="https://api.caddeltai.com"
-                title="Managed proxy base URL. Production default is https://api.caddeltai.com; use Vercel URLs only for preview/staging."
-                autocomplete="off"
-                data-lpignore="true"
-                data-form-type="other"
-                style="
-                  margin-bottom: 8px;
-                  font-family: monospace;
-                  font-size: 0.8em;
-                "
-              />
-
-              <label
-                style="
-                  font-size: 0.78em;
-                  color: #9ca3af;
-                  display: block;
-                  margin-bottom: 3px;
-                "
-                >Proxy token
-                <span style="color: #f59e0b">(required, x-smrt-token)</span
-                >:</label
-              >
-              <input
-                type="text"
-                id="smrtProxyToken"
-                name="smrt-proxy-token"
-                class="api-key-input"
-                placeholder="SMRT_PROXY_TOKEN (required; save in Vault)"
-                title="Session proxy credential. Kept in sessionStorage at runtime; never saved as plain localStorage or a separate password-manager credential."
-                autocomplete="off"
-                spellcheck="false"
-                data-1p-ignore="true"
-                data-bwignore="true"
-                data-lpignore="true"
-                data-form-type="other"
-                style="margin-bottom: 10px; -webkit-text-security: disc"
-              />
-
-              <div
-                style="
-                  display: flex;
-                  flex-wrap: wrap;
-                  gap: 6px;
-                  margin-bottom: 8px;
-                "
-              >
-                <button
-                  id="testOpenAiProxyBtn"
-                  class="dashboard-btn"
-                  style="
-                    background: #22c55e;
-                    color: white;
-                    font-size: 0.78em;
-                    padding: 5px 10px;
-                  "
-                >
-                  🧪 Test OpenAI Proxy
-                </button>
-                <button
-                  id="testMoonshotProxyBtn"
-                  class="dashboard-btn"
-                  style="
-                    background: #6366f1;
-                    color: white;
-                    font-size: 0.78em;
-                    padding: 5px 10px;
-                  "
-                >
-                  🌙 Test Kimi Proxy
-                </button>
-                <button
-                  id="testElevenLabsProxyBtn"
-                  class="dashboard-btn"
-                  style="
-                    background: #3b82f6;
-                    color: white;
-                    font-size: 0.78em;
-                    padding: 5px 10px;
-                  "
-                >
-                  🧪 Test ElevenLabs Proxy
-                </button>
-                <button
-                  id="testAiHealthBtn"
-                  class="dashboard-btn"
-                  style="
-                    background: #8b5cf6;
-                    color: white;
-                    font-size: 0.78em;
-                    padding: 5px 10px;
-                  "
-                >
-                  ❤️ AI Health
-                </button>
-              </div>
-              <div
-                id="proxyTestResult"
-                style="font-size: 0.75em; color: #9ca3af; min-height: 18px"
-              ></div>
-            </div>
-
-            <!-- ── Provider Models (moved into Secure API Access) ── -->
+<!-- ── Provider Models ── -->
             <div
               class="comparison-section"
               style="
@@ -3975,7 +3823,7 @@
             </div>
           </div>
         </div>
-        <!-- sync:end developer-admin -->
+        <!-- Advanced provider tools end -->
       </div>
 
       <!-- Action Buttons -->
@@ -3983,14 +3831,14 @@
         <button
           id="exportApiSettingsBtn"
           class="export-btn"
-          title="Portable API Settings backup. Includes normal settings and encrypted Vault material when present; never exports a plain proxy token."
+          title="Portable API Settings backup. Includes normal settings and encrypted Vault material when present."
         >
           💾 File Export
         </button>
         <button
           id="importApiSettingsBtn"
           class="load-btn"
-          title="Restore an API Settings backup. Normal settings persist locally; recovered proxy token goes only to the current session."
+          title="Restore an API Settings backup. Backups that use a managed proxy mode are rejected."
         >
           📁 File Import
         </button>
@@ -4003,21 +3851,21 @@
         <button
           id="testAllApisBtn"
           class="test-apis-btn"
-          title="Test the currently active configuration. BYOK tests local credentials; Secure Proxy tests managed proxy endpoints without saving settings."
+          title="Test the current configuration with your own provider keys or local models."
         >
           🧪 Test APIs
         </button>
         <button
           id="saveApiSettingsBtn"
           class="locally-btn"
-          title="Save normal non-secret settings in this browser/origin. Proxy token stays session-only; credential fields are encrypted/blank compatibility data."
+          title="Save normal non-secret settings in this browser/origin. Credential fields are encrypted/blank compatibility data."
         >
           💾 Locally
         </button>
         <button
           id="saveToVaultBtn"
           class="vault-save-btn"
-          title="Save BYOK credentials and optional proxy-token recovery backup to the encrypted Smart API Vault."
+          title="Save BYOK credentials to the encrypted Smart API Vault."
         >
           💾 Vault
         </button>
@@ -4098,6 +3946,28 @@
     <script>
       window.SMART_MODEL_REGISTRY = [
         // ── Text ──
+        {
+          id: "gpt-5.6-sol",
+          label: "GPT-5.6 Sol",
+          group: "text",
+          status: "current",
+          default: false,
+          fallbackRank: 1,
+          verifiedAt: "2026-11-13",
+          source: "https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+          notes: "Chat Completions supported",
+        },
+        {
+          id: "gpt-5.6-luna",
+          label: "GPT-5.6 Luna",
+          group: "text",
+          status: "current",
+          default: false,
+          fallbackRank: 2,
+          verifiedAt: "2026-11-13",
+          source: "https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+          notes: "Chat Completions supported",
+        },
         {
           id: "gpt-5.5",
           label: "GPT-5.5",
@@ -4360,11 +4230,13 @@
       ];
     </script>
 
-    <script src="src/api-settings.js?v=20260927-topic-ollama-1"></script>
-    <script src="src/api-model-updater.js?v=20260729-kimi1" defer></script>
+    <script src="api-settings/src/api-settings.js?v=20261211-restricted2"></script>
+    <script src="api-settings/src/restricted-edition-ui.js?v=20261211-restricted2"></script>
+    <script type="module" src="api-settings/src/api-model-updater.js?v=20261211-restricted2"></script>
 
     <!-- SmΔrt Popup Library (optional - for popup integration) -->
     <!-- The library path is relative to parent app, not the widget itself -->
     <!-- <script src="../libs/smart-popup-library.js"></script> -->
   </body>
 </html>
+

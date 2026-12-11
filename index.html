@@ -550,10 +550,7 @@
 
     <script>
       (function () {
-        var isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-        var API_SETTINGS_URL = isLocal
-          ? "./api/api-settings.html?embed=true"
-          : "https://api-caddeltai.vercel.app/api-settings.html?embed=true";
+        var API_SETTINGS_URL = "/api-settings.html?embed=true";
 
         var overlay = document.getElementById("apiSettingsOverlay");
         var frame = document.getElementById("apiSettingsFrame");

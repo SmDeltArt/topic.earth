@@ -2,11 +2,14 @@
   "proxy": {
     "entrypoint": "middleware.js"
   },
-  "rewrites": [
+  "redirects": [
     {
       "source": "/api/api-settings.html",
-      "destination": "/api-settings.html"
-    },
+      "destination": "/api-settings.html",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
     {
       "source": "/privacy",
       "destination": "/privacy.html"
@@ -120,6 +123,36 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/api-settings.html",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/api-settings/:path*",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
         }
       ]
     },

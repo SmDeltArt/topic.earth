@@ -75,8 +75,6 @@ npm run check:mcp
 node tools/check-regional.mjs
 node tools/check-settings-routing.mjs
 node tools/check-topic-import.mjs
-npm --prefix api run check
-node --test api/tests/ai-health.test.mjs
 ```
 
 The development-only `tools/` folder is not part of new runtime syncs.
@@ -96,7 +94,7 @@ Commit, push, deployment, and imports remain deliberate operations requiring use
 ## AI Settings Routing
 
 - The main Settings panel opens the local [Ollama guide](ollama-install-guide.html) for User mode and offline Admin mode. Online Admin mode opens `https://api.caddeltai.com/api-settings` with embedding and topic.earth host parameters. Changing the mode does not launch the iframe automatically.
-- The separate top-bar bridge in [index.html](index.html) retains `./api/api-settings.html?embed=true` locally and `https://api-caddeltai.vercel.app/api-settings.html?embed=true` in production.
+- The separate top-bar bridge in [index.html](index.html) loads the same-origin restricted API Settings page (`/api-settings.html?embed=true`; static modules in `api-settings/`). It runs in BYOG/BYOK mode only and never contacts a managed proxy.
 - The local API Settings copies are generated integration copies, not the source of truth. Change the canonical `__actual_vs\private\api\` product (or its production repository), then run an explicitly authorized sync rather than editing a local copy directly.
 - API Settings belongs to CAD-DELTAI. Shared browser integration does not grant topic.earth identity, billing, or organization-funded AI permissions.
 
