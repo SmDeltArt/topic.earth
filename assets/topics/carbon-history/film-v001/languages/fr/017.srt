@@ -1,0 +1,21 @@
+1
+00:00:00,000 --> 00:00:03,113
+La base de données actualisée Carbon
+Majors a facilité l'exploration des
+
+2
+00:00:03,113 --> 00:00:03,508
+émissions
+
+3
+00:00:03,552 --> 00:00:06,888
+liées à la production, tout en nous
+rappelant que les méthodes et le contexte
+
+4
+00:00:06,888 --> 00:00:07,064
+sont
+
+5
+00:00:07,107 --> 00:00:07,509
+importants.

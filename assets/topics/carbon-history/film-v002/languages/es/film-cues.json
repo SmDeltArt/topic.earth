@@ -1,0 +1,422 @@
+[
+  {
+    "id": "1",
+    "start": 12,
+    "end": 17.008,
+    "text": "Los neandertales perduraron durante\ncientos de miles de años. Nuestra especie"
+  },
+  {
+    "id": "2",
+    "start": 17.008,
+    "end": 17.403,
+    "text": "surgió"
+  },
+  {
+    "id": "3",
+    "start": 17.467,
+    "end": 19.385,
+    "text": "hace unos trescientos mil años."
+  },
+  {
+    "id": "4",
+    "start": 20,
+    "end": 24.237,
+    "text": "La agricultura comenzó hace unos doce mil\naños. Para el quinto milenio a. C., los"
+  },
+  {
+    "id": "5",
+    "start": 24.289,
+    "end": 27.357,
+    "text": "campos y los asentamientos estaban\nremodelando los paisajes."
+  },
+  {
+    "id": "6",
+    "start": 28,
+    "end": 31.619,
+    "text": "Carbón, petróleo y crecimiento industrial\naceleraron la extracción. Después de mil"
+  },
+  {
+    "id": "7",
+    "start": 31.662,
+    "end": 34.796,
+    "text": "novecientos cincuenta, la huella\nplanetaria de la humanidad se expandió"
+  },
+  {
+    "id": "8",
+    "start": 34.841,
+    "end": 35.398,
+    "text": "drásticamente."
+  },
+  {
+    "id": "9",
+    "start": 36,
+    "end": 40.219,
+    "text": "En China y Canadá, los científicos datan\nlas capas anuales de los lagos y miden el"
+  },
+  {
+    "id": "10",
+    "start": 40.27,
+    "end": 43.344,
+    "text": "plutonio de las pruebas nucleares: una\nhuella humana mundial."
+  },
+  {
+    "id": "11",
+    "start": 52,
+    "end": 57.12,
+    "text": "Londres, 1859. El carbón está\ntransformando nuestro mundo."
+  },
+  {
+    "id": "12",
+    "start": 60,
+    "end": 64.683,
+    "text": "En 1859, Edwin Drake perforó en busca de\npetróleo en Pensilvania. El pozo ayudó a"
+  },
+  {
+    "id": "13",
+    "start": 64.741,
+    "end": 67.56,
+    "text": "impulsar la industria petrolera de Estados\nUnidos."
+  },
+  {
+    "id": "14",
+    "start": 68,
+    "end": 72.796,
+    "text": "En 1896, Svante Arrhenius calculó cómo el\ndióxido de carbono podría alterar la"
+  },
+  {
+    "id": "15",
+    "start": 72.857,
+    "end": 75.36,
+    "text": "temperatura de la superficie de la Tierra."
+  },
+  {
+    "id": "16",
+    "start": 76,
+    "end": 80.127,
+    "text": "En 1938, Guy Callendar relacionó el\naumento del dióxido de carbono de los"
+  },
+  {
+    "id": "17",
+    "start": 80.184,
+    "end": 83.44,
+    "text": "combustibles fósiles con el calentamiento\nglobal observado."
+  },
+  {
+    "id": "18",
+    "start": 84,
+    "end": 89.076,
+    "text": "En 1958, Keeling comenzó a medir el\ndióxido de carbono en Mauna Loa. Su"
+  },
+  {
+    "id": "19",
+    "start": 89.076,
+    "end": 89.656,
+    "text": "registro"
+  },
+  {
+    "id": "20",
+    "start": 89.727,
+    "end": 91.564,
+    "text": "reveló su continuo aumento."
+  },
+  {
+    "id": "21",
+    "start": 92,
+    "end": 96.106,
+    "text": "En California, el derrame de petróleo de\nSanta Bárbara de 1969 conmocionó al"
+  },
+  {
+    "id": "22",
+    "start": 96.106,
+    "end": 96.489,
+    "text": "público"
+  },
+  {
+    "id": "23",
+    "start": 96.543,
+    "end": 99.521,
+    "text": "y ayudó a inspirar una nueva era de\nprotección ambiental."
+  },
+  {
+    "id": "24",
+    "start": 100,
+    "end": 105.009,
+    "text": "El IPCC reunió el conocimiento científico,\nayudando a los gobiernos a comprender el"
+  },
+  {
+    "id": "25",
+    "start": 105.069,
+    "end": 107.525,
+    "text": "cambio climático y las decisiones futuras."
+  },
+  {
+    "id": "26",
+    "start": 108,
+    "end": 112.176,
+    "text": "En Alaska, el derrame del Exxon Valdez\ndemostró cómo el transporte de petróleo"
+  },
+  {
+    "id": "27",
+    "start": 112.176,
+    "end": 112.447,
+    "text": "podía"
+  },
+  {
+    "id": "28",
+    "start": 112.5,
+    "end": 115.12,
+    "text": "dejar daños duraderos a lo largo de una\ncosta viva."
+  },
+  {
+    "id": "29",
+    "start": 116,
+    "end": 120.16,
+    "text": "En Río, los países firmaron una convención\nclimática, construyendo un marco"
+  },
+  {
+    "id": "30",
+    "start": 120.216,
+    "end": 123.52,
+    "text": "compartido para responder a un desafío\nplanetario compartido."
+  },
+  {
+    "id": "31",
+    "start": 124,
+    "end": 127.512,
+    "text": "En Kioto, los objetivos vinculantes de\nemisiones marcaron un nuevo paso para los"
+  },
+  {
+    "id": "32",
+    "start": 127.556,
+    "end": 131.488,
+    "text": "países industrializados. El desafío era\nconvertir los compromisos en acciones."
+  },
+  {
+    "id": "33",
+    "start": 132,
+    "end": 136.265,
+    "text": "Deepwater Horizon reveló los costos\nhumanos y ecológicos de la perforación en"
+  },
+  {
+    "id": "34",
+    "start": 136.265,
+    "end": 136.489,
+    "text": "alta"
+  },
+  {
+    "id": "35",
+    "start": 136.544,
+    "end": 139.481,
+    "text": "mar, y la dificultad de contener el\npetróleo en el mar."
+  },
+  {
+    "id": "36",
+    "start": 140,
+    "end": 143.476,
+    "text": "La investigación de Carbon Majors rastreó\nlas emisiones históricas a través de la"
+  },
+  {
+    "id": "37",
+    "start": 143.519,
+    "end": 146.862,
+    "text": "producción de combustibles fósiles y\ncemento, revelando conexiones en todo el"
+  },
+  {
+    "id": "38",
+    "start": 146.862,
+    "end": 147.082,
+    "text": "mundo"
+  },
+  {
+    "id": "39",
+    "start": 147.124,
+    "end": 147.529,
+    "text": "industrial."
+  },
+  {
+    "id": "40",
+    "start": 148,
+    "end": 151.545,
+    "text": "En París, las naciones acordaron una\ndirección común: limitar el calentamiento,"
+  },
+  {
+    "id": "41",
+    "start": 151.59,
+    "end": 155.136,
+    "text": "fortalecer la adaptación y convertir la\ncooperación internacional en una acción"
+  },
+  {
+    "id": "42",
+    "start": 155.181,
+    "end": 155.526,
+    "text": "duradera."
+  },
+  {
+    "id": "43",
+    "start": 156,
+    "end": 159.292,
+    "text": "Un estudio de las proyecciones históricas\nde ExxonMobil encontró que muchas habían"
+  },
+  {
+    "id": "44",
+    "start": 159.332,
+    "end": 162.007,
+    "text": "anticipado el calentamiento, lo que\nplantea interrogantes sobre el"
+  },
+  {
+    "id": "45",
+    "start": 162.007,
+    "end": 162.706,
+    "text": "conocimiento y la"
+  },
+  {
+    "id": "46",
+    "start": 162.746,
+    "end": 163.521,
+    "text": "comunicación pública."
+  },
+  {
+    "id": "47",
+    "start": 164,
+    "end": 167.201,
+    "text": "La base de datos actualizada de Carbon\nMajors facilitó la exploración de las"
+  },
+  {
+    "id": "48",
+    "start": 167.243,
+    "end": 170.696,
+    "text": "emisiones vinculadas a la producción, al\ntiempo que nos recordó que los métodos y"
+  },
+  {
+    "id": "49",
+    "start": 170.696,
+    "end": 170.782,
+    "text": "el"
+  },
+  {
+    "id": "50",
+    "start": 170.824,
+    "end": 171.513,
+    "text": "contexto importan."
+  },
+  {
+    "id": "51",
+    "start": 172,
+    "end": 175.682,
+    "text": "El petróleo que pasa por rutas marítimas\nestrechas conecta a productores distantes"
+  },
+  {
+    "id": "52",
+    "start": 175.727,
+    "end": 179.521,
+    "text": "con los viajes cotidianos. La interrupción\npuede llegar hasta el surtidor."
+  },
+  {
+    "id": "53",
+    "start": 180,
+    "end": 183.864,
+    "text": "Mucho antes de la industria, el carbono se\nmovía entre el aire, los bosques, los"
+  },
+  {
+    "id": "54",
+    "start": 183.913,
+    "end": 187.526,
+    "text": "suelos y los océanos. La vida ya era parte\nde un ciclo planetario cambiante."
+  },
+  {
+    "id": "55",
+    "start": 188,
+    "end": 192.771,
+    "text": "Después de 1950, el transporte y el\nconsumo se aceleraron, aumentando la"
+  },
+  {
+    "id": "56",
+    "start": 192.771,
+    "end": 193.241,
+    "text": "presión"
+  },
+  {
+    "id": "57",
+    "start": 193.307,
+    "end": 194.8,
+    "text": "humana sobre el planeta."
+  },
+  {
+    "id": "58",
+    "start": 196,
+    "end": 200.518,
+    "text": "Después de 1950, la producción, el\ntransporte y el consumo se aceleraron. El"
+  },
+  {
+    "id": "59",
+    "start": 200.577,
+    "end": 205.268,
+    "text": "creciente uso de energía aumentó la\ninfluencia de la humanidad en la atmósfera"
+  },
+  {
+    "id": "60",
+    "start": 205.268,
+    "end": 205.512,
+    "text": "y en"
+  },
+  {
+    "id": "61",
+    "start": 205.572,
+    "end": 206.8,
+    "text": "el planeta en general."
+  },
+  {
+    "id": "62",
+    "start": 207,
+    "end": 211.218,
+    "text": "La invasión rusa de Ucrania profundizó una\ncrisis energética y expuso la dependencia"
+  },
+  {
+    "id": "63",
+    "start": 211.268,
+    "end": 213.255,
+    "text": "de Europa de los combustibles importados."
+  },
+  {
+    "id": "64",
+    "start": 215,
+    "end": 220.213,
+    "text": "2026. Conocemos el daño, sin embargo,\nseguimos quemando, extrayendo y pasando la"
+  },
+  {
+    "id": "65",
+    "start": 220.278,
+    "end": 225.297,
+    "text": "factura al mañana. Los jóvenes heredan\nriesgos que no eligieron. Muchos miran"
+  },
+  {
+    "id": "66",
+    "start": 225.362,
+    "end": 230.038,
+    "text": "nuestras promesas y ven su futuro\ndesvanecerse. Marchan, se organizan y"
+  },
+  {
+    "id": "67",
+    "start": 230.038,
+    "end": 230.706,
+    "text": "exigen ser"
+  },
+  {
+    "id": "68",
+    "start": 230.771,
+    "end": 235.92,
+    "text": "escuchados. Nos piden que protejamos el\nmundo en el que deben vivir. No podemos"
+  },
+  {
+    "id": "69",
+    "start": 235.985,
+    "end": 241.394,
+    "text": "deshacer cada pérdida, pero cada fracción\nde calentamiento importa. Su futuro sigue"
+  },
+  {
+    "id": "70",
+    "start": 241.459,
+    "end": 243.4,
+    "text": "siendo nuestra responsabilidad."
+  }
+]

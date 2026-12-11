@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:04,428
+En 1896, Svante Arrhenius a calculé
+comment le dioxyde de carbone pouvait
+
+2
+00:00:04,428 --> 00:00:04,920
+modifier
+
+3
+00:00:04,980 --> 00:00:07,360
+la température de la surface de la Terre.

@@ -1,0 +1,13 @@
+1
+00:00:00,000 --> 00:00:04,714
+Pero dentro de un laboratorio, John
+Tyndall está investigando algo invisible.
+
+2
+00:00:04,714 --> 00:00:05,024
+¿Cómo
+
+3
+00:00:05,078 --> 00:00:07,491
+interactúan los diferentes gases con el
+calor?

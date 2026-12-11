@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "filename": "carbon-history-video-anthropocene-srt-ru-1080p.srt",
+      "subject": "anthropocene",
+      "kind": "captions",
+      "variant": "ru",
+      "language": "ru",
+      "aspect": null,
+      "version": 0,
+      "src": "assets/carbon/carbon-history-video-anthropocene-srt-ru-1080p.srt"
+    },
+    {
+      "filename": "carbon-history-video-anthropocene-srt-fr-V001.srt",
+      "subject": "anthropocene",
+      "kind": "captions",
+      "variant": "fr",
+      "language": "fr",
+      "aspect": null,
+      "version": 1,
+      "src": "assets/carbon/carbon-history-video-anthropocene-srt-fr-V001.srt"
+    },
+    {
+      "filename": "carbon-history-video-anthropocene-srt-en-V001.srt",
+      "subject": "anthropocene",
+      "kind": "captions",
+      "variant": "en",
+      "language": "en",
+      "aspect": null,
+      "version": 1,
+      "src": "assets/carbon/carbon-history-video-anthropocene-srt-en-V001.srt"
+    },
+    {
+      "filename": "carbon-history-video-anthropocene-srt-de-V001.srt",
+      "subject": "anthropocene",
+      "kind": "captions",
+      "variant": "de",
+      "language": "de",
+      "aspect": null,
+      "version": 1,
+      "src": "assets/carbon/carbon-history-video-anthropocene-srt-de-V001.srt"
+    },
+    {
+      "filename": "carbon-history-video-anthropocene-16-9-1080p-silent-V001.mp4",
+      "subject": "anthropocene",
+      "kind": "video",
+      "variant": "silent",
+      "language": null,
+      "aspect": "16-9",
+      "version": 1,
+      "src": "assets/carbon/carbon-history-video-anthropocene-16-9-1080p-silent-V001.mp4"
+    },
+    {
+      "filename": "carbon-history-video-anthropocene-16-9-1080p-fr-V001.mp4",
+      "subject": "anthropocene",
+      "kind": "video",
+      "variant": "fr",
+      "language": "fr",
+      "aspect": "16-9",
+      "version": 1,
+      "src": "assets/carbon/carbon-history-video-anthropocene-16-9-1080p-fr-V001.mp4"
+    },
+    {
+      "filename": "carbon-history-video-anthropocene-16-9-1080p-en-V001.mp4",
+      "subject": "anthropocene",
+      "kind": "video",
+      "variant": "en",
+      "language": "en",
+      "aspect": "16-9",
+      "version": 1,
+      "src": "assets/carbon/carbon-history-video-anthropocene-16-9-1080p-en-V001.mp4"
+    },
+    {
+      "filename": "carbon-history-video-anthropocene-16-9-1080p-db-V001.mp4",
+      "subject": "anthropocene",
+      "kind": "video",
+      "variant": "db",
+      "language": "en",
+      "aspect": "16-9",
+      "version": 1,
+      "src": "assets/carbon/carbon-history-video-anthropocene-16-9-1080p-db-V001.mp4"
+    },
+    {
+      "filename": "carbon-history-video-anthropocene-9-16-1080p-silent-V001.mp4",
+      "subject": "anthropocene",
+      "kind": "video",
+      "variant": "silent",
+      "language": null,
+      "aspect": "9-16",
+      "version": 1,
+      "src": "assets/carbon/carbon-history-video-anthropocene-9-16-1080p-silent-V001.mp4"
+    },
+    {
+      "filename": "carbon-history-video-anthropocene-9-16-1080p-en-V001.mp4",
+      "subject": "anthropocene",
+      "kind": "video",
+      "variant": "en",
+      "language": "en",
+      "aspect": "9-16",
+      "version": 1,
+      "src": "assets/carbon/carbon-history-video-anthropocene-9-16-1080p-en-V001.mp4"
+    },
+    {
+      "filename": "carbon-history-video-anthropocene-9-16-1080p-db-V001.mp4",
+      "subject": "anthropocene",
+      "kind": "video",
+      "variant": "db",
+      "language": "en",
+      "aspect": "9-16",
+      "version": 1,
+      "src": "assets/carbon/carbon-history-video-anthropocene-9-16-1080p-db-V001.mp4"
+    },
+    {
+      "filename": "carbon-history-audio-anthropocene-40s-fr-V001.wav",
+      "subject": "anthropocene",
+      "kind": "audio",
+      "variant": "fr",
+      "language": "fr",
+      "aspect": null,
+      "version": 1,
+      "src": "assets/carbon/carbon-history-audio-anthropocene-40s-fr-V001.wav"
+    },
+    {
+      "filename": "carbon-history-audio-anthropocene-40s-en-V001.wav",
+      "subject": "anthropocene",
+      "kind": "audio",
+      "variant": "en",
+      "language": "en",
+      "aspect": null,
+      "version": 1,
+      "src": "assets/carbon/carbon-history-audio-anthropocene-40s-en-V001.wav"
+    },
+    {
+      "filename": "carbon-history-audio-anthropocene-40s-db-V001.wav",
+      "subject": "anthropocene",
+      "kind": "audio",
+      "variant": "db",
+      "language": "en",
+      "aspect": null,
+      "version": 1,
+      "src": "assets/carbon/carbon-history-audio-anthropocene-40s-db-V001.wav"
+    }
+  ]
+}

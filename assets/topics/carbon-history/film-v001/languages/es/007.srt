@@ -1,0 +1,13 @@
+1
+00:00:00,000 --> 00:00:04,005
+Durante siglos, el viento nos llevó a
+través de los océanos. Ahora, los
+
+2
+00:00:04,005 --> 00:00:04,692
+combustibles
+
+3
+00:00:04,748 --> 00:00:07,521
+fósiles estaban transformando nuestra
+civilización.

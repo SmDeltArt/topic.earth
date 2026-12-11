@@ -1,0 +1,13 @@
+1
+00:00:00,000 --> 00:00:03,439
+A study of ExxonMobil's historical
+projections found that many had
+
+2
+00:00:03,439 --> 00:00:04,022
+anticipated
+
+3
+00:00:04,075 --> 00:00:07,517
+warming, raising questions about knowledge
+and public communication.

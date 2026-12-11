@@ -479,7 +479,7 @@ export const CARBON_HISTORY_TOPICS = [
   "sourceName": "Science Museum",
   "sourceUrl": "https://blog.sciencemuseum.org.uk/steaming-through-the-centuries/",
   "summary": "During Britain's Industrial Revolution, coal-fired steam engines supplied mechanical power for mines and factories. Industrialization developed gradually and alongside water, wind, human and animal power; it did not begin everywhere at the same time.",
-  "insight": "The period 1760–1830 follows the Science Museum's framing of the British Industrial Revolution. It is an approximate historical period, not a single invention date. The supplied reconstruction illustrates machinery and working conditions; it is not evidence of a particular documented factory. The supplied AI video contains later industrial features, including large cooling towers. It is a conceptual industrial montage rather than a literal reconstruction of Britain in 1760–1830.",
+  "insight": "The period 1760–1830 follows the Science Museum's framing of the British Industrial Revolution. It is an approximate historical period, not a single invention date. The replacement AI film emphasizes coal, steam and rail transport. Its locomotive and factory details evoke later industrial development; they are illustrative rather than a literal reconstruction of Britain in 1760–1830.",
   "sources": [
     {
       "name": "Science Museum: Steaming Through the Centuries",

@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:05,523
+In 1896 berekende Svante Arrhenius hoe
+koolstofdioxide de oppervlaktetemperatuur
+
+2
+00:00:05,523 --> 00:00:05,733
+van
+
+3
+00:00:05,801 --> 00:00:07,360
+de aarde kon veranderen.

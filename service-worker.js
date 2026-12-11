@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topic-earth-shell-v58-carbon-reader';
+const CACHE_NAME = 'topic-earth-shell-v66-popup-header-resize';
 const APP_SHELL = [
   './lib/weather-models.mjs?v=weather-mesh-20261015',
   './assets/models/weather-symbols.glb?v=weather-mesh-20261015',

@@ -1,0 +1,13 @@
+1
+00:00:00,000 --> 00:00:03,255
+La mise à jour de la base de données
+Carbon Majors a facilité l'exploration des
+
+2
+00:00:03,297 --> 00:00:06,510
+émissions liées à la production, tout en
+nous rappelant que les méthodes et le
+
+3
+00:00:06,552 --> 00:00:07,513
+contexte sont importants.

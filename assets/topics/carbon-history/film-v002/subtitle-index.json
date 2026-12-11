@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "sourceFolder": "Approved-Carbon-Flow",
+  "languages": {
+    "en": {
+      "filename": "en.srt",
+      "language": "en",
+      "format": "srt",
+      "version": 1
+    },
+    "ar": {
+      "filename": "ar.srt",
+      "language": "ar",
+      "format": "srt",
+      "version": 1
+    },
+    "fr": {
+      "filename": "fr.srt",
+      "language": "fr",
+      "format": "srt",
+      "version": 1
+    },
+    "de": {
+      "filename": "de.srt",
+      "language": "de",
+      "format": "srt",
+      "version": 1
+    },
+    "es": {
+      "filename": "es.srt",
+      "language": "es",
+      "format": "srt",
+      "version": 1
+    },
+    "nl": {
+      "filename": "nl.srt",
+      "language": "nl",
+      "format": "srt",
+      "version": 1
+    },
+    "ru": {
+      "filename": "ru.srt",
+      "language": "ru",
+      "format": "srt",
+      "version": 1
+    },
+    "zh": {
+      "filename": "ch.srt",
+      "language": "zh",
+      "format": "srt",
+      "version": 1
+    },
+    "hi": {
+      "filename": "hi.srt",
+      "language": "hi",
+      "format": "srt",
+      "version": 1
+    }
+  }
+}

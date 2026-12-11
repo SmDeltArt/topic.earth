@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:04,865
+Aber in einem Labor untersucht John
+Tyndall etwas Unsichtbares. Wie
+
+2
+00:00:04,865 --> 00:00:05,750
+interagieren
+
+3
+00:00:05,813 --> 00:00:07,491
+verschiedene Gase mit Wärme?

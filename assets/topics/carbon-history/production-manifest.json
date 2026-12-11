@@ -52,7 +52,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Victorian laboratory heat absorption experiment, radiant heat source, gas tube and detector",
@@ -66,26 +66,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/003.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/003.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/003.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/003.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/003.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/003.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/003.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/003.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/003.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-01.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
-          "muted": false
+          "muted": false,
+          "durationSeconds": 247,
+          "segmentStart": 52,
+          "segmentEnd": 60,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/003.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/003.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/003.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/003.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/003.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/003.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/003.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/003.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/003.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -112,7 +162,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Historic Drake Well wooden derrick and early petroleum extraction",
@@ -126,26 +176,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/004.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/004.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/004.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/004.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/004.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/004.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/004.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/004.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/004.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-02.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
-          "muted": false
+          "muted": false,
+          "durationSeconds": 247,
+          "segmentStart": 60,
+          "segmentEnd": 68,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/004.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/004.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/004.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/004.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/004.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/004.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/004.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/004.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/004.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -172,7 +272,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Early climate physics, scientist's calculation notebook and atmospheric infrared concept",
@@ -186,26 +286,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/005.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/005.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/005.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/005.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/005.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/005.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/005.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/005.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/005.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-03.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
-          "muted": false
+          "muted": false,
+          "durationSeconds": 247,
+          "segmentStart": 68,
+          "segmentEnd": 76,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/005.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/005.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/005.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/005.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/005.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/005.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/005.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/005.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/005.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -232,7 +382,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "1930s industrial landscape and comparison of historical temperature records",
@@ -246,21 +396,30 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/006.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/006.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/006.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/006.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/006.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/006.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/006.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/006.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/006.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-04.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
+          "durationSeconds": 247,
+          "segmentStart": 76,
+          "segmentEnd": 84,
+          "segmentDurationSeconds": 8,
           "width": 1920,
           "height": 1080
         },
@@ -269,6 +428,44 @@
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/006.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/006.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/006.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/006.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/006.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/006.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/006.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/006.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/006.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -295,7 +492,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Mauna Loa atmospheric sampling and seasonal carbon dioxide cycle",
@@ -309,26 +506,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/007.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/007.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/007.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/007.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/007.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/007.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/007.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/007.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/007.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-05.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
-          "muted": false
+          "muted": false,
+          "durationSeconds": 247,
+          "segmentStart": 84,
+          "segmentEnd": 92,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/007.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/007.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/007.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/007.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/007.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/007.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/007.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/007.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/007.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -355,7 +602,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Offshore drilling pollution reaching California coastal habitat",
@@ -369,29 +616,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/008.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/008.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/008.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/008.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/008.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/008.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/008.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/008.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/008.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-06.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 92,
+          "segmentEnd": 100,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/008.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/008.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/008.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/008.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/008.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/008.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/008.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/008.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/008.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -418,7 +712,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "International scientists reviewing climate evidence and measurements",
@@ -432,29 +726,66 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/009.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/009.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/009.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/009.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/009.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/009.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/009.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-07.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 100,
+          "segmentEnd": 108,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/009.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/009.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/009.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/009.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/009.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/009.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/009.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -481,7 +812,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Alaskan coastal ecosystem and oil spill cleanup",
@@ -495,29 +826,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/010.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/010.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/010.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/010.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/010.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/010.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/010.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/010.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/010.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-08.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 108,
+          "segmentEnd": 116,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/010.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/010.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/010.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/010.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/010.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/010.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/010.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/010.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/010.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -544,7 +922,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Rio Earth Summit international environmental cooperation",
@@ -558,29 +936,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/011.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/011.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/011.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/011.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/011.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/011.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/011.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/011.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/011.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-09.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 116,
+          "segmentEnd": 124,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/011.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/011.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/011.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/011.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/011.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/011.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/011.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/011.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/011.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -607,7 +1032,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Kyoto climate treaty negotiations",
@@ -621,29 +1046,71 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/012.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/012.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/012.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/012.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/012.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/012.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/012.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/012.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-10.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 124,
+          "segmentEnd": 132,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/012.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/012.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/012.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/012.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/012.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/012.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/012.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/012.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -670,7 +1137,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Offshore oil pollution and marine ecosystem restoration",
@@ -684,29 +1151,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/013.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/013.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/013.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/013.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/013.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/013.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/013.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/013.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/013.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-11.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 132,
+          "segmentEnd": 140,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/013.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/013.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/013.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/013.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/013.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/013.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/013.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/013.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/013.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -733,7 +1247,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Fossil fuel and cement production supply chain, producer attribution concept",
@@ -747,29 +1261,66 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/014.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/014.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/014.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/014.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/014.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/014.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/014.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-12.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 140,
+          "segmentEnd": 148,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/014.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/014.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/014.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/014.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/014.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/014.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/014.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -796,7 +1347,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Paris climate agreement international cooperation",
@@ -810,29 +1361,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/015.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/015.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/015.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/015.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/015.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/015.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/015.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/015.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/015.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-13.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 148,
+          "segmentEnd": 156,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/015.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/015.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/015.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/015.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/015.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/015.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/015.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/015.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/015.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -859,7 +1457,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Archival climate projections and scientific records, no fabricated chart data",
@@ -873,29 +1471,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/016.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/016.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/016.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/016.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/016.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/016.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/016.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/016.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/016.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-14.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 156,
+          "segmentEnd": 164,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/016.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/016.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/016.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/016.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/016.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/016.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/016.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/016.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/016.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -922,7 +1567,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Research database linking historic fossil production and emissions",
@@ -936,29 +1581,71 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/017.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/017.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/017.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/017.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/017.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/017.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/017.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/017.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-15.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 164,
+          "segmentEnd": 172,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "pending",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/017.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/017.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/017.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/017.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/017.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/017.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/017.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/017.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       }
     },
@@ -985,7 +1672,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-narration.mjs",
         "scene": {
           "brief": "Oil shipping chokepoint and European fuel station, no fabricated price labels",
@@ -999,23 +1686,31 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/018.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/018.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/018.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/018.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/018.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/018.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/018.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/018.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-19.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 172,
+          "segmentEnd": 180,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
@@ -1023,6 +1718,40 @@
           "visualAccuracy": "pending",
           "sync": "pending",
           "notes": "Generic cargo-vessel opening retained pending user replacement; topic wording now explains oil routes and fuel costs without a dated price claim."
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/018.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/018.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/018.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/018.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/018.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/018.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/018.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/018.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       },
       "chapterNumber": 16,
@@ -1069,7 +1798,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-topics.js",
         "scene": {
           "brief": "Atmosphere, forest, soil, river and ocean carbon exchange; text-free arrows, no invented numerical values",
@@ -1083,29 +1812,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/019.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/019.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/019.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/019.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/019.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/019.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/019.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/019.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/019.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-17.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 180,
+          "segmentEnd": 188,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "source-reviewed",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/019.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/019.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/019.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/019.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/019.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/019.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/019.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/019.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/019.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       },
       "chapterNumber": 17,
@@ -1144,7 +1920,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-topics.js",
         "scene": {
           "brief": "Coal mines, steam engines and early industrial city",
@@ -1158,21 +1934,30 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/020.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/020.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/020.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/020.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/020.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/020.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/020.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/020.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/020.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-18.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 11.22,
+          "durationSeconds": 247,
+          "segmentStart": 188,
+          "segmentEnd": 196,
+          "segmentDurationSeconds": 8,
           "width": 1920,
           "height": 1080
         },
@@ -1181,6 +1966,44 @@
           "historicalReferences": "source-reviewed",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/020.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/020.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/020.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/020.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/020.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/020.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/020.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/020.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/020.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       },
       "chapterNumber": 18,
@@ -1226,7 +2049,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-topics.js",
         "scene": {
           "brief": "Postwar mass production, roads, urban growth and consumption",
@@ -1240,21 +2063,30 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/021.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/021.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/021.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/021.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/021.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/021.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/021.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/021.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/021.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-19.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 11.6,
+          "durationSeconds": 247,
+          "segmentStart": 196,
+          "segmentEnd": 207,
+          "segmentDurationSeconds": 11,
           "width": 1920,
           "height": 1080
         },
@@ -1263,6 +2095,44 @@
           "historicalReferences": "source-reviewed",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/021.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/021.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/021.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/021.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/021.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/021.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/021.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/021.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/021.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       },
       "chapterNumber": 19,
@@ -1301,7 +2171,7 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-topics.js",
         "scene": {
           "brief": "Energy trade networks and alternative supply routes, conceptual not a current map",
@@ -1315,29 +2185,76 @@
         },
         "audio": {
           "narrationFiles": {
-            "en": null,
-            "fr": null,
-            "nl": null,
-            "de": null
+            "en": "assets/topics/carbon-history/film-v002/languages/en/022.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/022.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/022.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/022.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/022.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/022.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/022.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/022.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/022.mp3"
           },
           "music": null,
           "sfx": null
         },
         "video": {
-          "src": "assets/topics/carbon-history/videos/approved-chapter-20.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 8,
-          "width": 1280,
-          "height": 720
+          "durationSeconds": 247,
+          "segmentStart": 207,
+          "segmentEnd": 215,
+          "segmentDurationSeconds": 8,
+          "width": 1920,
+          "height": 1080
         },
         "cues": [],
         "review": {
           "historicalReferences": "source-reviewed",
           "visualAccuracy": "pending",
           "sync": "pending"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/022.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/022.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/022.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/022.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/022.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/022.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/022.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/022.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/022.srt",
+            "timeBase": "chapter-relative"
+          }
         }
       },
       "chapterNumber": 20,
@@ -2144,15 +3061,19 @@
         "tts": false
       },
       "production": {
-        "status": "video-available",
+        "status": "approved-master-film-segment",
         "narrationScript": "data/carbon-history-topics.js",
         "video": {
-          "src": "assets/topics/carbon-history/videos/chapter-21.mp4",
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
           "mimeType": "video/mp4",
-          "audio": "embedded",
+          "audio": "embedded-sfx-music",
           "autoplay": true,
           "muted": false,
-          "durationSeconds": 32,
+          "durationSeconds": 247,
+          "segmentStart": 215,
+          "segmentEnd": 247,
+          "segmentDurationSeconds": 32,
           "width": 1920,
           "height": 1080
         },
@@ -2186,6 +3107,57 @@
           "historicalReferences": "source-reviewed",
           "visualAccuracy": "pending",
           "sync": "author-approved-export"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/023.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/023.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/023.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/023.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/023.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/023.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/023.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/023.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/023.srt",
+            "timeBase": "chapter-relative"
+          }
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": "assets/topics/carbon-history/film-v002/languages/en/023.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/023.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/023.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/023.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/023.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/023.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/023.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/023.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/023.mp3"
+          }
         }
       },
       "sources": [
@@ -2254,12 +3226,115 @@
         "status": "pending"
       },
       "audio": {
-        "status": "not-produced",
+        "status": "embedded-video-audio",
         "tts": false
       },
       "production": {
-        "status": "text-available-video-pending",
-        "video": null
+        "status": "approved-master-film-segment",
+        "video": {
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded-sfx-music",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 247,
+          "segmentStart": 12,
+          "segmentEnd": 52,
+          "segmentDurationSeconds": 40,
+          "width": 1920,
+          "height": 1080
+        },
+        "mediaCatalog": {
+          "path": "assets/carbon/media-catalog.json",
+          "subject": "anthropocene"
+        },
+        "review": {
+          "sync": "imported SRT; narration alignment not independently validated"
+        },
+        "captions": {
+          "en": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/en/002.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ar": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ar/002.srt",
+            "timeBase": "chapter-relative"
+          },
+          "fr": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/fr/002.srt",
+            "timeBase": "chapter-relative"
+          },
+          "de": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/de/002.srt",
+            "timeBase": "chapter-relative"
+          },
+          "es": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/es/002.srt",
+            "timeBase": "chapter-relative"
+          },
+          "nl": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/nl/002.srt",
+            "timeBase": "chapter-relative"
+          },
+          "ru": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/ru/002.srt",
+            "timeBase": "chapter-relative"
+          },
+          "zh": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/zh/002.srt",
+            "timeBase": "chapter-relative"
+          },
+          "hi": {
+            "srt": "assets/topics/carbon-history/film-v002/languages/hi/002.srt",
+            "timeBase": "chapter-relative"
+          }
+        },
+        "audio": {
+          "narrationFiles": {
+            "en": "assets/topics/carbon-history/film-v002/languages/en/002.mp3",
+            "ar": "assets/topics/carbon-history/film-v002/languages/ar/002.mp3",
+            "fr": "assets/topics/carbon-history/film-v002/languages/fr/002.mp3",
+            "de": "assets/topics/carbon-history/film-v002/languages/de/002.mp3",
+            "es": "assets/topics/carbon-history/film-v002/languages/es/002.mp3",
+            "nl": "assets/topics/carbon-history/film-v002/languages/nl/002.mp3",
+            "ru": "assets/topics/carbon-history/film-v002/languages/ru/002.mp3",
+            "zh": "assets/topics/carbon-history/film-v002/languages/zh/002.mp3",
+            "hi": "assets/topics/carbon-history/film-v002/languages/hi/002.mp3"
+          }
+        }
+      }
+    },
+    {
+      "id": "carbon-history-intro",
+      "stage": "existing",
+      "production": {
+        "status": "approved-master-film-segment",
+        "video": {
+          "src": "assets/topics/carbon-history/film-v002/carbon-history-film-16-9-no-tts-V002.mp4",
+          "portraitSrc": "assets/topics/carbon-history/film-v002/carbon-history-film-9-16-no-tts-V002.mp4",
+          "mimeType": "video/mp4",
+          "audio": "embedded-sfx-music",
+          "autoplay": true,
+          "muted": false,
+          "durationSeconds": 247,
+          "segmentStart": 0,
+          "segmentEnd": 12,
+          "segmentDurationSeconds": 12,
+          "width": 1920,
+          "height": 1080
+        },
+        "scene": {
+          "animationCues": []
+        },
+        "cues": [],
+        "review": {
+          "sync": "pending"
+        },
+        "captions": {},
+        "audio": {
+          "narrationFiles": {}
+        }
       }
     }
   ],
@@ -2299,6 +3374,16 @@
   "documentary": {
     "finalChapter": 21,
     "closingChapterId": "carbon-history-shared-future-2026",
-    "chapterNumbers": "Production identifiers; the public timeline remains sorted by historical date."
+    "chapterNumbers": "Production identifiers; the public timeline remains sorted by historical date.",
+    "masterFilmManifest": "assets/topics/carbon-history/film-v002/manifest.json"
+  },
+  "chronos": {
+    "version": "V001",
+    "model": "lib/carbon-chronos-model.mjs",
+    "artwork": "assets/topics/carbon-history/chronos/carbon-clock-original.png",
+    "status": "local-visual-review",
+    "historicalMapping": "piecewise-linear",
+    "narrationCues": "pending",
+    "largeMasters": "offline-only"
   }
 }

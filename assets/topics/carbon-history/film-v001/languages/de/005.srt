@@ -1,0 +1,12 @@
+1
+00:00:00,000 --> 00:00:04,728
+Seine Experimente zeigen, dass bestimmte
+Gase Strahlungswärme effektiver
+
+2
+00:00:04,728 --> 00:00:05,460
+absorbieren
+
+3
+00:00:05,525 --> 00:00:06,240
+als andere.

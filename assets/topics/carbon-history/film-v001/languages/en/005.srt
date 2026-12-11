@@ -1,0 +1,8 @@
+1
+00:00:00,000 --> 00:00:05,691
+His experiments reveal that certain gases
+absorb radiant heat more effectively than
+
+2
+00:00:05,760 --> 00:00:06,240
+others.

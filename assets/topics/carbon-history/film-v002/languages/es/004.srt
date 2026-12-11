@@ -1,0 +1,9 @@
+1
+00:00:00,000 --> 00:00:04,683
+En 1859, Edwin Drake perforó en busca de
+petróleo en Pensilvania. El pozo ayudó a
+
+2
+00:00:04,741 --> 00:00:07,560
+impulsar la industria petrolera de Estados
+Unidos.

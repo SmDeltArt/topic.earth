@@ -1,0 +1,9 @@
+1
+00:00:00,000 --> 00:00:04,024
+Mais à l'intérieur d'un laboratoire, John
+Tyndall étudie quelque chose d'invisible.
+
+2
+00:00:04,557 --> 00:00:07,491
+Comment les différents gaz
+interagissent-ils avec la chaleur ?

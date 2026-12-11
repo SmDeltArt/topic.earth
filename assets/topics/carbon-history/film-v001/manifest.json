@@ -1,0 +1,2492 @@
+{
+  "version": 1,
+  "duration": 251.933333,
+  "authoredTimelineDuration": 252,
+  "defaultAudio": "embedded-sfx-music",
+  "automaticSpeech": false,
+  "masters": {
+    "16-9": {
+      "src": "assets/topics/carbon-history/film-v001/carbon-history-film-16-9-no-tts-V001.mp4",
+      "duration": 251.933333,
+      "sourceFilename": "ElevenLabs_carbon-history-video-chronos_Composition_16-9-no-tts-light.mp4",
+      "bytes": 66436486,
+      "sha256": "8cb7d9137ae9df241da86a6f23573407d2b3b9462cef14f32709a3412b884f8e"
+    },
+    "9-16": {
+      "src": "assets/topics/carbon-history/film-v001/carbon-history-film-9-16-no-tts-V001.mp4",
+      "duration": 251.933333,
+      "sourceFilename": "ElevenLabs_carbon-history-video-chronos_Composition_9-16-no-tts-light.mp4",
+      "bytes": 61244004,
+      "sha256": "05bcbd04e6ea7366fa3d9e2f3a78075c83c16180ff65bc0252acdcac2e91e185"
+    }
+  },
+  "chapters": [
+    {
+      "id": "001",
+      "title": "Intro · Chronos",
+      "topicId": "carbon-history-intro",
+      "start": 0,
+      "end": 12,
+      "duration": 12,
+      "clockTopic": {
+        "id": "carbon-history-intro",
+        "carbonHistory": {
+          "chronosShowcase": true
+        }
+      }
+    },
+    {
+      "id": "002",
+      "title": "Anthropocene",
+      "topicId": "carbon-history-anthropocene-decision-2024",
+      "start": 12,
+      "end": 52,
+      "duration": 40,
+      "clockTopic": {
+        "id": "carbon-history-anthropocene-decision-2024",
+        "date": "2024-03-26",
+        "carbonHistory": {
+          "sequence": 200,
+          "track": "science-understanding",
+          "chronologyType": "milestone",
+          "periodStart": "2024-03-26",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      },
+      "parts": [
+        {
+          "id": "002-1",
+          "title": "Anthropocene 1",
+          "start": 12,
+          "end": 20,
+          "duration": 8
+        },
+        {
+          "id": "002-2",
+          "title": "Anthropocene 2",
+          "start": 20,
+          "end": 28,
+          "duration": 8
+        },
+        {
+          "id": "002-3",
+          "title": "Anthropocene 3",
+          "start": 28,
+          "end": 36,
+          "duration": 8
+        },
+        {
+          "id": "002-4",
+          "title": "Anthropocene 4",
+          "start": 36,
+          "end": 44,
+          "duration": 8
+        },
+        {
+          "id": "002-5",
+          "title": "Anthropocene 5",
+          "start": 44,
+          "end": 52,
+          "duration": 8
+        }
+      ]
+    },
+    {
+      "id": "003",
+      "title": "Tyndall",
+      "topicId": "carbon-history-tyndall-1859",
+      "start": 52,
+      "end": 60,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-tyndall-1859",
+        "date": "1859-01-01",
+        "carbonHistory": {
+          "sequence": 30,
+          "track": "science-understanding",
+          "chronologyType": "milestone",
+          "periodStart": "1859-01-01",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "004",
+      "title": "Drake well",
+      "topicId": "carbon-history-drake-well-1859",
+      "start": 60,
+      "end": 68,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-drake-well-1859",
+        "date": "1859-08-27",
+        "carbonHistory": {
+          "sequence": 40,
+          "track": "fossil-carbon-system",
+          "chronologyType": "milestone",
+          "periodStart": "1859-08-27",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "005",
+      "title": "Arrhenius",
+      "topicId": "carbon-history-arrhenius-1896",
+      "start": 68,
+      "end": 75.9,
+      "duration": 7.9,
+      "clockTopic": {
+        "id": "carbon-history-arrhenius-1896",
+        "date": "1896-04-01",
+        "carbonHistory": {
+          "sequence": 50,
+          "track": "science-understanding",
+          "chronologyType": "milestone",
+          "periodStart": "1896-04-01",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "006",
+      "title": "Callendar",
+      "topicId": "carbon-history-callendar-1938",
+      "start": 75.9,
+      "end": 83.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-callendar-1938",
+        "date": "1938-04-01",
+        "carbonHistory": {
+          "sequence": 60,
+          "track": "science-understanding",
+          "chronologyType": "milestone",
+          "periodStart": "1938-04-01",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "007",
+      "title": "Keeling",
+      "topicId": "carbon-history-keeling-curve-1958",
+      "start": 83.9,
+      "end": 91.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-keeling-curve-1958",
+        "date": "1958-03-01",
+        "carbonHistory": {
+          "sequence": 80,
+          "track": "science-understanding",
+          "chronologyType": "milestone",
+          "periodStart": "1958-03-01",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "008",
+      "title": "Santa Barbara",
+      "topicId": "carbon-history-santa-barbara-1969",
+      "start": 91.9,
+      "end": 99.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-santa-barbara-1969",
+        "date": "1969-01-28",
+        "carbonHistory": {
+          "sequence": 90,
+          "track": "pollution-and-impacts",
+          "chronologyType": "milestone",
+          "periodStart": "1969-01-28",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "sensitive",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "009",
+      "title": "IPCC",
+      "topicId": "carbon-history-ipcc-1988",
+      "start": 99.9,
+      "end": 107.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-ipcc-1988",
+        "date": "1988-01-01",
+        "carbonHistory": {
+          "sequence": 100,
+          "track": "policy-and-accountability",
+          "chronologyType": "milestone",
+          "periodStart": "1988-01-01",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "010",
+      "title": "Exxon Valdez",
+      "topicId": "carbon-history-exxon-valdez-1989",
+      "start": 107.9,
+      "end": 115.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-exxon-valdez-1989",
+        "date": "1989-03-24",
+        "carbonHistory": {
+          "sequence": 110,
+          "track": "pollution-and-impacts",
+          "chronologyType": "milestone",
+          "periodStart": "1989-03-24",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "sensitive",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "011",
+      "title": "UNFCCC",
+      "topicId": "carbon-history-unfccc-1992",
+      "start": 115.9,
+      "end": 123.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-unfccc-1992",
+        "date": "1992-05-09",
+        "carbonHistory": {
+          "sequence": 120,
+          "track": "policy-and-accountability",
+          "chronologyType": "milestone",
+          "periodStart": "1992-05-09",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "012",
+      "title": "Kyoto",
+      "topicId": "carbon-history-kyoto-1997",
+      "start": 123.9,
+      "end": 131.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-kyoto-1997",
+        "date": "1997-12-11",
+        "carbonHistory": {
+          "sequence": 130,
+          "track": "policy-and-accountability",
+          "chronologyType": "milestone",
+          "periodStart": "1997-12-11",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "013",
+      "title": "Deepwater Horizon",
+      "topicId": "carbon-history-deepwater-horizon-2010",
+      "start": 131.9,
+      "end": 139.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-deepwater-horizon-2010",
+        "date": "2010-04-20",
+        "carbonHistory": {
+          "sequence": 140,
+          "track": "pollution-and-impacts",
+          "chronologyType": "milestone",
+          "periodStart": "2010-04-20",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "sensitive",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "014",
+      "title": "Carbon Majors 2013",
+      "topicId": "carbon-history-carbon-majors-2013",
+      "start": 139.9,
+      "end": 147.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-carbon-majors-2013",
+        "date": "2013-11-21",
+        "carbonHistory": {
+          "sequence": 150,
+          "track": "policy-and-accountability",
+          "chronologyType": "milestone",
+          "periodStart": "2013-11-21",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "sensitive",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "015",
+      "title": "Paris",
+      "topicId": "carbon-history-paris-agreement-2015",
+      "start": 147.9,
+      "end": 155.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-paris-agreement-2015",
+        "date": "2015-12-12",
+        "carbonHistory": {
+          "sequence": 160,
+          "track": "policy-and-accountability",
+          "chronologyType": "milestone",
+          "periodStart": "2015-12-12",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "016",
+      "title": "ExxonMobil projections",
+      "topicId": "carbon-history-exxonmobil-projections-2023",
+      "start": 155.9,
+      "end": 163.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-exxonmobil-projections-2023",
+        "date": "2023-01-12",
+        "carbonHistory": {
+          "sequence": 180,
+          "track": "policy-and-accountability",
+          "chronologyType": "milestone",
+          "periodStart": "2023-01-12",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "disputed",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "017",
+      "title": "Carbon Majors 2024",
+      "topicId": "carbon-history-carbon-majors-2024",
+      "start": 163.9,
+      "end": 171.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-carbon-majors-2024",
+        "date": "2024-04-04",
+        "carbonHistory": {
+          "sequence": 210,
+          "track": "policy-and-accountability",
+          "chronologyType": "milestone",
+          "periodStart": "2024-04-04",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "sensitive",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "018",
+      "title": "Hormuz",
+      "topicId": "carbon-history-hormuz-pump-prices-2026",
+      "start": 171.9,
+      "end": 179.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-hormuz-pump-prices-2026",
+        "date": "2026-02-28",
+        "carbonHistory": {
+          "sequence": 220,
+          "track": "energy-geopolitics",
+          "chronologyType": "milestone",
+          "periodStart": "2026-02-28",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "sensitive",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "019",
+      "title": "Preindustrial carbon cycle",
+      "topicId": "carbon-history-preindustrial-carbon-cycle",
+      "start": 179.9,
+      "end": 187.9,
+      "duration": 8,
+      "clockTopic": {
+        "id": "carbon-history-preindustrial-carbon-cycle",
+        "date": "1750-01-01",
+        "carbonHistory": {
+          "sequence": 10,
+          "track": "science-understanding",
+          "chronologyType": "context",
+          "periodStart": "1750-01-01",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "020",
+      "title": "Industrial revolution",
+      "topicId": "carbon-history-industrial-revolution",
+      "start": 187.9,
+      "end": 199.1,
+      "duration": 11.2,
+      "clockTopic": {
+        "id": "carbon-history-industrial-revolution",
+        "date": "1760-01-01",
+        "carbonHistory": {
+          "sequence": 20,
+          "track": "fossil-carbon-system",
+          "chronologyType": "period",
+          "periodStart": "1760-01-01",
+          "periodEnd": "1830-12-31",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "021",
+      "title": "Great acceleration",
+      "topicId": "carbon-history-great-acceleration",
+      "start": 199.1,
+      "end": 210.7,
+      "duration": 11.6,
+      "clockTopic": {
+        "id": "carbon-history-great-acceleration",
+        "date": "1950-01-01",
+        "carbonHistory": {
+          "sequence": 70,
+          "track": "fossil-carbon-system",
+          "chronologyType": "period",
+          "periodStart": "1950-01-01",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "normal",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "022",
+      "title": "Russia–Ukraine energy",
+      "topicId": "carbon-history-russia-ukraine-energy",
+      "start": 210.7,
+      "end": 218,
+      "duration": 7.3,
+      "clockTopic": {
+        "id": "carbon-history-russia-ukraine-energy",
+        "date": "2022-02-24",
+        "carbonHistory": {
+          "sequence": 170,
+          "track": "energy-geopolitics",
+          "chronologyType": "milestone",
+          "periodStart": "2022-02-24",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "sensitive",
+          "reviewStatus": "reviewed",
+          "sourcesRequired": true
+        }
+      }
+    },
+    {
+      "id": "023",
+      "title": "Shared future 2026",
+      "topicId": "carbon-history-shared-future-2026",
+      "start": 218.7,
+      "end": 250.7,
+      "duration": 32,
+      "clockTopic": {
+        "id": "carbon-history-shared-future-2026",
+        "date": "2026-12-10",
+        "carbonHistory": {
+          "sequence": 230,
+          "track": "policy-and-accountability",
+          "chronologyType": "editorial-conclusion",
+          "periodStart": "2026-12-10",
+          "periodEnd": "",
+          "confidence": "high",
+          "sensitivity": "sensitive",
+          "reviewStatus": "editorial",
+          "sourcesRequired": true
+        }
+      }
+    }
+  ],
+  "languages": {
+    "ar": {
+      "sourceCode": "ar",
+      "srt": "assets/topics/carbon-history/film-v001/languages/ar/film.srt",
+      "vtt": "assets/topics/carbon-history/film-v001/languages/ar/film.vtt",
+      "sourceAudio": "ElevenLabs_carbon-history-video-chronos_Composition_1-ar.wav",
+      "audio": "assets/topics/carbon-history/film-v001/languages/ar/film.mp3",
+      "audioDuration": 240.629002,
+      "cues": 49,
+      "firstCue": 12,
+      "lastCue": 247.116,
+      "chapters": {
+        "carbon-history-anthropocene-decision-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/002.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/002.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/002.mp3",
+          "text": "النقاناء اساء لمئاة الآلاف من السنواة.\nوقال النوع الأبلس بأن الألف من\n\nالسنواة.\n\nبدأت الزراعة منذ حوالي اثني عشر ألف عام.\nوبحلول الفين الخامسة قبل الميلاد، كانت\n\nالحقول والمستوطنات تعيد تشكيل المناظر\nالطبيعية.\n\nالفحم والنفط والنمو الصناعي أدت إلى تسريع\nالاستخراج. بعد عام 1950، توسعت\n\nالبصمة الكوكبية للبشرية بشكل كبير.\n\nفي الصين وكندا، يحدد العلماء تاريخ طبقات\nالبحيرة السنوية ويقيسون البلوتونيوم من\n\nالتجارب النووية: وهي بصمة بشرية عالمية.",
+          "audioStart": 12,
+          "audioEnd": 52
+        },
+        "carbon-history-tyndall-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/003.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/003.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/003.mp3",
+          "text": "لندن، 1859. الفحم يغير عالمنا.",
+          "audioStart": 52,
+          "audioEnd": 60
+        },
+        "carbon-history-drake-well-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/004.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/004.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/004.mp3",
+          "text": "لكن داخل المختبر، جون تيندال يحقق في شيء\nغير مرئي. كيف تتفاعل الغازات\n\nالمختلفة مع الحرارة؟",
+          "audioStart": 60,
+          "audioEnd": 68
+        },
+        "carbon-history-arrhenius-1896": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/005.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/005.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/005.mp3",
+          "text": "تُظهر تجاربه أن بعض الغازات تمتص الحرارة\nالإشعاعية بشكل أكثر فعالية من غيرها.",
+          "audioStart": 68,
+          "audioEnd": 75.9
+        },
+        "carbon-history-callendar-1938": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/006.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/006.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/006.mp3",
+          "text": "تساعد هذه الغازات غير المرئية في تنظيم\nدرجة حرارة الأرض. ويؤدي تغيير تركيزها إلى\n\nتغيير التوازن.",
+          "audioStart": 75.9,
+          "audioEnd": 83.9
+        },
+        "carbon-history-keeling-curve-1958": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/007.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/007.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/007.mp3",
+          "text": "لقرون، حملتنا الرياح عبر المحيطات. الآن،\nكانت الوقود الأحفوري يحول\n\nحضارتنا.",
+          "audioStart": 83.9,
+          "audioEnd": 91.9
+        },
+        "carbon-history-santa-barbara-1969": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/008.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/008.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/008.mp3",
+          "text": "في كاليفورنيا، صدم التسرب النفطي في سانتا\nباربرا عام 1969 الجمهور، وساعد في إلهام\n\nحقبة جديدة من حماية البيئة.",
+          "audioStart": 91.9,
+          "audioEnd": 99.9
+        },
+        "carbon-history-exxon-valdez-1989": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/010.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/010.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/010.mp3",
+          "text": "في ألاسكا، أظهر تسرب إكسون فالديز كيف أن\nنقل النفط يمكن أن يترك أضرارًا دائمة على\n\nطول الساحل الحي.",
+          "audioStart": 107.9,
+          "audioEnd": 115.9
+        },
+        "carbon-history-unfccc-1992": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/011.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/011.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/011.mp3",
+          "text": "في ريو، وقعت الدول على اتفاقية المناخ،\nلتشكيل إطار عمل مشترك للاستجابة لتحدي\n\nكوكبي مشترك.",
+          "audioStart": 115.9,
+          "audioEnd": 123.9
+        },
+        "carbon-history-kyoto-1997": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/012.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/012.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/012.mp3",
+          "text": "في كيوتو، مثلت أهداف الانبعاثات الملزمة\nخطوة جديدة للدول الصناعية. كان\n\nالتحدي هو تحويل الالتزامات إلى أفعال.",
+          "audioStart": 123.9,
+          "audioEnd": 131.9
+        },
+        "carbon-history-deepwater-horizon-2010": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/013.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/013.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/013.mp3",
+          "text": "كشفت ديب ووتر هورايزون عن التكاليف البشرية\nوالبيئية للحفر البحري، وصعوبة احتواء\n\nالنفط في البحر.",
+          "audioStart": 131.9,
+          "audioEnd": 139.9
+        },
+        "carbon-history-carbon-majors-2013": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/014.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/014.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/014.mp3",
+          "text": "أرجع بحث \"كاربون ميجورز\" الانبعاثات\nالتاريخية إلى إنتاج الوقود الأحفوري\n\nوالأسمنت،\n\nكاشفاً عن الروابط عبر العالم الصناعي.",
+          "audioStart": 139.9,
+          "audioEnd": 147.9
+        },
+        "carbon-history-paris-agreement-2015": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/015.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/015.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/015.mp3",
+          "text": "في باريس، اتفقت الدول على اتجاه مشترك:\nالحد من الاحترار، وتعزيز التكيف،\n\nوتحويل التعاون الدولي إلى عمل دائم.",
+          "audioStart": 147.9,
+          "audioEnd": 155.9
+        },
+        "carbon-history-exxonmobil-projections-2023": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/016.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/016.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/016.mp3",
+          "text": "أظهرت دراسة لتوقعات إكسون موبيل التاريخية\nأن العديد منها توقعت الاحتباس الحراري، مما\n\nأثار أسئلة حول المعرفة والتواصل العام.",
+          "audioStart": 155.9,
+          "audioEnd": 163.9
+        },
+        "carbon-history-hormuz-pump-prices-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/018.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/018.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/018.mp3",
+          "text": "يربط النفط الذي يمر عبر الممرات البحرية\nالضيقة المنتجين البعيدين بالرحلات اليومية.\n\nيمكن أن يصل الاضطراب إلى المضخة.",
+          "audioStart": 171.9,
+          "audioEnd": 179.9
+        },
+        "carbon-history-preindustrial-carbon-cycle": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/019.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/019.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/019.mp3",
+          "text": "قبل فائة طولة من الصناعة، انتقل الكربون\nبين الهواء والغابات والتربة والمحيطات.\n\nكانت\n\nالحياة بالفعل جزءًا من دورة كوكبية متغيرة.",
+          "audioStart": 179.9,
+          "audioEnd": 187.9
+        },
+        "carbon-history-industrial-revolution": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/020.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/020.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/020.mp3",
+          "text": "بعد عام 1950، تسارعت وتيرة النقل\nوالاستهلاك، مما زاد الضغط البشري على\n\nالكوكب.",
+          "audioStart": 187.9,
+          "audioEnd": 199.1
+        },
+        "carbon-history-great-acceleration": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/021.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/021.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/021.mp3",
+          "text": "بعد عام 1950، تسارعت وتيرة الإنتاج والنقل\nوالاستهلاك. أدى تزايد استخدام الطاقة إلى\n\nزيادة تأثير البشرية على الغلاف الجوي\nوالكوكب بأسره.",
+          "audioStart": 199.1,
+          "audioEnd": 210.7
+        },
+        "carbon-history-russia-ukraine-energy": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/022.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/022.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/022.mp3",
+          "text": "أدى الغزو الروسي لأوكرانيا إلى تفاقم أزمة\nالطاقة، مما كشف اعتماد أوروبا على الوقود\n\nالمستورد وتسريع البحث عن بدائل.",
+          "audioStart": 210.7,
+          "audioEnd": 218.216
+        },
+        "carbon-history-shared-future-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ar/023.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ar/023.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ar/023.mp3",
+          "text": "2026. نحن نعلم الضرر، ومع ذلك نواصل الحرق\nوالاستخراج وندفع الفاتورة للغد. يرث\n\nالشباب مخاطر لم يختاروها. ينظر الكثيرون\nإلى وعودنا ويرون مستقبلهم يتلاشى. إنهم\n\nيسيرون وينظمون ويطالبون بأن يُسمع صوتهم.\nإنهم يطلبون منا حماية العالم الذي يجب أن\n\nيعيشوا فيه. لا يمكننا التراجع عن كل خسارة،\nولكن كل جزء من الاحترار مهم. مستقبلهم لا\n\nيزال مسؤوليتنا.",
+          "audioStart": 218.7,
+          "audioEnd": 240.629002
+        }
+      },
+      "crossingCues": [
+        {
+          "chapter": "022",
+          "cue": "44",
+          "start": 216.221,
+          "end": 218.216
+        }
+      ],
+      "cuesJson": "assets/topics/carbon-history/film-v001/languages/ar/film-cues.json"
+    },
+    "zh": {
+      "sourceCode": "ch",
+      "srt": "assets/topics/carbon-history/film-v001/languages/zh/film.srt",
+      "vtt": "assets/topics/carbon-history/film-v001/languages/zh/film.vtt",
+      "sourceAudio": "ElevenLabs_carbon-history-video-chronos_Composition_1-ch.wav",
+      "audio": "assets/topics/carbon-history/film-v001/languages/zh/film.mp3",
+      "audioDuration": 247.182993,
+      "cues": 19,
+      "firstCue": 12,
+      "lastCue": 247.116,
+      "chapters": {
+        "carbon-history-anthropocene-decision-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/002.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/002.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/002.mp3",
+          "text": "内兰塔人在地球上生存了几十万年。我们的物种在大约三十万年前出现。\n\n大约一万两千年前，农业开始发展。到公元前五千年，农田和定居点正在重塑地貌。\n\n煤炭、石油和工业增长加速了开采。1950年后，人类在地球上的足迹急剧扩大。\n\n在中国和加拿大，科学家对湖泊年层进行断代，并测量核试验产生的钦：一个全球人类的印记。",
+          "audioStart": 12,
+          "audioEnd": 52
+        },
+        "carbon-history-tyndall-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/003.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/003.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/003.mp3",
+          "text": "伦敦，1859年。煤炭正在改变我们的世界。",
+          "audioStart": 52,
+          "audioEnd": 60
+        },
+        "carbon-history-callendar-1938": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/006.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/006.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/006.mp3",
+          "text": "这些看不见的气体有助于调节地球的温度。改变它们的浓度会改变平衡。",
+          "audioStart": 75.9,
+          "audioEnd": 83.9
+        },
+        "carbon-history-santa-barbara-1969": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/008.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/008.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/008.mp3",
+          "text": "在加利福尼亚州，1969年的圣巴巴拉漏油事件震惊了公众，并启发了一个环境保护的新时代\n。",
+          "audioStart": 91.9,
+          "audioEnd": 99.9
+        },
+        "carbon-history-exxon-valdez-1989": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/010.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/010.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/010.mp3",
+          "text": "在阿拉斯加，埃克森瓦尔迪兹号漏油事件表明，石油运输可能对沿海生态造成持久的破坏。",
+          "audioStart": 107.9,
+          "audioEnd": 115.9
+        },
+        "carbon-history-unfccc-1992": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/011.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/011.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/011.mp3",
+          "text": "在里约写下了一份气候公约，为应对共同的全球性挑战建立了一个共享框架。",
+          "audioStart": 115.9,
+          "audioEnd": 123.9
+        },
+        "carbon-history-deepwater-horizon-2010": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/013.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/013.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/013.mp3",
+          "text": "Deepwater\n\nHorizon揭示了海上钻井对人类和生态造成的代价，以及在海上控制石油泄漏的难度。",
+          "audioStart": 131.9,
+          "audioEnd": 139.9
+        },
+        "carbon-history-paris-agreement-2015": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/015.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/015.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/015.mp3",
+          "text": "在巴黎，各国就一个共同方向达成了一致：限制气候变暖，加强适应，并将国际合作转化为持久\n行动。",
+          "audioStart": 147.9,
+          "audioEnd": 155.9
+        },
+        "carbon-history-exxonmobil-projections-2023": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/016.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/016.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/016.mp3",
+          "text": "一项针对埃克森美孚历史预测的研究发现，许多预测都预料到了气候变暖，这引发了人们对知识\n和公共传播的质疑。",
+          "audioStart": 155.9,
+          "audioEnd": 163.9
+        },
+        "carbon-history-preindustrial-carbon-cycle": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/019.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/019.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/019.mp3",
+          "text": "在冒险十分危险的冒险之前，碳在空气、森林、土壤和海洋之间移动。生命已经是一个不断变化\n的行星周期的一部分。",
+          "audioStart": 179.9,
+          "audioEnd": 187.9
+        },
+        "carbon-history-industrial-revolution": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/020.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/020.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/020.mp3",
+          "text": "1950年以后，交通和消费加速，增加了人类对地球的压力。",
+          "audioStart": 187.9,
+          "audioEnd": 199.1
+        },
+        "carbon-history-great-acceleration": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/021.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/021.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/021.mp3",
+          "text": "1950年以后，生产、运输和消费加速。能源使用量的增长增加了人类对大气和整个地球的影\n响。",
+          "audioStart": 199.1,
+          "audioEnd": 210.7
+        },
+        "carbon-history-russia-ukraine-energy": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/022.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/022.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/022.mp3",
+          "text": "俄罗斯入侵乌克兰加剧了能源危机，暴露了欧洲对进口燃料的依赖，并加速了寻找替代能源的进\n程。",
+          "audioStart": 210.7,
+          "audioEnd": 218.216
+        },
+        "carbon-history-shared-future-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/zh/023.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/zh/023.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/zh/023.mp3",
+          "text": "2026年。我们知道危害，但我们仍在继续燃烧、开采，并将账单留给明天。年轻人继承了他\n们未曾选择的风险。许多人看着我们的承诺，却看到他们的未来正在溜走。他们游行、组织，并\n\n要求被倾听。他们要求我们保护他们赖以生存的世界。我们无法弥补所有的损失，但每一点变暖\n都至关重要。他们的未来仍然是我们的责任。",
+          "audioStart": 218.7,
+          "audioEnd": 247.182993
+        }
+      },
+      "crossingCues": [
+        {
+          "chapter": "022",
+          "cue": "17",
+          "start": 210.716,
+          "end": 218.216
+        }
+      ],
+      "cuesJson": "assets/topics/carbon-history/film-v001/languages/zh/film-cues.json"
+    },
+    "en": {
+      "sourceCode": "en",
+      "srt": "assets/topics/carbon-history/film-v001/languages/en/film.srt",
+      "vtt": "assets/topics/carbon-history/film-v001/languages/en/film.vtt",
+      "sourceAudio": "ElevenLabs_carbon-history-video-chronos_Composition_1-en.wav",
+      "audio": "assets/topics/carbon-history/film-v001/languages/en/film.mp3",
+      "audioDuration": 247.11,
+      "cues": 64,
+      "firstCue": 12,
+      "lastCue": 247.116,
+      "chapters": {
+        "carbon-history-anthropocene-decision-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/002.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/002.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/002.mp3",
+          "text": "Neanderthals endured for hundreds of\nthousands of years. Our species emerged\n\naround\n\nthree hundred thousand years ago.\n\nFarming began around twelve thousand years\nago. By five thousand BCE, fields and\n\nsettlements were reshaping landscapes.\n\nCoal, oil and industrial growth\naccelerated extraction. After nineteen\n\nfifty,\n\nhumanity’s planetary footprint expanded\ndramatically.\n\nIn China and Canada, scientists date\nannual lake layers and measure plutonium\n\nfrom\n\nnuclear tests: a worldwide human\nsignature.\n\nAnthropocene describes our planetary\nimprint. Its formal epoch was rejected in\n\ntwenty twenty-four. The measurable\nevidence remains.",
+          "audioStart": 12,
+          "audioEnd": 52
+        },
+        "carbon-history-tyndall-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/003.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/003.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/003.mp3",
+          "text": "London, 1859. Coal is transforming our\nworld.",
+          "audioStart": 52,
+          "audioEnd": 60
+        },
+        "carbon-history-drake-well-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/004.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/004.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/004.mp3",
+          "text": "But inside a laboratory, John Tyndall is\ninvestigating something invisible. How do\n\ndifferent gases interact with heat?",
+          "audioStart": 60,
+          "audioEnd": 68
+        },
+        "carbon-history-arrhenius-1896": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/005.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/005.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/005.mp3",
+          "text": "His experiments reveal that certain gases\nabsorb radiant heat more effectively than\n\nothers.",
+          "audioStart": 68,
+          "audioEnd": 75.9
+        },
+        "carbon-history-callendar-1938": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/006.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/006.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/006.mp3",
+          "text": "These invisible gases help regulate\nEarth's temperature. Changing their\n\nconcentration changes the balance.",
+          "audioStart": 75.9,
+          "audioEnd": 83.9
+        },
+        "carbon-history-keeling-curve-1958": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/007.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/007.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/007.mp3",
+          "text": "For centuries, wind carried us across\noceans. Now, fossil fuels were\n\ntransforming\n\nour civilization.",
+          "audioStart": 83.9,
+          "audioEnd": 91.9
+        },
+        "carbon-history-santa-barbara-1969": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/008.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/008.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/008.mp3",
+          "text": "In California, the Santa Barbara oil spill\nof 1969 shocked the public, and helped\n\ninspire a new era of environmental\nprotection.",
+          "audioStart": 91.9,
+          "audioEnd": 99.9
+        },
+        "carbon-history-ipcc-1988": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/009.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/009.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/009.mp3",
+          "text": "The IPCC brought scientific knowledge\ntogether, helping governments understand\n\nclimate change and the choices ahead.",
+          "audioStart": 99.9,
+          "audioEnd": 107.9
+        },
+        "carbon-history-exxon-valdez-1989": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/010.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/010.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/010.mp3",
+          "text": "In Alaska, the Exxon Valdez spill showed\nhow transporting oil could leave lasting\n\ndamage along a living coastline.",
+          "audioStart": 107.9,
+          "audioEnd": 115.9
+        },
+        "carbon-history-unfccc-1992": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/011.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/011.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/011.mp3",
+          "text": "At Rio, countries signed a climate\nconvention, building a shared framework\n\nfor\n\nresponding to a shared planetary\nchallenge.",
+          "audioStart": 115.9,
+          "audioEnd": 123.9
+        },
+        "carbon-history-kyoto-1997": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/012.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/012.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/012.mp3",
+          "text": "At Kyoto, binding emissions targets marked\na new step for industrialized countries.\n\nThe challenge was turning commitments into\naction.",
+          "audioStart": 123.9,
+          "audioEnd": 131.9
+        },
+        "carbon-history-deepwater-horizon-2010": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/013.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/013.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/013.mp3",
+          "text": "Deepwater Horizon revealed the human and\necological costs of offshore drilling, and\n\nthe difficulty of containing oil at sea.",
+          "audioStart": 131.9,
+          "audioEnd": 139.9
+        },
+        "carbon-history-carbon-majors-2013": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/014.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/014.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/014.mp3",
+          "text": "Carbon Majors research traced historical\nemissions back through fossil fuel and\n\ncement production, revealing connections\nacross the industrial world.",
+          "audioStart": 139.9,
+          "audioEnd": 147.9
+        },
+        "carbon-history-paris-agreement-2015": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/015.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/015.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/015.mp3",
+          "text": "In Paris, nations agreed on a common\ndirection: limit warming, strengthen\n\nadaptation, and turn international\ncooperation into lasting action.",
+          "audioStart": 147.9,
+          "audioEnd": 155.9
+        },
+        "carbon-history-exxonmobil-projections-2023": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/016.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/016.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/016.mp3",
+          "text": "A study of ExxonMobil's historical\nprojections found that many had\n\nanticipated\n\nwarming, raising questions about knowledge\nand public communication.",
+          "audioStart": 155.9,
+          "audioEnd": 163.9
+        },
+        "carbon-history-carbon-majors-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/017.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/017.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/017.mp3",
+          "text": "The updated Carbon Majors Database made\nproduction-linked emissions easier to\n\nexplore, while reminding us that methods\nand context matter.",
+          "audioStart": 163.9,
+          "audioEnd": 171.9
+        },
+        "carbon-history-hormuz-pump-prices-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/018.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/018.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/018.mp3",
+          "text": "Oil passing through narrow sea routes\nconnects distant producers with everyday\n\njourneys. Disruption can reach all the way\nto the pump.",
+          "audioStart": 171.9,
+          "audioEnd": 179.9
+        },
+        "carbon-history-preindustrial-carbon-cycle": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/019.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/019.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/019.mp3",
+          "text": "Long before industry, carbon moved between\nair, forests, soils, and oceans. Life was\n\nalready part of a changing planetary\ncycle.",
+          "audioStart": 179.9,
+          "audioEnd": 187.9
+        },
+        "carbon-history-industrial-revolution": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/020.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/020.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/020.mp3",
+          "text": "After 1950, transport and consumption\naccelerated, increasing human pressure on\n\nthe\n\nplanet.",
+          "audioStart": 187.9,
+          "audioEnd": 199.1
+        },
+        "carbon-history-great-acceleration": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/021.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/021.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/021.mp3",
+          "text": "After 1950, production, transport, and\nconsumption accelerated. Growing energy\n\nuse\n\nincreased humanity's influence on the\natmosphere and the wider planet.",
+          "audioStart": 199.1,
+          "audioEnd": 210.7
+        },
+        "carbon-history-russia-ukraine-energy": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/022.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/022.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/022.mp3",
+          "text": "Russia's invasion of Ukraine intensified\nan energy crisis, exposing Europe's\n\ndependence on imported fuels and\naccelerating the search for alternatives.",
+          "audioStart": 210.7,
+          "audioEnd": 218.216
+        },
+        "carbon-history-shared-future-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/en/023.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/en/023.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/en/023.mp3",
+          "text": "2026. We know the damage, yet we keep\nburning, extracting, and handing the bill\n\nto\n\ntomorrow. Young people inherit risks they\ndid not choose. Many look at our promises\n\nand see their future slipping away. They\nmarch, organize, and demand to be heard.\n\nThey are asking us to protect the world\nthey must live in. We cannot undo every\n\nloss, but every fraction of warming\nmatters. Their future is still our\n\nresponsibility.",
+          "audioStart": 218.7,
+          "audioEnd": 247.11
+        }
+      },
+      "crossingCues": [
+        {
+          "chapter": "022",
+          "cue": "57",
+          "start": 214.572,
+          "end": 218.216
+        }
+      ],
+      "cuesJson": "assets/topics/carbon-history/film-v001/languages/en/film-cues.json"
+    },
+    "fr": {
+      "sourceCode": "fr",
+      "srt": "assets/topics/carbon-history/film-v001/languages/fr/film.srt",
+      "vtt": "assets/topics/carbon-history/film-v001/languages/fr/film.vtt",
+      "sourceAudio": "ElevenLabs_carbon-history-video-chronos_Composition_1-fr.wav",
+      "audio": "assets/topics/carbon-history/film-v001/languages/fr/film.mp3",
+      "audioDuration": 248.229002,
+      "cues": 74,
+      "firstCue": 12,
+      "lastCue": 247.116,
+      "chapters": {
+        "carbon-history-anthropocene-decision-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/002.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/002.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/002.mp3",
+          "text": "Les Néandertaliens ont perduré pendant des\ncentaines de milliers d'années. Notre\n\nespèce est apparue il y a environ trois\ncent mille ans.\n\nL'agriculture a commencé il y a environ\ndouze mille ans. En 5000 avant notre ère,\n\nles champs et les colonies remodelaient\nles paysages.\n\nCharbon, pétrole et croissance\nindustrielle ont accéléré l'extraction.\n\nAprès 1950,\n\nl'empreinte planétaire de l'humanité s'est\nconsidérablement étendue.\n\nEn Chine et au Canada, des scientifiques\ndatent les couches lacustres annuelles et\n\nmesurent le plutonium provenant des essais\nnucléaires : une signature humaine\n\nmondiale.\n\ncalme] L'Anthropocène décrit notre\nempreinte planétaire. Son époque formelle\n\na été\n\nrejetée en 2024. Les preuves mesurables\ndemeurent.",
+          "audioStart": 12,
+          "audioEnd": 52
+        },
+        "carbon-history-tyndall-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/003.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/003.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/003.mp3",
+          "text": "Londres, 1859. Le charbon transforme notre\nmonde.",
+          "audioStart": 52,
+          "audioEnd": 60
+        },
+        "carbon-history-drake-well-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/004.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/004.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/004.mp3",
+          "text": "Mais à l'intérieur d'un laboratoire, John\nTyndall étudie quelque chose d'invisible.\n\nComment les différents gaz\ninteragissent-ils avec la chaleur ?",
+          "audioStart": 60,
+          "audioEnd": 68
+        },
+        "carbon-history-arrhenius-1896": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/005.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/005.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/005.mp3",
+          "text": "Ses expériences révèlent que certains gaz\nabsorbent la chaleur radiante plus\n\nefficacement que d'autres.",
+          "audioStart": 68,
+          "audioEnd": 75.9
+        },
+        "carbon-history-callendar-1938": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/006.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/006.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/006.mp3",
+          "text": "Ces gaz invisibles aident à réguler la\ntempérature de la Terre. Changer leur\n\nconcentration modifie l'équilibre.",
+          "audioStart": 75.9,
+          "audioEnd": 83.9
+        },
+        "carbon-history-keeling-curve-1958": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/007.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/007.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/007.mp3",
+          "text": "Pendant des siècles, le vent nous a portés\nà travers les océans. Maintenant, les\n\ncombustibles fossiles transformaient notre\ncivilisation.",
+          "audioStart": 83.9,
+          "audioEnd": 91.9
+        },
+        "carbon-history-santa-barbara-1969": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/008.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/008.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/008.mp3",
+          "text": "En Californie, la marée noire de Santa\nBarbara en 1969 a choqué le public et a\n\ncontribué à inspirer une nouvelle ère de\nprotection de l'environnement.",
+          "audioStart": 91.9,
+          "audioEnd": 99.9
+        },
+        "carbon-history-ipcc-1988": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/009.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/009.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/009.mp3",
+          "text": "Le GIEC a rassemblé les connaissances\nscientifiques, aidant les gouvernements à\n\ncomprendre le changement climatique et les\nchoix à venir.",
+          "audioStart": 99.9,
+          "audioEnd": 107.9
+        },
+        "carbon-history-exxon-valdez-1989": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/010.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/010.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/010.mp3",
+          "text": "En Alaska, le déversement de l'Exxon\nValdez a montré comment le transport du\n\npétrole\n\npouvait laisser des dommages durables le\nlong d'un littoral vivant.",
+          "audioStart": 107.9,
+          "audioEnd": 115.9
+        },
+        "carbon-history-kyoto-1997": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/012.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/012.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/012.mp3",
+          "text": "À Kyoto, des objectifs d'émissions\ncontraignants ont marqué une nouvelle\n\nétape pour\n\nles pays industrialisés. Le défi était de\ntransformer les engagements en actions.",
+          "audioStart": 123.9,
+          "audioEnd": 131.9
+        },
+        "carbon-history-deepwater-horizon-2010": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/013.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/013.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/013.mp3",
+          "text": "Deepwater Horizon a révélé les coûts\nhumains et écologiques du forage en mer,\n\net la\n\ndifficulté de contenir le pétrole en mer.",
+          "audioStart": 131.9,
+          "audioEnd": 139.9
+        },
+        "carbon-history-carbon-majors-2013": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/014.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/014.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/014.mp3",
+          "text": "La recherche de Carbon Majors a retracé\nles émissions historiques à travers la\n\nproduction de combustibles fossiles et de\nciment, révélant des liens à travers le\n\nmonde industriel.",
+          "audioStart": 139.9,
+          "audioEnd": 147.9
+        },
+        "carbon-history-paris-agreement-2015": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/015.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/015.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/015.mp3",
+          "text": "À Paris, les nations se sont mises\nd'accord sur une direction commune :\n\nlimiter le\n\nréchauffement, renforcer l'adaptation et\ntransformer la coopération internationale\n\nen une action durable.",
+          "audioStart": 147.9,
+          "audioEnd": 155.9
+        },
+        "carbon-history-exxonmobil-projections-2023": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/016.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/016.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/016.mp3",
+          "text": "Une étude des projections historiques\nd'ExxonMobil a révélé que beaucoup avaient\n\nanticipé le réchauffement, soulevant des\nquestions sur la connaissance et la\n\ncommunication publique.",
+          "audioStart": 155.9,
+          "audioEnd": 163.9
+        },
+        "carbon-history-carbon-majors-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/017.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/017.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/017.mp3",
+          "text": "La base de données actualisée Carbon\nMajors a facilité l'exploration des\n\némissions\n\nliées à la production, tout en nous\nrappelant que les méthodes et le contexte\n\nsont\n\nimportants.",
+          "audioStart": 163.9,
+          "audioEnd": 171.9
+        },
+        "carbon-history-hormuz-pump-prices-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/018.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/018.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/018.mp3",
+          "text": "Le pétrole qui transite par des routes\nmaritimes étroites relie des producteurs\n\nlointains aux trajets quotidiens. Toute\nperturbation peut se répercuter jusqu'à la\n\npompe.",
+          "audioStart": 171.9,
+          "audioEnd": 179.9
+        },
+        "carbon-history-preindustrial-carbon-cycle": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/019.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/019.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/019.mp3",
+          "text": "Bien avant l'industrie, le carbone\ncirculait entre l'air, les forêts, les\n\nsols et\n\nles océans. La vie faisait déjà partie\nd'un cycle planétaire en évolution.",
+          "audioStart": 179.9,
+          "audioEnd": 187.9
+        },
+        "carbon-history-industrial-revolution": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/020.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/020.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/020.mp3",
+          "text": "Après 1950, les transports et la\nconsommation se sont accélérés, augmentant\n\nla\n\npression humaine sur la planète.",
+          "audioStart": 187.9,
+          "audioEnd": 199.1
+        },
+        "carbon-history-great-acceleration": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/021.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/021.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/021.mp3",
+          "text": "Après 1950, la production, le transport et\nla consommation se sont accélérés.\n\nL'utilisation croissante de l'énergie a\naccru l'influence de l'humanité sur\n\nl'atmosphère et la planète en général.",
+          "audioStart": 199.1,
+          "audioEnd": 210.7
+        },
+        "carbon-history-russia-ukraine-energy": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/022.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/022.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/022.mp3",
+          "text": "L'invasion de l'Ukraine par la Russie a\nintensifié une crise énergétique, exposant\n\nla dépendance de l'Europe aux carburants\nimportés et accélérant la recherche\n\nd'alternatives.",
+          "audioStart": 210.7,
+          "audioEnd": 218.216
+        },
+        "carbon-history-shared-future-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/fr/023.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/fr/023.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/fr/023.mp3",
+          "text": "2026. Nous connaissons les dégâts,\npourtant nous continuons à brûler, à\n\nextraire et\n\nà refiler la facture à demain. Les jeunes\nhéritent de risques qu'ils n'ont pas\n\nchoisis. Beaucoup regardent nos promesses\net voient leur avenir s'échapper. Ils\n\nmarchent, s'organisent et exigent d'être\nentendus. Ils nous demandent de protéger\n\nle\n\nmonde dans lequel ils doivent vivre. Nous\nne pouvons pas réparer toutes les pertes,\n\nmais chaque fraction de réchauffement\ncompte. Leur avenir est toujours notre\n\nresponsabilité.",
+          "audioStart": 218.7,
+          "audioEnd": 248.229002
+        }
+      },
+      "crossingCues": [
+        {
+          "chapter": "022",
+          "cue": "65",
+          "start": 217.63,
+          "end": 218.216
+        }
+      ],
+      "cuesJson": "assets/topics/carbon-history/film-v001/languages/fr/film-cues.json"
+    },
+    "de": {
+      "sourceCode": "ge",
+      "srt": "assets/topics/carbon-history/film-v001/languages/de/film.srt",
+      "vtt": "assets/topics/carbon-history/film-v001/languages/de/film.vtt",
+      "sourceAudio": "ElevenLabs_carbon-history-video-chronos_Composition_1-de.wav",
+      "audio": "assets/topics/carbon-history/film-v001/languages/de/film.mp3",
+      "audioDuration": 248.944989,
+      "cues": 79,
+      "firstCue": 12,
+      "lastCue": 247.116,
+      "chapters": {
+        "carbon-history-anthropocene-decision-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/002.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/002.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/002.mp3",
+          "text": "Neandertaler existierten Hunderttausende\nvon Jahren. Unsere Spezies entstand vor\n\netwa dreihunderttausend Jahren.\n\nDie Landwirtschaft begann vor etwa\nzwölftausend Jahren. Um fünftausend v.\n\nChr.\n\nveränderten Felder und Siedlungen die\nLandschaften.\n\nKohle, Öl und industrielles Wachstum\nbeschleunigten die Gewinnung. Nach\n\nneunzehnhundertfünfzig dehnte sich der\nplanetare Fußabdruck der Menschheit\n\ndramatisch aus.\n\nIn China und Kanada datieren\nWissenschaftler jährliche Seeschichten und\n\nmessen\n\nPlutonium aus Atomtests: eine weltweite\nmenschliche Signatur.\n\nDas Anthropozän beschreibt unseren\nplanetarischen Fußabdruck. Seine formale\n\nEpoche\n\nwurde im Jahr 2024 abgelehnt. Die\nmessbaren Beweise bleiben bestehen.",
+          "audioStart": 12,
+          "audioEnd": 52
+        },
+        "carbon-history-tyndall-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/003.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/003.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/003.mp3",
+          "text": "London, 1859. Kohle verändert unsere Welt.",
+          "audioStart": 52,
+          "audioEnd": 60
+        },
+        "carbon-history-drake-well-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/004.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/004.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/004.mp3",
+          "text": "Aber in einem Labor untersucht John\nTyndall etwas Unsichtbares. Wie\n\ninteragieren\n\nverschiedene Gase mit Wärme?",
+          "audioStart": 60,
+          "audioEnd": 68
+        },
+        "carbon-history-arrhenius-1896": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/005.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/005.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/005.mp3",
+          "text": "Seine Experimente zeigen, dass bestimmte\nGase Strahlungswärme effektiver\n\nabsorbieren\n\nals andere.",
+          "audioStart": 68,
+          "audioEnd": 75.9
+        },
+        "carbon-history-callendar-1938": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/006.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/006.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/006.mp3",
+          "text": "Diese unsichtbaren Gase helfen, die\nTemperatur der Erde zu regulieren. Eine\n\nÄnderung\n\nihrer Konzentration verändert das\nGleichgewicht.",
+          "audioStart": 75.9,
+          "audioEnd": 83.9
+        },
+        "carbon-history-keeling-curve-1958": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/007.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/007.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/007.mp3",
+          "text": "Jahrhundertelang trug uns der Wind über\ndie Ozeane. Jetzt veränderten fossile\n\nBrennstoffe unsere Zivilisation.",
+          "audioStart": 83.9,
+          "audioEnd": 91.9
+        },
+        "carbon-history-santa-barbara-1969": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/008.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/008.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/008.mp3",
+          "text": "In Kalifornien schockierte die\nÖlkatastrophe von Santa Barbara im Jahr\n\n1969 die\n\nÖffentlichkeit und trug dazu bei, eine\nneue Ära des Umweltschutzes einzuleiten.",
+          "audioStart": 91.9,
+          "audioEnd": 99.9
+        },
+        "carbon-history-ipcc-1988": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/009.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/009.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/009.mp3",
+          "text": "Das IPCC hat wissenschaftliche\nErkenntnisse zusammengetragen und so den\n\nRegierungen\n\ngeholfen, den Klimawandel und die\nbevorstehenden Entscheidungen zu\n\nverstehen.",
+          "audioStart": 99.9,
+          "audioEnd": 107.9
+        },
+        "carbon-history-exxon-valdez-1989": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/010.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/010.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/010.mp3",
+          "text": "In Alaska zeigte die Havarie der Exxon\nValdez, welche dauerhaften Schäden der\n\nÖltransport an einer lebendigen\nKüstenlinie anrichten kann.",
+          "audioStart": 107.9,
+          "audioEnd": 115.9
+        },
+        "carbon-history-unfccc-1992": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/011.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/011.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/011.mp3",
+          "text": "In Rio unterzeichneten die Länder eine\nKlimakonvention, die einen gemeinsamen\n\nRahmen\n\nfür die Bewältigung einer gemeinsamen\nplanetarischen Herausforderung schafft.",
+          "audioStart": 115.9,
+          "audioEnd": 123.9
+        },
+        "carbon-history-kyoto-1997": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/012.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/012.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/012.mp3",
+          "text": "In Kyoto stellten verbindliche\nEmissionsziele einen neuen Schritt für die\n\nIndustrieländer dar. Die Herausforderung\nbestand darin, Zusagen in die Tat\n\numzusetzen.",
+          "audioStart": 123.9,
+          "audioEnd": 131.9
+        },
+        "carbon-history-deepwater-horizon-2010": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/013.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/013.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/013.mp3",
+          "text": "Deepwater Horizon zeigte die menschlichen\nund ökologischen Kosten der\n\nOffshore-Bohrungen und die Schwierigkeit,\nÖl auf See einzudämmen.",
+          "audioStart": 131.9,
+          "audioEnd": 139.9
+        },
+        "carbon-history-carbon-majors-2013": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/014.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/014.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/014.mp3",
+          "text": "Die Carbon Majors-Forschung verfolgte\nhistorische Emissionen durch die\n\nProduktion\n\nvon fossilen Brennstoffen und Zement\nzurück und deckte Verbindungen in der\n\ngesamten\n\nIndustriewelt auf.",
+          "audioStart": 139.9,
+          "audioEnd": 147.9
+        },
+        "carbon-history-paris-agreement-2015": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/015.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/015.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/015.mp3",
+          "text": "In Paris einigten sich die Nationen auf\neine gemeinsame Richtung: die Erwärmung\n\nbegrenzen, die Anpassung stärken und die\ninternationale Zusammenarbeit in\n\ndauerhaftes Handeln umsetzen.",
+          "audioStart": 147.9,
+          "audioEnd": 155.9
+        },
+        "carbon-history-exxonmobil-projections-2023": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/016.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/016.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/016.mp3",
+          "text": "Eine Studie der historischen Prognosen von\nExxonMobil ergab, dass viele eine\n\nErwärmung vorhergesehen hatten, was Fragen\nüber Wissen und öffentliche Kommunikation\n\naufwirft.",
+          "audioStart": 155.9,
+          "audioEnd": 163.9
+        },
+        "carbon-history-carbon-majors-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/017.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/017.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/017.mp3",
+          "text": "Die aktualisierte Carbon Majors Database\nmachte produktionsbezogene Emissionen\n\nleichter nachvollziehbar, während sie uns\ndaran erinnerte, dass Methoden und Kontext\n\nwichtig sind.",
+          "audioStart": 163.9,
+          "audioEnd": 171.9
+        },
+        "carbon-history-hormuz-pump-prices-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/018.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/018.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/018.mp3",
+          "text": "Öl, das durch enge Seewege fließt,\nverbindet weit entfernte Produzenten mit\n\nalltäglichen Reisen. Störungen können bis\nzur Zapfsäule reichen.",
+          "audioStart": 171.9,
+          "audioEnd": 179.9
+        },
+        "carbon-history-preindustrial-carbon-cycle": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/019.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/019.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/019.mp3",
+          "text": "Lange vor der Industrie zirkulierte\nKohlenstoff zwischen Luft, Wäldern, Böden\n\nund\n\nOzeanen. Das Leben war bereits Teil eines\nsich wandelnden planetarischen Kreislaufs.",
+          "audioStart": 179.9,
+          "audioEnd": 187.9
+        },
+        "carbon-history-industrial-revolution": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/020.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/020.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/020.mp3",
+          "text": "Nach 1950 beschleunigten sich Transport\nund Verbrauch, was den menschlichen Druck\n\nauf den Planeten erhöhte.",
+          "audioStart": 187.9,
+          "audioEnd": 199.1
+        },
+        "carbon-history-great-acceleration": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/021.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/021.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/021.mp3",
+          "text": "Nach 1950 beschleunigten sich Produktion,\nTransport und Verbrauch. Der wachsende\n\nEnergieverbrauch verstärkte den Einfluss\nder Menschheit auf die Atmosphäre und den\n\ngesamten Planeten.",
+          "audioStart": 199.1,
+          "audioEnd": 210.7
+        },
+        "carbon-history-russia-ukraine-energy": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/022.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/022.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/022.mp3",
+          "text": "Russlands Invasion der Ukraine verschärfte\neine Energiekrise, legte Europas\n\nAbhängigkeit von importierten Brennstoffen\noffen und beschleunigte die Suche nach\n\nAlternativen.",
+          "audioStart": 210.7,
+          "audioEnd": 218.216
+        },
+        "carbon-history-shared-future-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/de/023.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/de/023.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/de/023.mp3",
+          "text": "2026. Wir kennen den Schaden, doch wir\nverbrennen, fördern und reichen die\n\nRechnung\n\nan morgen weiter. Junge Menschen erben\nRisiken, die sie nicht gewählt haben.\n\nViele\n\nsehen unsere Versprechen und sehen ihre\nZukunft entschwinden. Sie marschieren,\n\norganisieren sich und fordern, gehört zu\nwerden. Sie bitten uns, die Welt zu\n\nschützen, in der sie leben müssen. Wir\nkönnen nicht jeden Verlust ungeschehen\n\nmachen, aber jeder Bruchteil der Erwärmung\nzählt. Ihre Zukunft ist immer noch unsere\n\nVerantwortung.",
+          "audioStart": 218.7,
+          "audioEnd": 248.944989
+        }
+      },
+      "crossingCues": [
+        {
+          "chapter": "022",
+          "cue": "70",
+          "start": 217.704,
+          "end": 218.216
+        }
+      ],
+      "cuesJson": "assets/topics/carbon-history/film-v001/languages/de/film-cues.json"
+    },
+    "el": {
+      "sourceCode": "gr",
+      "srt": "assets/topics/carbon-history/film-v001/languages/el/film.srt",
+      "vtt": "assets/topics/carbon-history/film-v001/languages/el/film.vtt",
+      "sourceAudio": "ElevenLabs_carbon-history-video-chronos_Composition_1-gr.wav",
+      "audio": "assets/topics/carbon-history/film-v001/languages/el/film.mp3",
+      "audioDuration": 249.973039,
+      "cues": 75,
+      "firstCue": 12,
+      "lastCue": 247.116,
+      "chapters": {
+        "carbon-history-anthropocene-decision-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/002.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/002.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/002.mp3",
+          "text": "Οι Νεάντερταλ άντεξαν για εκατοντάδες\nχιλιάδες χρόνια. Το είδος μας εμφανίστηκε\n\nπριν\n\nαπό περίπου τριακόσιες χιλιάδες χρόνια.\n\nΗ γεωργία ξεκίνησε πριν από περίπου δώδεκα\nχιλιάδες χρόνια. Μέχρι το 5000 π.Χ.,\n\nχωράφια και οικισμοί αναμόρφωναν τα τοπία.\n\nΟ άνθρακας, το πετρέλαιο και η βιομηχανική\nανάπτυξη επιτάχυναν την εξόρυξη. Μετά το\n\n1950, το πλανητικό αποτύπωμα της\nανθρωπότητας επεκτάθηκε δραματικά.\n\nΣτην Κίνα και τον Καναδά, επιστήμονες\nχρονολογούν ετήσια στρώματα λιμνών και\n\nμετρούν\n\nπλουτώνιο από πυρηνικές δοκιμές: μια\nπαγκόσμια ανθρώπινη υπογραφή.\n\nΗ Ανθρωπόκαινος περιγράφει το πλανητικό\nμας αποτύπωμα. Η επίσημη εποχή της\n\nαπορρίφθηκε το 2024. Τα μετρήσιμα στοιχεία\nπαραμένουν.",
+          "audioStart": 12,
+          "audioEnd": 52
+        },
+        "carbon-history-tyndall-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/003.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/003.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/003.mp3",
+          "text": "Λονδίνο, 1859. Ο άνθρακας μεταμορφώνει τον\nκόσμο μας.",
+          "audioStart": 52,
+          "audioEnd": 60
+        },
+        "carbon-history-drake-well-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/004.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/004.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/004.mp3",
+          "text": "Αλλά μέσα σε ένα εργαστήριο, ο Τζον Τίνταλ\nερευνά κάτι αόρατο. Πώς αλληλεπιδρούν τα\n\nδιαφορετικά αέρια με τη θερμότητα;",
+          "audioStart": 60,
+          "audioEnd": 68
+        },
+        "carbon-history-arrhenius-1896": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/005.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/005.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/005.mp3",
+          "text": "Τα πειράματά του αποκαλύπτουν ότι ορισμένα\nαέρια απορροφούν την ακτινοβολούμενη\n\nθερμότητα πιο αποτελεσματικά από άλλα.",
+          "audioStart": 68,
+          "audioEnd": 75.9
+        },
+        "carbon-history-callendar-1938": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/006.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/006.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/006.mp3",
+          "text": "Οι αόρατοι αυτοί αέριοι βοηθούν στη\nρύθμιση της θερμοκρασίας της Γης. Η αλλαγή\n\nτης\n\nσυγκέντρωσής τους αλλάζει την ισορροπία.",
+          "audioStart": 75.9,
+          "audioEnd": 83.9
+        },
+        "carbon-history-keeling-curve-1958": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/007.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/007.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/007.mp3",
+          "text": "Για αιώνες, ο άνεμος μας μετέφερε\nδιασχίζοντας ωκεανούς. Τώρα, τα ορυκτά\n\nκαύσιμα\n\nμεταμόρφωναν τον πολιτισμό μας.",
+          "audioStart": 83.9,
+          "audioEnd": 91.9
+        },
+        "carbon-history-santa-barbara-1969": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/008.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/008.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/008.mp3",
+          "text": "Στην Καλιφόρνια, η πετρελαιοκηλίδα της\nΣάντα Μπάρμπαρα το 1969 συγκλόνισε το\n\nκοινό\n\nκαι συνέβαλε στην έμπνευση μιας νέας\nεποχής περιβαλλοντικής προστασίας.",
+          "audioStart": 91.9,
+          "audioEnd": 99.9
+        },
+        "carbon-history-exxon-valdez-1989": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/010.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/010.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/010.mp3",
+          "text": "Στην Αλάσκα, η πετρελαιοκηλίδα του Exxon\nValdez έδειξε πώς η μεταφορά πετρελαίου θα\n\nμπορούσε να αφήσει μόνιμες ζημιές σε μια\nζωντανή ακτογραμμή.",
+          "audioStart": 107.9,
+          "audioEnd": 115.9
+        },
+        "carbon-history-unfccc-1992": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/011.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/011.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/011.mp3",
+          "text": "Στο Ρίο, οι χώρες υπέγραψαν μια σύμβαση\nγια το κλίμα, δημιουργώντας ένα κοινό\n\nπλαίσιο για την αντιμετώπιση μιας κοινής\nπλανητικής πρόκλησης.",
+          "audioStart": 115.9,
+          "audioEnd": 123.9
+        },
+        "carbon-history-kyoto-1997": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/012.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/012.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/012.mp3",
+          "text": "Στο Κιότο, οι δεσμευτικοί στόχοι εκπομπών\nσηματοδότησαν ένα νέο βήμα για τις\n\nβιομηχανικές χώρες. Η πρόκληση ήταν να\nμετατραπούν οι δεσμεύσεις σε πράξεις.",
+          "audioStart": 123.9,
+          "audioEnd": 131.9
+        },
+        "carbon-history-deepwater-horizon-2010": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/013.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/013.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/013.mp3",
+          "text": "Το Deepwater Horizon αποκάλυψε το\nανθρώπινο και οικολογικό κόστος της\n\nυπεράκτιας\n\nγεώτρησης, και τη δυσκολία συγκράτησης του\nπετρελαίου στη θάλασσα.",
+          "audioStart": 131.9,
+          "audioEnd": 139.9
+        },
+        "carbon-history-carbon-majors-2013": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/014.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/014.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/014.mp3",
+          "text": "Η έρευνα των Carbon Majors εντόπισε τις\nιστορικές εκπομπές ρύπων μέσω της\n\nπαραγωγής\n\nορυκτών καυσίμων και τσιμέντου,\nαποκαλύπτοντας συνδέσεις σε ολόκληρο τον\n\nβιομηχανικό\n\nκόσμο.",
+          "audioStart": 139.9,
+          "audioEnd": 147.9
+        },
+        "carbon-history-paris-agreement-2015": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/015.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/015.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/015.mp3",
+          "text": "Στο Παρίσι, τα έθνη συμφώνησαν σε μια\nκοινή κατεύθυνση: να περιορίσουν την\n\nυπερθέρμανση, να ενισχύσουν την προσαρμογή\nκαι να μετατρέψουν τη διεθνή συνεργασία\n\nσε διαρκή δράση.",
+          "audioStart": 147.9,
+          "audioEnd": 155.9
+        },
+        "carbon-history-exxonmobil-projections-2023": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/016.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/016.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/016.mp3",
+          "text": "Μια μελέτη των ιστορικών προβλέψεων της\nExxonMobil διαπίστωσε ότι πολλές είχαν\n\nπροβλέψει την υπερθέρμανση, εγείροντας\nερωτήματα σχετικά με τη γνώση και τη\n\nδημόσια\n\nεπικοινωνία.",
+          "audioStart": 155.9,
+          "audioEnd": 163.9
+        },
+        "carbon-history-carbon-majors-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/017.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/017.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/017.mp3",
+          "text": "Η επικαιροποιημένη βάση δεδομένων Carbon\nMajors κατέστησε ευκολότερη την διερεύνηση\n\nτων εκπομπών που σχετίζονται με την\nπαραγωγή, ενώ μας υπενθύμισε ότι οι\n\nμέθοδοι και\n\nτο πλαίσιο έχουν σημασία.",
+          "audioStart": 163.9,
+          "audioEnd": 171.9
+        },
+        "carbon-history-hormuz-pump-prices-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/018.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/018.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/018.mp3",
+          "text": "Το πετρέλαιο που διέρχεται από στενές\nθαλάσσιες διαδρομές συνδέει\n\nαπομακρυσμένους\n\nπαραγωγούς με καθημερινά ταξίδια. Η\nδιακοπή μπορεί να φτάσει μέχρι την αντλία.",
+          "audioStart": 171.9,
+          "audioEnd": 179.9
+        },
+        "carbon-history-preindustrial-carbon-cycle": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/019.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/019.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/019.mp3",
+          "text": "Πολύ πριν τη βιομηχανία, ο άνθρακας\nμετακινούνταν μεταξύ αέρα, δασών, εδαφών\n\nκαι\n\nωκεανών. Η ζωή ήταν ήδη μέρος ενός\nμεταβαλλόμενου πλανητικού κύκλου.",
+          "audioStart": 179.9,
+          "audioEnd": 187.9
+        },
+        "carbon-history-industrial-revolution": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/020.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/020.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/020.mp3",
+          "text": "Μετά το 1950, οι μεταφορές και η\nκατανάλωση επιταχύνθηκαν, αυξάνοντας την\n\nανθρώπινη\n\nπίεση στον πλανήτη.",
+          "audioStart": 187.9,
+          "audioEnd": 199.1
+        },
+        "carbon-history-great-acceleration": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/021.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/021.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/021.mp3",
+          "text": "Μετά το 1950, η παραγωγή, η μεταφορά και η\nκατανάλωση επιταχύνθηκαν. Η αυξανόμενη\n\nχρήση ενέργειας αύξησε την επίδραση της\nανθρωπότητας στην ατμόσφαιρα και στον\n\nευρύτερο πλανήτη.",
+          "audioStart": 199.1,
+          "audioEnd": 210.7
+        },
+        "carbon-history-russia-ukraine-energy": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/022.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/022.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/022.mp3",
+          "text": "Η εισβολή της Ρωσίας στην Ουκρανία\nενέτεινε μια ενεργειακή κρίση, εκθέτοντας\n\nτην\n\nεξάρτηση της Ευρώπης από τα εισαγόμενα\nκαύσιμα και επιταχύνοντας την αναζήτηση\n\nεναλλακτικών λύσεων.",
+          "audioStart": 210.7,
+          "audioEnd": 218.216
+        },
+        "carbon-history-shared-future-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/el/023.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/el/023.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/el/023.mp3",
+          "text": "2026. Γνωρίζουμε τη ζημιά, ωστόσο\nσυνεχίζουμε να καίμε, να εξορύσσουμε και\n\nνα\n\nμεταβιβάζουμε τον λογαριασμό στο αύριο. Οι\nνέοι κληρονομούν κινδύνους που δεν\n\nεπέλεξαν. Πολλοί κοιτούν τις υποσχέσεις\nμας και βλέπουν το μέλλον τους να χάνεται.\n\nΔιαδηλώνουν, οργανώνονται και απαιτούν να\nακουστούν. Μας ζητούν να προστατεύσουμε\n\nτον κόσμο στον οποίο πρέπει να ζήσουν. Δεν\nμπορούμε να αναιρέσουμε κάθε απώλεια,\n\nαλλά κάθε κλάσμα θέρμανσης μετράει. Το\nμέλλον τους εξακολουθεί να είναι δική μας\n\nευθύνη.",
+          "audioStart": 218.7,
+          "audioEnd": 249.973039
+        }
+      },
+      "crossingCues": [
+        {
+          "chapter": "022",
+          "cue": "67",
+          "start": 217.438,
+          "end": 218.216
+        }
+      ],
+      "cuesJson": "assets/topics/carbon-history/film-v001/languages/el/film-cues.json"
+    },
+    "hi": {
+      "sourceCode": "hi",
+      "srt": "assets/topics/carbon-history/film-v001/languages/hi/film.srt",
+      "vtt": "assets/topics/carbon-history/film-v001/languages/hi/film.vtt",
+      "sourceAudio": "ElevenLabs_carbon-history-video-chronos_Composition_1-hi.wav",
+      "audio": "assets/topics/carbon-history/film-v001/languages/hi/film.mp3",
+      "audioDuration": 249.941474,
+      "cues": 62,
+      "firstCue": 12,
+      "lastCue": 247.116,
+      "chapters": {
+        "carbon-history-anthropocene-decision-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/002.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/002.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/002.mp3",
+          "text": "शांत नियंडरथल सैकड़ों हजारों सालों तक रहे।\nहमारी प्रजाति लगभग तीन लाख साल\n\nपहले उभरी।\n\nखेती लगभग बारह हज़ार साल पहले शुरू हुई थी।\nपाँच हज़ार ईसा पूर्व तक, खेत और बस्तियाँ\n\nपरिदृश्य को नया आकार दे रहे थे।\n\nकोयला, तेल और औद्योगिक विकास ने निष्कर्षण\nको तेज किया। उन्नीस सौ पचास के बाद, मानवता\n\nका ग्रहीय पदचिह्न नाटकीय रूप से विस्तारित\nहुआ।\n\nचीन और कनाडा में, वैज्ञानिक वार्षिक झील की\nपरतों की तारीख तय करते हैं और परमाणु\n\nपरीक्षणों से प्लूटोनियम को मापते हैं: एक\nविश्वव्यापी मानव हस्ताक्षर।\n\nएंथ्रोपोसीन हमारे ग्रहीय प्रभाव का वर्णन\nकरता है। इसकी औपचारिक अवधि को 2024 में\n\nअस्वीकार कर दिया गया था। मापने योग्य\nप्रमाण अभी भी मौजूद हैं।",
+          "audioStart": 12,
+          "audioEnd": 52
+        },
+        "carbon-history-tyndall-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/003.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/003.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/003.mp3",
+          "text": "शांत लंदन, 1859. कोयला हमारी दुनिया को बदल\nरहा है।",
+          "audioStart": 52,
+          "audioEnd": 60
+        },
+        "carbon-history-drake-well-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/004.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/004.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/004.mp3",
+          "text": "लेकिन एक प्रयोगशाला के अंदर, जॉन टिंडाल\nकुछ अदृश्य चीज़ की जाँच कर रहे हैं।\n\nविभिन्न\n\nगैसें गर्मी के साथ कैसे परस्पर क्रिया करती\nहैं?",
+          "audioStart": 60,
+          "audioEnd": 68
+        },
+        "carbon-history-arrhenius-1896": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/005.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/005.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/005.mp3",
+          "text": "उनके प्रयोगों से पता चलता है कि कुछ गैसें\nदूसरों की तुलना में उज्ज्वल गर्मी को अधिक\n\nप्रभावी ढंग से अवशोषित करती हैं।",
+          "audioStart": 68,
+          "audioEnd": 75.9
+        },
+        "carbon-history-callendar-1938": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/006.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/006.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/006.mp3",
+          "text": "ये अदृश्य गैसें पृथ्वी के तापमान को\nनियंत्रित करने में मदद करती हैं। इनकी\n\nसांद्रता\n\nबदलने से संतुलन बदल जाता है।",
+          "audioStart": 75.9,
+          "audioEnd": 83.9
+        },
+        "carbon-history-keeling-curve-1958": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/007.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/007.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/007.mp3",
+          "text": "सदियों तक, हवा हमें समुद्रों के पार ले गई।\nअब, जीवाश्म ईंधन हमारी सभ्यता को बदल\n\nरहे थे।",
+          "audioStart": 83.9,
+          "audioEnd": 91.9
+        },
+        "carbon-history-santa-barbara-1969": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/008.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/008.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/008.mp3",
+          "text": "कैलिफ़ोर्निया में, 1969 के सांता बारबरा\nतेल रिसाव ने जनता को झकझोर दिया, और\n\nपर्यावरण\n\nसंरक्षण के एक नए युग को प्रेरित करने में\nमदद की।",
+          "audioStart": 91.9,
+          "audioEnd": 99.9
+        },
+        "carbon-history-ipcc-1988": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/009.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/009.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/009.mp3",
+          "text": "आईपीसीसी ने वैज्ञानिक ज्ञान को एक साथ\nलाया, जिससे सरकारों को जलवायु परिवर्तन और\n\nआगे\n\nके विकल्पों को समझने में मदद मिली।",
+          "audioStart": 99.9,
+          "audioEnd": 107.9
+        },
+        "carbon-history-exxon-valdez-1989": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/010.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/010.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/010.mp3",
+          "text": "अलास्का में, एक्सॉन वाल्डेज़ तेल रिसाव ने\nदिखाया कि तेल का परिवहन एक जीवित तटरेखा पर\n\nस्थायी क्षति कैसे छोड़ सकता है।",
+          "audioStart": 107.9,
+          "audioEnd": 115.9
+        },
+        "carbon-history-unfccc-1992": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/011.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/011.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/011.mp3",
+          "text": "रियो में, देशों ने एक जलवायु सम्मेलन पर\nहस्ताक्षर किए, जिसमें एक साझा ग्रह संबंधी\n\nचुनौती का जवाब देने के लिए एक साझा ढांचा\nतैयार किया गया।",
+          "audioStart": 115.9,
+          "audioEnd": 123.9
+        },
+        "carbon-history-kyoto-1997": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/012.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/012.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/012.mp3",
+          "text": "क्योटो में, उत्सर्जन के लिए बाध्यकारी\nलक्ष्यों ने औद्योगिक देशों के लिए एक नया\n\nकदम\n\nचिह्नित किया। चुनौती प्रतिबद्धताओं को\nकार्रवाई में बदलने की थी।",
+          "audioStart": 123.9,
+          "audioEnd": 131.9
+        },
+        "carbon-history-deepwater-horizon-2010": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/013.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/013.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/013.mp3",
+          "text": "डीपवाटर होराइजन ने अपतटीय ड्रिलिंग की\nमानवीय और पारिस्थितिक लागतों और समुद्र में\n\nतेल\n\nको नियंत्रित करने की कठिनाई का खुलासा\nकिया।",
+          "audioStart": 131.9,
+          "audioEnd": 139.9
+        },
+        "carbon-history-carbon-majors-2013": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/014.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/014.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/014.mp3",
+          "text": "शांत कार्बन मेजर रिसर्च ने जीवाश्म ईंधन और\nसीमेंट उत्पादन के माध्यम से ऐतिहासिक\n\nउत्सर्जन का पता लगाया, जिससे औद्योगिक\nदुनिया भर में संबंध सामने आए।",
+          "audioStart": 139.9,
+          "audioEnd": 147.9
+        },
+        "carbon-history-paris-agreement-2015": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/015.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/015.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/015.mp3",
+          "text": "पेरिस में, राष्ट्र एक सामान्य दिशा पर सहमत\nहुए: वार्मिंग को सीमित करना, अनुकूलन को\n\nमजबूत करना और अंतर्राष्ट्रीय सहयोग को\nस्थायी कार्रवाई में बदलना।",
+          "audioStart": 147.9,
+          "audioEnd": 155.9
+        },
+        "carbon-history-exxonmobil-projections-2023": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/016.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/016.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/016.mp3",
+          "text": "एक्सॉनमोबिल के ऐतिहासिक अनुमानों के एक\nअध्ययन में पाया गया कि कई लोगों ने\n\nवार्मिंग\n\nका अनुमान लगाया था, जिससे ज्ञान और\nसार्वजनिक संचार के बारे में सवाल उठते हैं।",
+          "audioStart": 155.9,
+          "audioEnd": 163.9
+        },
+        "carbon-history-carbon-majors-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/017.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/017.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/017.mp3",
+          "text": "(शांत) अपडेटेड कार्बन मेजर्स डेटाबेस ने\nउत्पादन-लिंक्ड उत्सर्जन का पता लगाना आसान\n\nबना दिया, जबकि हमें यह याद दिलाया कि तरीके\nऔर संदर्भ मायने रखते हैं।",
+          "audioStart": 163.9,
+          "audioEnd": 171.9
+        },
+        "carbon-history-hormuz-pump-prices-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/018.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/018.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/018.mp3",
+          "text": "संकीर्ण समुद्री मार्गों से गुजरने वाला तेल\nदूर के उत्पादकों को रोजमर्रा की यात्राओं\n\nसे जोड़ता है। व्यवधान पंप तक पहुँच सकता\nहै।",
+          "audioStart": 171.9,
+          "audioEnd": 179.9
+        },
+        "carbon-history-preindustrial-carbon-cycle": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/019.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/019.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/019.mp3",
+          "text": "उद्योग से बहुत पहले, कार्बन हवा, जंगलों,\nमिट्टी और महासागरों के बीच घूमता था। जीवन\n\nपहले से ही एक बदलते हुए ग्रहीय चक्र का\nहिस्सा था।",
+          "audioStart": 179.9,
+          "audioEnd": 187.9
+        },
+        "carbon-history-industrial-revolution": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/020.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/020.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/020.mp3",
+          "text": "1950 के बाद, परिवहन और उपभोग में तेजी आई,\nजिससे ग्रह पर मानवीय दबाव बढ़ गया।",
+          "audioStart": 187.9,
+          "audioEnd": 199.1
+        },
+        "carbon-history-great-acceleration": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/021.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/021.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/021.mp3",
+          "text": "1950 के बाद, उत्पादन, परिवहन और उपभोग में\nतेजी आई। बढ़ती ऊर्जा के उपयोग ने\n\nवायुमंडल और व्यापक ग्रह पर मानवता के\nप्रभाव को बढ़ा दिया।",
+          "audioStart": 199.1,
+          "audioEnd": 210.7
+        },
+        "carbon-history-russia-ukraine-energy": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/022.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/022.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/022.mp3",
+          "text": "यूक्रेन पर रूस के आक्रमण ने ऊर्जा संकट को\nऔर गहरा कर दिया, जिससे आयातित ईंधन पर\n\nयूरोप की निर्भरता उजागर हुई और विकल्पों की\nतलाश में तेजी आई।",
+          "audioStart": 210.7,
+          "audioEnd": 218.216
+        },
+        "carbon-history-shared-future-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/hi/023.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/hi/023.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/hi/023.mp3",
+          "text": "2026. हम नुकसान जानते हैं, फिर भी हम जलते\nरहते हैं, निकालते रहते हैं, और कल को बिल\n\nसौंपते रहते हैं। युवा ऐसे जोखिमों को\nविरासत में लेते हैं जिन्हें उन्होंने नहीं\n\nचुना।\n\nकई लोग हमारे वादों को देखते हैं और अपने\nभविष्य को फिसलते हुए देखते हैं। वे मार्च\n\nकरते हैं, संगठित होते हैं, और सुने जाने की\nमांग करते हैं। वे हमसे उस दुनिया की रक्षा\n\nकरने के लिए कह रहे हैं जिसमें उन्हें रहना\nहै। हम हर नुकसान को पूर्ववत नहीं कर सकते,\n\nलेकिन वार्मिंग का हर अंश मायने रखता है।\nउनका भविष्य अभी भी हमारी जिम्मेदारी है।",
+          "audioStart": 218.7,
+          "audioEnd": 249.941474
+        }
+      },
+      "crossingCues": [
+        {
+          "chapter": "022",
+          "cue": "55",
+          "start": 215.037,
+          "end": 218.216
+        }
+      ],
+      "cuesJson": "assets/topics/carbon-history/film-v001/languages/hi/film-cues.json"
+    },
+    "nl": {
+      "sourceCode": "nl",
+      "srt": "assets/topics/carbon-history/film-v001/languages/nl/film.srt",
+      "vtt": "assets/topics/carbon-history/film-v001/languages/nl/film.vtt",
+      "sourceAudio": "ElevenLabs_carbon-history-video-chronos_Composition_1-nl.wav",
+      "audio": "assets/topics/carbon-history/film-v001/languages/nl/film.mp3",
+      "audioDuration": 248.953991,
+      "cues": 69,
+      "firstCue": 12,
+      "lastCue": 247.116,
+      "chapters": {
+        "carbon-history-anthropocene-decision-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/002.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/002.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/002.mp3",
+          "text": "Neanderthalers hielden honderdduizenden\njaren stand. Onze soort ontstond ongeveer\n\ndriehonderdduizend jaar geleden.\n\nLandbouw begon ongeveer twaalfduizend jaar\ngeleden. Tegen vijfduizend v.Chr.\n\nhervormden akkers en nederzettingen het\nlandschap.\n\nKool, olie en industriële groei versnelden\nde winning. Na negentienvijftig breidde\n\nde planetaire voetafdruk van de mensheid\nzich dramatisch uit.\n\nIn China en Canada dateren wetenschappers\njaarlijkse merenlagen en meten ze\n\nplutonium van nucleaire tests: een\nwereldwijde menselijke handtekening.\n\nAntropoceen beschrijft onze planetaire\nvoetafdruk. De formele epoche werd in 2024\n\nafgewezen. Het meetbare bewijs blijft\nbestaan.",
+          "audioStart": 12,
+          "audioEnd": 52
+        },
+        "carbon-history-tyndall-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/003.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/003.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/003.mp3",
+          "text": "Londen, 1859. Kolen veranderen onze\nwereld.",
+          "audioStart": 52,
+          "audioEnd": 60
+        },
+        "carbon-history-drake-well-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/004.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/004.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/004.mp3",
+          "text": "Maar in een laboratorium onderzoekt John\nTyndall iets onzichtbaars. Hoe reageren\n\nverschillende gassen op warmte?",
+          "audioStart": 60,
+          "audioEnd": 68
+        },
+        "carbon-history-arrhenius-1896": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/005.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/005.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/005.mp3",
+          "text": "Zijn experimenten tonen aan dat bepaalde\ngassen stralingswarmte effectiever\n\nabsorberen dan andere.",
+          "audioStart": 68,
+          "audioEnd": 75.9
+        },
+        "carbon-history-callendar-1938": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/006.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/006.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/006.mp3",
+          "text": "Deze onzichtbare gassen helpen de\ntemperatuur van de aarde te reguleren. Het\n\nveranderen van hun concentratie verandert\nhet evenwicht.",
+          "audioStart": 75.9,
+          "audioEnd": 83.9
+        },
+        "carbon-history-keeling-curve-1958": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/007.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/007.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/007.mp3",
+          "text": "Eeuwenlang voerde de wind ons over\noceanen. Nu transformeerden fossiele\n\nbrandstoffen\n\nonze beschaving.",
+          "audioStart": 83.9,
+          "audioEnd": 91.9
+        },
+        "carbon-history-santa-barbara-1969": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/008.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/008.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/008.mp3",
+          "text": "In Californië schokte de olieramp bij\nSanta Barbara in 1969 het publiek en hielp\n\nhet\n\neen nieuw tijdperk van milieubescherming\nin te luiden.",
+          "audioStart": 91.9,
+          "audioEnd": 99.9
+        },
+        "carbon-history-ipcc-1988": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/009.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/009.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/009.mp3",
+          "text": "Het IPCC bracht wetenschappelijke kennis\nsamen, waardoor regeringen\n\nklimaatverandering en de keuzes die voor\nons liggen beter begrepen.",
+          "audioStart": 99.9,
+          "audioEnd": 107.9
+        },
+        "carbon-history-exxon-valdez-1989": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/010.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/010.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/010.mp3",
+          "text": "In Alaska liet de olieramp met de Exxon\nValdez zien hoe olietransport blijvende\n\nschade kan aanrichten aan een levende\nkustlijn.",
+          "audioStart": 107.9,
+          "audioEnd": 115.9
+        },
+        "carbon-history-unfccc-1992": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/011.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/011.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/011.mp3",
+          "text": "In Rio ondertekenden landen een\nklimaatverdrag, waarmee een\n\ngemeenschappelijk kader\n\nwerd gecreëerd voor het aanpakken van een\ngedeelde planetaire uitdaging.",
+          "audioStart": 115.9,
+          "audioEnd": 123.9
+        },
+        "carbon-history-kyoto-1997": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/012.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/012.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/012.mp3",
+          "text": "In Kyoto markeerden bindende\nemissiedoelstellingen een nieuwe stap voor\n\ngeïndustrialiseerde landen. De uitdaging\nwas om toezeggingen om te zetten in actie.",
+          "audioStart": 123.9,
+          "audioEnd": 131.9
+        },
+        "carbon-history-deepwater-horizon-2010": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/013.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/013.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/013.mp3",
+          "text": "De Deepwater Horizon onthulde de\nmenselijke en ecologische kosten van\n\noffshore\n\nboren, en de moeilijkheid om olie op zee\nin te dammen.",
+          "audioStart": 131.9,
+          "audioEnd": 139.9
+        },
+        "carbon-history-carbon-majors-2013": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/014.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/014.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/014.mp3",
+          "text": "Carbon Majors-onderzoek heeft historische\nemissies teruggevoerd via de productie van\n\nfossiele brandstoffen en cement, en heeft\nverbanden blootgelegd in de hele\n\nindustriële wereld.",
+          "audioStart": 139.9,
+          "audioEnd": 147.9
+        },
+        "carbon-history-paris-agreement-2015": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/015.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/015.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/015.mp3",
+          "text": "In Parijs kwamen landen een\ngemeenschappelijke koers overeen:\n\nopwarming beperken,\n\naanpassing versterken en internationale\nsamenwerking omzetten in duurzame actie.",
+          "audioStart": 147.9,
+          "audioEnd": 155.9
+        },
+        "carbon-history-exxonmobil-projections-2023": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/016.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/016.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/016.mp3",
+          "text": "Een studie van de historische projecties\nvan ExxonMobil wees uit dat velen de\n\nopwarming hadden voorzien, wat vragen\nopriep over kennis en openbare\n\ncommunicatie.",
+          "audioStart": 155.9,
+          "audioEnd": 163.9
+        },
+        "carbon-history-carbon-majors-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/017.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/017.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/017.mp3",
+          "text": "De bijgewerkte Carbon Majors Database\nmaakte productie-gerelateerde emissies\n\ngemakkelijker te onderzoeken, terwijl het\nons eraan herinnerde dat methoden en\n\ncontext ertoe doen.",
+          "audioStart": 163.9,
+          "audioEnd": 171.9
+        },
+        "carbon-history-hormuz-pump-prices-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/018.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/018.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/018.mp3",
+          "text": "Olie die door smalle zeeroutes stroomt,\nverbindt verre producenten met alledaagse\n\nreizen. Verstoringen kunnen helemaal tot\naan de pomp reiken.",
+          "audioStart": 171.9,
+          "audioEnd": 179.9
+        },
+        "carbon-history-preindustrial-carbon-cycle": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/019.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/019.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/019.mp3",
+          "text": "Lang voordat er sprake was van industrie,\nbewoog koolstof zich tussen lucht, bossen,\n\nbodems en oceanen. Het leven maakte al\ndeel uit van een veranderende planetaire\n\ncyclus.",
+          "audioStart": 179.9,
+          "audioEnd": 187.9
+        },
+        "carbon-history-industrial-revolution": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/020.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/020.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/020.mp3",
+          "text": "Na 1950 versnelden transport en\nconsumptie, waardoor de menselijke druk op\n\nde\n\nplaneet toenam.",
+          "audioStart": 187.9,
+          "audioEnd": 199.1
+        },
+        "carbon-history-great-acceleration": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/021.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/021.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/021.mp3",
+          "text": "Na 1950 versnelden productie, transport en\nconsumptie. Het groeiende energieverbruik\n\nvergrootte de invloed van de mensheid op\nde atmosfeer en de bredere planeet.",
+          "audioStart": 199.1,
+          "audioEnd": 210.7
+        },
+        "carbon-history-russia-ukraine-energy": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/022.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/022.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/022.mp3",
+          "text": "De Russische invasie van Oekraïne\nintensiveerde een energiecrisis, waardoor\n\nEuropa's\n\nafhankelijkheid van geïmporteerde\nbrandstoffen werd blootgelegd en de\n\nzoektocht naar\n\nalternatieven werd versneld.",
+          "audioStart": 210.7,
+          "audioEnd": 218.216
+        },
+        "carbon-history-shared-future-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/nl/023.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/nl/023.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/nl/023.mp3",
+          "text": "2026. We kennen de schade, toch blijven we\nverbranden, winnen en de rekening\n\ndoorschuiven naar morgen. Jongeren erven\nrisico's die ze niet hebben gekozen. Velen\n\nkijken naar onze beloften en zien hun\ntoekomst wegglippen. Ze marcheren,\n\norganiseren\n\nen eisen gehoord te worden. Ze vragen ons\nde wereld te beschermen waarin zij moeten\n\nleven. We kunnen niet elk verlies ongedaan\nmaken, maar elke fractie van opwarming\n\ntelt. Hun toekomst is nog steeds onze\nverantwoordelijkheid.",
+          "audioStart": 218.7,
+          "audioEnd": 248.953991
+        }
+      },
+      "crossingCues": [
+        {
+          "chapter": "022",
+          "cue": "62",
+          "start": 217.209,
+          "end": 218.216
+        }
+      ],
+      "cuesJson": "assets/topics/carbon-history/film-v001/languages/nl/film-cues.json"
+    },
+    "ru": {
+      "sourceCode": "ru",
+      "srt": "assets/topics/carbon-history/film-v001/languages/ru/film.srt",
+      "vtt": "assets/topics/carbon-history/film-v001/languages/ru/film.vtt",
+      "sourceAudio": "ElevenLabs_carbon-history-video-chronos_Composition_1-ru.wav",
+      "audio": "assets/topics/carbon-history/film-v001/languages/ru/film.mp3",
+      "audioDuration": 250.217528,
+      "cues": 65,
+      "firstCue": 12,
+      "lastCue": 247.116,
+      "chapters": {
+        "carbon-history-anthropocene-decision-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/002.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/002.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/002.mp3",
+          "text": "Неандертальцы существовали сотни тысяч\nлет. Наш вид появился около трехсот тысяч\n\nлет назад.\n\nЗемледелие началось около двенадцати тысяч\nлет назад. К пятому тысячелетию до нашей\n\nэры поля и поселения преобразовывали\nландшафты.\n\nУголь, нефть и промышленный рост ускорили\nдобычу. После 1950 года планетарный\n\nслед человечества резко увеличился.\n\nВ Китае и Канаде ученые датируют годовые\nслои озер и измеряют плутоний от ядерных\n\nиспытаний: всемирный след человечества.\n\nАнтропоцен описывает наш планетарный\nотпечаток. Его формальная эпоха была\n\nотклонена\n\nв две тысячи двадцать четвертом году.\nИзмеримые доказательства остаются.",
+          "audioStart": 12,
+          "audioEnd": 52
+        },
+        "carbon-history-tyndall-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/003.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/003.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/003.mp3",
+          "text": "Лондон, 1859 год. Уголь меняет наш мир.",
+          "audioStart": 52,
+          "audioEnd": 60
+        },
+        "carbon-history-drake-well-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/004.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/004.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/004.mp3",
+          "text": "Но в лаборатории Джон Тиндалл исследует\nнечто невидимое. Как различные газы\n\nвзаимодействуют с теплом?",
+          "audioStart": 60,
+          "audioEnd": 68
+        },
+        "carbon-history-arrhenius-1896": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/005.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/005.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/005.mp3",
+          "text": "Его эксперименты показывают, что некоторые\nгазы поглощают лучистое тепло более\n\nэффективно, чем другие.",
+          "audioStart": 68,
+          "audioEnd": 75.9
+        },
+        "carbon-history-callendar-1938": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/006.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/006.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/006.mp3",
+          "text": "Эти невидимые газы помогают регулировать\nтемпературу Земли. Изменение их\n\nконцентрации нарушает баланс.",
+          "audioStart": 75.9,
+          "audioEnd": 83.9
+        },
+        "carbon-history-keeling-curve-1958": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/007.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/007.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/007.mp3",
+          "text": "На протяжении веков ветер переносил нас\nчерез океаны. Теперь ископаемое топливо\n\nпреобразовывало нашу цивилизацию.",
+          "audioStart": 83.9,
+          "audioEnd": 91.9
+        },
+        "carbon-history-santa-barbara-1969": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/008.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/008.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/008.mp3",
+          "text": "В Калифорнии разлив нефти в Санта-Барбаре\nв 1969 году потряс общественность и помог\n\nвдохновить новую эру защиты окружающей\nсреды.",
+          "audioStart": 91.9,
+          "audioEnd": 99.9
+        },
+        "carbon-history-exxon-valdez-1989": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/010.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/010.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/010.mp3",
+          "text": "В Аляске разлив нефти с танкера «Эксон\nВалдез» показал, какой долгосрочный ущерб\n\nможет нанести транспортировка нефти живой\nбереговой линии.",
+          "audioStart": 107.9,
+          "audioEnd": 115.9
+        },
+        "carbon-history-unfccc-1992": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/011.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/011.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/011.mp3",
+          "text": "В Рио страны подписали климатическую\nконвенцию, создав общую основу для\n\nреагирования\n\nна общую планетарную проблему.",
+          "audioStart": 115.9,
+          "audioEnd": 123.9
+        },
+        "carbon-history-kyoto-1997": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/012.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/012.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/012.mp3",
+          "text": "В Киото обязательные целевые показатели\nвыбросов ознаменовали новый шаг для\n\nпромышленно развитых стран. Задача\nзаключалась в превращении обязательств в\n\nдействия.",
+          "audioStart": 123.9,
+          "audioEnd": 131.9
+        },
+        "carbon-history-deepwater-horizon-2010": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/013.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/013.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/013.mp3",
+          "text": "Deepwater Horizon продемонстрировал\nчеловеческие и экологические издержки\n\nморского\n\nбурения, а также трудности сдерживания\nнефти в море.",
+          "audioStart": 131.9,
+          "audioEnd": 139.9
+        },
+        "carbon-history-carbon-majors-2013": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/014.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/014.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/014.mp3",
+          "text": "Исследование Carbon Majors проследило\nисторические выбросы от производства\n\nископаемого топлива и цемента, выявив\nсвязи по всему промышленному миру.",
+          "audioStart": 139.9,
+          "audioEnd": 147.9
+        },
+        "carbon-history-paris-agreement-2015": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/015.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/015.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/015.mp3",
+          "text": "В Париже страны договорились об общем\nнаправлении: ограничить потепление,\n\nусилить\n\nадаптацию и превратить международное\nсотрудничество в долгосрочные действия.",
+          "audioStart": 147.9,
+          "audioEnd": 155.9
+        },
+        "carbon-history-exxonmobil-projections-2023": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/016.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/016.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/016.mp3",
+          "text": "Исследование исторических прогнозов\nExxonMobil показало, что многие из них\n\nпредвидели потепление, что вызывает\nвопросы о знаниях и публичной\n\nкоммуникации.",
+          "audioStart": 155.9,
+          "audioEnd": 163.9
+        },
+        "carbon-history-carbon-majors-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/017.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/017.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/017.mp3",
+          "text": "Обновленная база данных Carbon Majors\nупростила изучение выбросов, связанных с\n\nпроизводством, при этом напомнив нам, что\nметоды и контекст имеют значение.",
+          "audioStart": 163.9,
+          "audioEnd": 171.9
+        },
+        "carbon-history-hormuz-pump-prices-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/018.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/018.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/018.mp3",
+          "text": "Нефть, проходящая через узкие морские\nпути, связывает отдаленных производителей\n\nповседневными поездками. Сбои могут дойти\nдо самой заправочной станции.",
+          "audioStart": 171.9,
+          "audioEnd": 179.9
+        },
+        "carbon-history-preindustrial-carbon-cycle": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/019.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/019.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/019.mp3",
+          "text": "Задолго до появления промышленности\nуглерод перемещался между воздухом,\n\nлесами,\n\nпочвами и океанами. Жизнь уже была частью\nменяющегося планетарного цикла.",
+          "audioStart": 179.9,
+          "audioEnd": 187.9
+        },
+        "carbon-history-industrial-revolution": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/020.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/020.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/020.mp3",
+          "text": "После 1950 года транспорт и потребление\nускорились, увеличивая давление человека\n\nна\n\nпланету.",
+          "audioStart": 187.9,
+          "audioEnd": 199.1
+        },
+        "carbon-history-great-acceleration": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/021.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/021.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/021.mp3",
+          "text": "После 1950 года производство,\nтранспортировка и потребление ускорились.\n\nРастущее\n\nпотребление энергии усилило влияние\nчеловечества на атмосферу и планету в\n\nцелом.",
+          "audioStart": 199.1,
+          "audioEnd": 210.7
+        },
+        "carbon-history-russia-ukraine-energy": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/022.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/022.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/022.mp3",
+          "text": "Вторжение России в Украину усугубило\nэнергетический кризис, выявив зависимость\n\nЕвропы от импортного топлива и ускорив\nпоиск альтернатив.",
+          "audioStart": 210.7,
+          "audioEnd": 218.216
+        },
+        "carbon-history-shared-future-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/ru/023.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/ru/023.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/ru/023.mp3",
+          "text": "2026 год. Мы знаем о вреде, но продолжаем\nсжигать, добывать и выставлять счет\n\nзавтрашнему дню. Молодые люди наследуют\nриски, которые они не выбирали. Многие\n\nсмотрят на наши обещания и видят, как их\nбудущее ускользает. Они маршируют,\n\nорганизуют и требуют, чтобы их услышали.\nОни просят нас защитить мир, в котором им\n\nпредстоит жить. Мы не можем отменить\nкаждую потерю, но каждая доля потепления\n\nимеет\n\nзначение. Их будущее по-прежнему наша\nответственность.",
+          "audioStart": 218.7,
+          "audioEnd": 250.217528
+        }
+      },
+      "crossingCues": [
+        {
+          "chapter": "022",
+          "cue": "58",
+          "start": 215.108,
+          "end": 218.216
+        }
+      ],
+      "cuesJson": "assets/topics/carbon-history/film-v001/languages/ru/film-cues.json"
+    },
+    "es": {
+      "sourceCode": "sp",
+      "srt": "assets/topics/carbon-history/film-v001/languages/es/film.srt",
+      "vtt": "assets/topics/carbon-history/film-v001/languages/es/film.vtt",
+      "sourceAudio": "ElevenLabs_carbon-history-video-chronos_Composition_1-sp.wav",
+      "audio": "assets/topics/carbon-history/film-v001/languages/es/film.mp3",
+      "audioDuration": 248.308005,
+      "cues": 76,
+      "firstCue": 12,
+      "lastCue": 247.116,
+      "chapters": {
+        "carbon-history-anthropocene-decision-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/002.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/002.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/002.mp3",
+          "text": "Los neandertales perduraron durante\ncientos de miles de años. Nuestra especie\n\nsurgió\n\nhace unos trescientos mil años.\n\nLa agricultura comenzó hace unos doce mil\naños. Para el 5000 a. C., los campos y los\n\nasentamientos estaban remodelando los\npaisajes.\n\nCarbón, petróleo y crecimiento industrial\naceleraron la extracción. Después de mil\n\nnovecientos cincuenta, la huella\nplanetaria de la humanidad se expandió\n\ndrásticamente.\n\nEn China y Canadá, los científicos datan\nlas capas anuales de los lagos y miden el\n\nplutonio de las pruebas nucleares: una\nhuella humana mundial.\n\nEl Antropoceno describe nuestra huella\nplanetaria. Su época formal fue rechazada\n\nen\n\ndos mil veinticuatro. La evidencia medible\npermanece.",
+          "audioStart": 12,
+          "audioEnd": 52
+        },
+        "carbon-history-tyndall-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/003.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/003.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/003.mp3",
+          "text": "Londres, 1859. El carbón está\ntransformando nuestro mundo.",
+          "audioStart": 52,
+          "audioEnd": 60
+        },
+        "carbon-history-drake-well-1859": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/004.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/004.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/004.mp3",
+          "text": "Pero dentro de un laboratorio, John\nTyndall está investigando algo invisible.\n\n¿Cómo\n\ninteractúan los diferentes gases con el\ncalor?",
+          "audioStart": 60,
+          "audioEnd": 68
+        },
+        "carbon-history-arrhenius-1896": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/005.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/005.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/005.mp3",
+          "text": "Sus experimentos revelan que ciertos gases\nabsorben el calor radiante de forma más\n\nefectiva que otros.",
+          "audioStart": 68,
+          "audioEnd": 75.9
+        },
+        "carbon-history-callendar-1938": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/006.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/006.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/006.mp3",
+          "text": "Estos gases invisibles ayudan a regular la\ntemperatura de la Tierra. Cambiar su\n\nconcentración altera el equilibrio.",
+          "audioStart": 75.9,
+          "audioEnd": 83.9
+        },
+        "carbon-history-keeling-curve-1958": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/007.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/007.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/007.mp3",
+          "text": "Durante siglos, el viento nos llevó a\ntravés de los océanos. Ahora, los\n\ncombustibles\n\nfósiles estaban transformando nuestra\ncivilización.",
+          "audioStart": 83.9,
+          "audioEnd": 91.9
+        },
+        "carbon-history-santa-barbara-1969": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/008.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/008.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/008.mp3",
+          "text": "En California, el derrame de petróleo de\nSanta Bárbara de 1969 conmocionó al\n\npúblico\n\ny ayudó a inspirar una nueva era de\nprotección ambiental.",
+          "audioStart": 91.9,
+          "audioEnd": 99.9
+        },
+        "carbon-history-ipcc-1988": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/009.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/009.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/009.mp3",
+          "text": "El IPCC reunió conocimientos científicos,\nayudando a los gobiernos a comprender el\n\ncambio climático y las decisiones futuras.",
+          "audioStart": 99.9,
+          "audioEnd": 107.9
+        },
+        "carbon-history-exxon-valdez-1989": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/010.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/010.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/010.mp3",
+          "text": "En Alaska, el derrame del Exxon Valdez\ndemostró cómo el transporte de petróleo\n\npodía\n\ndejar daños duraderos a lo largo de una\ncosta viva.",
+          "audioStart": 107.9,
+          "audioEnd": 115.9
+        },
+        "carbon-history-unfccc-1992": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/011.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/011.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/011.mp3",
+          "text": "En Río, los países firmaron una convención\nclimática, construyendo un marco\n\ncompartido para responder a un desafío\nplanetario compartido.",
+          "audioStart": 115.9,
+          "audioEnd": 123.9
+        },
+        "carbon-history-kyoto-1997": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/012.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/012.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/012.mp3",
+          "text": "En Kioto, los objetivos vinculantes de\nemisiones marcaron un nuevo paso para los\n\npaíses industrializados. El desafío era\nconvertir los compromisos en acciones.",
+          "audioStart": 123.9,
+          "audioEnd": 131.9
+        },
+        "carbon-history-deepwater-horizon-2010": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/013.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/013.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/013.mp3",
+          "text": "Deepwater Horizon reveló los costes\nhumanos y ecológicos de la perforación en\n\nalta\n\nmar, y la dificultad de contener el\npetróleo en el mar.",
+          "audioStart": 131.9,
+          "audioEnd": 139.9
+        },
+        "carbon-history-carbon-majors-2013": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/014.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/014.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/014.mp3",
+          "text": "La investigación de Carbon Majors rastreó\nlas emisiones históricas a través de la\n\nproducción de combustibles fósiles y\ncemento, revelando conexiones en todo el\n\nmundo\n\nindustrial.",
+          "audioStart": 139.9,
+          "audioEnd": 147.9
+        },
+        "carbon-history-paris-agreement-2015": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/015.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/015.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/015.mp3",
+          "text": "En París, las naciones acordaron una\ndirección común: limitar el calentamiento,\n\nfortalecer la adaptación y convertir la\ncooperación internacional en una acción\n\nduradera.",
+          "audioStart": 147.9,
+          "audioEnd": 155.9
+        },
+        "carbon-history-exxonmobil-projections-2023": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/016.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/016.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/016.mp3",
+          "text": "Un estudio de las proyecciones históricas\nde ExxonMobil encontró que muchas habían\n\nanticipado el calentamiento, lo que\nplantea preguntas sobre el conocimiento y\n\nla\n\ncomunicación pública.",
+          "audioStart": 155.9,
+          "audioEnd": 163.9
+        },
+        "carbon-history-carbon-majors-2024": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/017.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/017.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/017.mp3",
+          "text": "La base de datos actualizada de Carbon\nMajors facilitó la exploración de las\n\nemisiones vinculadas a la producción, al\ntiempo que nos recordó que los métodos y\n\nel\n\ncontexto importan.",
+          "audioStart": 163.9,
+          "audioEnd": 171.9
+        },
+        "carbon-history-hormuz-pump-prices-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/018.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/018.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/018.mp3",
+          "text": "El petróleo que pasa por rutas marítimas\nestrechas conecta a productores distantes\n\ncon los viajes cotidianos. La interrupción\npuede llegar hasta la bomba.",
+          "audioStart": 171.9,
+          "audioEnd": 179.9
+        },
+        "carbon-history-preindustrial-carbon-cycle": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/019.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/019.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/019.mp3",
+          "text": "Mucho antes de la industria, el carbono se\nmovía entre el aire, los bosques, los\n\nsuelos y los océanos. La vida ya era parte\nde un ciclo planetario cambiante.",
+          "audioStart": 179.9,
+          "audioEnd": 187.9
+        },
+        "carbon-history-industrial-revolution": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/020.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/020.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/020.mp3",
+          "text": "A partir de 1950, el transporte y el\nconsumo se aceleraron, aumentando la\n\npresión\n\nhumana sobre el planeta.",
+          "audioStart": 187.9,
+          "audioEnd": 199.1
+        },
+        "carbon-history-great-acceleration": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/021.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/021.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/021.mp3",
+          "text": "Después de 1950, la producción, el\ntransporte y el consumo se aceleraron. El\n\ncreciente uso de energía aumentó la\ninfluencia de la humanidad en la atmósfera\n\ny en\n\nel planeta en general.",
+          "audioStart": 199.1,
+          "audioEnd": 210.7
+        },
+        "carbon-history-russia-ukraine-energy": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/022.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/022.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/022.mp3",
+          "text": "La invasión rusa de Ucrania intensificó\nuna crisis energética, exponiendo la\n\ndependencia de Europa de los combustibles\nimportados y acelerando la búsqueda de\n\nalternativas.",
+          "audioStart": 210.7,
+          "audioEnd": 218.216
+        },
+        "carbon-history-shared-future-2026": {
+          "srt": "assets/topics/carbon-history/film-v001/languages/es/023.srt",
+          "cues": "assets/topics/carbon-history/film-v001/languages/es/023.json",
+          "audio": "assets/topics/carbon-history/film-v001/languages/es/023.mp3",
+          "text": "2026. Conocemos el daño, pero seguimos\nquemando, extrayendo y pasando la factura\n\nal\n\nmañana. Los jóvenes heredan riesgos que no\neligieron. Muchos miran nuestras promesas\n\ny ven su futuro desvanecerse. Marchan, se\norganizan y exigen ser escuchados. Nos\n\npiden que protejamos el mundo en el que\ndeben vivir. No podemos deshacer cada\n\npérdida, pero cada fracción de\ncalentamiento importa. Su futuro sigue\n\nsiendo nuestra\n\nresponsabilidad.",
+          "audioStart": 218.7,
+          "audioEnd": 248.308005
+        }
+      },
+      "crossingCues": [
+        {
+          "chapter": "022",
+          "cue": "68",
+          "start": 217.704,
+          "end": 218.216
+        }
+      ],
+      "cuesJson": "assets/topics/carbon-history/film-v001/languages/es/film-cues.json"
+    }
+  },
+  "intervals": [
+    {
+      "kind": "unassigned-gap",
+      "start": 218,
+      "end": 218.7,
+      "duration": 0.7
+    },
+    {
+      "kind": "closing-tail",
+      "start": 250.7,
+      "end": 251.933333,
+      "duration": 1.233333
+    }
+  ],
+  "notes": [
+    "Intro speed is already baked into the supplied master; no second 4× speed change.",
+    "Both supplied portrait masters are full-length 251.933333 seconds, rather than the separately described 40-second Anthropocene composition.",
+    "The 2023 Crawford Lake proposal remains a text-only topic, separate from the 2024 film segment.",
+    "Export/edit order is preserved; existing historical topic dates are not reordered."
+  ],
+  "editorialWarnings": [
+    {
+      "chapters": [
+        "004",
+        "005",
+        "006",
+        "007"
+      ],
+      "issue": "The supplied English subtitles continue the Tyndall laboratory/greenhouse story, while the supplied chapter labels name Drake, Arrhenius, Callendar and Keeling.",
+      "assignment": "author-supplied labels preserved provisionally; mismatch flagged, not validated"
+    }
+  ]
+}

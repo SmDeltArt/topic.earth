@@ -1,4 +1,6 @@
-import { carbonHistoryTime } from '../lib/carbon-history-timeline.mjs?v=20261210-reader';
+import {renderMusicControls} from '../lib/music-player.mjs';
+import { carbonHistoryTime } from '../lib/carbon-history-timeline.mjs?v=chronos-v001';
+import { downloadUserStorageArchive, clearExportedReadingContent } from '../lib/user-storage-export.mjs';
 import { CARBON_HISTORY_VIDEOS, isCarbonHistoryTopic, renderCarbonHistoryVideo, mountCarbonHistoryVideo } from '../lib/carbon-history-video.mjs?v=20261210-reader';
 import { carbonHistoryIntroAction, carbonHistoryIntroStory } from '../data/carbon-history-intro.mjs?v=story-20261201';
 import { topicShareUrl } from '../lib/topic-router.mjs?v=carbon-read-20261201';
@@ -3187,7 +3189,7 @@ Keep response concise (3-4 sentences).`;
     let mediaHtml = '';
     const mediaTokens = this.getMediaTokensForPoint(point);
     const hasCarbonHistory = isCarbonHistoryTopic(point);
-    const carbonHistoryVideoHtml = renderCarbonHistoryVideo(point, value => this.escapeHtml(value));
+    const carbonHistoryVideoHtml = renderCarbonHistoryVideo(point, value => this.escapeHtml(value), { language: this.getCurrentLanguage() });
     const hasCarbonHistoryBanner = hasCarbonHistory && mediaTokens.length > 0;
     const bannerToken = hasCarbonHistoryBanner ? mediaTokens[0] : null;
     const mediaGridTokens = hasCarbonHistoryBanner ? mediaTokens.slice(1) : mediaTokens;
@@ -3365,7 +3367,7 @@ Keep response concise (3-4 sentences).`;
     `;
     if (hasCarbonHistory) {
       window.ttsManager?.stop?.();
-      this.disposeCarbonHistoryVideo = mountCarbonHistoryVideo(content, { onNext: () => this.navigateTopic('next'), hasNext: () => Boolean(this.getAdjacentTopic('next')) });
+      this.disposeCarbonHistoryVideo = mountCarbonHistoryVideo(content, { onNext: () => this.navigateTopic('next'), hasNext: () => Boolean(this.getAdjacentTopic('next')), point, language: this.getCurrentLanguage(), onReadTranscript: payload => this.callbacks.onReadTranscript?.(payload) });
     }
     this.initFeverScenarioTransparencyChart(point);
     this.updateCompactSummary();
@@ -11365,14 +11367,14 @@ Rules:
   getApiSettingsWidgetUrl() {
     return AppAccess.isAdminMode() && navigator.onLine !== false
       ? Settings.API_SETTINGS_WIDGET_URLS.ADMIN
-      : './ollama-install-guide.html';
+      : '/ollama-install-guide.html';
   }
 
   getApiSettingsFrameSrc() {
     const configuredSrc = this.getApiSettingsWidgetUrl();
 
     try {
-      const url = new URL(configuredSrc, window.location.href);
+      const url = new URL(configuredSrc, window.location.origin + "/");
       url.searchParams.set('embed', 'true');
       url.searchParams.set('source', 'topic-earth');
       url.searchParams.set('portable', 'true');
@@ -12160,6 +12162,7 @@ Rules:
         <h2 class="detail-title">${this.escapeHtml(t('common.settings'))}</h2>
       </div>
       
+      <div class="detail-section"><div class="section-label">♫ Nina &amp; Maya</div>${renderMusicControls()}</div>
       <div class="detail-section" data-tutorial-id="settings-language">
         <div class="section-label">${this.escapeHtml(t('settings.language'))}</div>
         <div class="form-group language-picker">
@@ -12563,6 +12566,9 @@ Rules:
           <div class="section-label">${this.escapeHtml(t('settings.adminReviewPackage'))}</div>
           <p class="setting-hint">${topicExportSummary.topicCount} local draft(s). The ZIP includes custom layers and topic/media files for review.</p>
           <button type="button" class="btn-secondary" data-action="export-admin-topic-zip">Download local layers/topics ZIP</button>
+          <button type="button" class="btn-secondary" data-action="export-user-storage-zip">Export all user content · ZIP</button>
+          <button type="button" class="btn-secondary" data-action="clear-exported-reading" title="Clear only reading files included in your last ZIP; keep new work and topics">Clear exported media &amp; translations</button>
+          <p data-user-storage-status role="status"></p>
           <div class="admin-topic-export-card">
             <div>
               <div class="admin-topic-export-title">Import topics for review</div>
@@ -12666,6 +12672,15 @@ Rules:
         window.location.assign(pwaInstallManager.getModeUrl(mode));
       } else if (action === 'export-admin-topic-zip') {
         this.exportAdminTopicZip(target);
+      } else if (action === 'export-user-storage-zip') {
+        if(!AppAccess.isAdminMode())return;
+        const status=content.querySelector('[data-user-storage-status]');target.disabled=true;status.textContent='Preparing user storage ZIP…';
+        downloadUserStorageArchive().then(result=>{status.textContent=`Exported ${result.count} files. Integrity manifest included; archive is unsigned.`;}).catch(error=>{status.textContent=`Export failed: ${error.message}`;}).finally(()=>{target.disabled=false;});
+      } else if(action==='clear-exported-reading'){
+        if(!AppAccess.isAdminMode())return;
+        if(!confirm('Confirm that the ZIP was saved successfully. Clear its exported media and translations from this browser? New work and topics stay.'))return;
+        const status=content.querySelector('[data-user-storage-status]');target.disabled=true;
+        clearExportedReadingContent().then(()=>{status.textContent='Exported media and translations cleared. New work and topics kept.';}).catch(error=>{status.textContent=error.message;}).finally(()=>{target.disabled=false;});
       } else if (action === 'import-scanned-topic-zip') {
         this.importScannedTopicZip(target);
       }

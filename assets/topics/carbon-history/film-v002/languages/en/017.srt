@@ -1,0 +1,9 @@
+1
+00:00:00,000 --> 00:00:04,230
+The updated Carbon Majors Database made
+production-linked emissions easier to
+
+2
+00:00:04,285 --> 00:00:07,513
+explore, while reminding us that methods
+and context matter.

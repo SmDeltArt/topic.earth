@@ -1,4 +1,11 @@
 /* The complete chronology scrolls with the layer panel instead of being clipped. */
+.carbon-chronos { display:flex; align-items:center; gap:12px; padding:6px 0; margin:6px 0; min-width:0; }
+.chronos-art { flex:0 0 75px; width:75px; }
+.chronos-art svg { display:block; width:100%; height:auto; }
+.chronos-copy { display:flex; flex-wrap:wrap; gap:4px 12px; min-width:0; font-size:1.05rem; font-weight:700; }
+.chronos-title { flex-basis:100%; color:#f6c85f; font-size:.85rem; }
+.chronos-copy [data-chronos-year] { color:#f6c85f; }
+@media(max-width:430px) { .chronos-art { width:47px; flex-basis:47px; } .chronos-copy { font-size:1rem; } }
 .layer-item[data-layer-id="carbon-history"].expanded .layer-news {
   max-height: none;
 }
@@ -25,6 +32,7 @@
   gap: 0.4rem;
   cursor: pointer;
 }
+.carbon-playback-options { display:inline-flex; flex-wrap:wrap; align-items:center; gap:0.65rem 1rem; }
 
 .carbon-history-reader-note {
   flex-basis: 100%;
@@ -75,3 +83,14 @@
     padding: 20px 14px;
   }
 }
+/* Video time is the reference for optional captions and narration. */
+.carbon-history-video video { object-fit: contain; }
+.carbon-read-icon { display:inline-grid; place-items:center; width:30px; height:30px; margin:6px 0; border:1px solid #8796a940; border-radius:7px; color:var(--text-primary,#fff); background:#11182744; box-shadow:0 2px 6px #0003; cursor:pointer; }
+.carbon-read-icon:hover,.carbon-read-icon:focus-visible { border-color:#00d4ff; background:#00d4ff18; }
+
+body.user-mode .tts-vignette [data-tts-vignette-action="save-json"] { display:none !important; }
+.carbon-history-video,.carbon-chronos { max-width:100%; box-sizing:border-box; }
+
+.tts-vignette { z-index:10030; }
+
+body.user-mode .tts-vignette [data-tts-vignette-action="stt-save"] { display:none !important; }
