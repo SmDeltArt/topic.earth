@@ -11,37 +11,6 @@
 (function initSmartAiApiBridge(global) {
   "use strict";
 
-  const WIDGET_ALLOWED_PROD_ORIGINS = [
-    "https://smdeltart.com",
-    "https://portal.smdeltart.com",
-    "https://api.smdeltart.com",
-    "https://clipboard.smdeltart.com",
-    "https://cloudinary.smdeltart.com",
-    "https://studio.smdeltart.com",
-    "https://images.smdeltart.com",
-    "https://widgets.smdeltart.com",
-    "https://topic.earth",
-    "https://www.topic.earth",
-    "https://topic-earth.vercel.app",
-  ];
-  const WIDGET_ALLOWED_DEV_ORIGINS = [
-    "http://localhost:5500",
-    "http://127.0.0.1:5500",
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-    "http://localhost:8080",
-    "http://127.0.0.1:8080",
-    "http://localhost:8765",
-    "http://127.0.0.1:8765",
-    "http://localhost:8766",
-    "http://127.0.0.1:8766",
-    "http://localhost:8000",
-    "http://127.0.0.1:8000",
-  ];
-  const WIDGET_ALLOWED_VERCEL_PATTERN =
-    /^https:\/\/(smdeltart|topic-earth)[a-z0-9-]*\.vercel\.app$/;
-  // Only the same-origin restricted API Settings page may deliver keys.
-  const WIDGET_ALLOWED_SECRET_ORIGINS = new Set();
   const PROXY_SESSION_STORAGE_KEY = "topicEarthProxySessionV1";
   const PROXY_ONLY_FIELDS = ["smrtProxyToken", "proxyBaseUrl"];
 
@@ -448,8 +417,6 @@
       this.eventName = options.eventName || "smartAiApiSettingsChanged";
       this.syncChannel = null;
       this.lastSummary = null;
-      // Kept for interface compatibility; a managed proxy session never exists.
-      this.proxySession = null;
       try {
         global.sessionStorage?.removeItem(PROXY_SESSION_STORAGE_KEY);
       } catch (_) {}
@@ -467,14 +434,13 @@
           API_SETTINGS_CHANNEL_NAME,
         );
         this.syncChannel.onmessage = (event) => {
-          const { type, settings } = event.data || {};
+          const { type } = event.data || {};
           if (
             !["settings-updated", "settings-response", "widget-ready"].includes(
               type,
             )
           )
             return;
-          this.applyIncomingSettings(settings, global.location?.origin);
           this.syncFromStorage("broadcast");
         };
       } catch (error) {
@@ -484,6 +450,12 @@
 
     attachListeners() {
       global.addEventListener?.("storage", (event) => {
+        if (event.key === "euroearth_settings" &&
+            JSON.stringify(safeJsonParse(event.oldValue)?.ollamaQuickConnect) !==
+            JSON.stringify(safeJsonParse(event.newValue)?.ollamaQuickConnect)) {
+          this.syncFromStorage("ollama-quick-connect");
+          return;
+        }
         if (
           [
             "smdeltartPreferences",
@@ -497,55 +469,43 @@
       });
 
       global.addEventListener?.("message", (event) => {
-        if (!this.isAllowedMessageOrigin(event.origin)) return;
+        const message = event.data;
+        if (event.origin !== global.location?.origin ||
+            !event.source || !this.getSettingsFrame(event.source) ||
+            message?.type !== "smart-widget" ||
+            message.action !== "settings-response" ||
+            !this.pendingSettingsRequest ||
+            message.requestId !== this.pendingSettingsRequest.id ||
+            !message.data || typeof message.data !== "object" ||
+            Array.isArray(message.data) || declaresManagedMode(message.data)) return;
 
-        const { type, action, widgetId } = event.data || {};
-        const frame = global.document?.getElementById?.('api-settings-overlay-iframe');
-        let matchesFrame = false;
-        try { matchesFrame = Boolean(frame && event.source === frame.contentWindow && event.origin === new URL(frame.src, global.location.href).origin); } catch (_) {}
-        // Managed proxy sessions are not part of the restricted edition.
-        if (type === 'smart-widget' && ['proxy-session','proxy-session-clear'].includes(action)) return;
-        const isApiSettingsWidget =
-          widgetId === "api-settings" ||
-          event.data?.data?.widgetId === "api-settings" ||
-          type === "smart-widget" ||
-          type === "smdeltart-widget-sync";
-
-        if (
-          (type === "smart-widget" && ["settings-saved","settings-response"].includes(action)) ||
-          (isApiSettingsWidget &&
-            [
-              "settings-updated",
-              "settings-response",
-              "widget-ready",
-              "smdeltart-widget-sync",
-            ].includes(type))
-        ) {
-          this.applyIncomingSettings(
-            event.data?.settings ||
-              event.data?.data?.settings ||
-              event.data?.data,
-            event.origin,
-          );
-          this.syncFromStorage("message");
-          if (matchesFrame && this.pendingSettingsRequest && event.data?.requestId === this.pendingSettingsRequest.id) {
-            const pending=this.pendingSettingsRequest; this.pendingSettingsRequest=null;
-            global.clearTimeout(pending.timer); pending.resolve(this.getSummary());
-          }
-        }
+        // Both views share storage. A response must never replace saved keys.
+        const pending = this.pendingSettingsRequest;
+        this.pendingSettingsRequest = null;
+        global.clearTimeout(pending.timer);
+        pending.resolve(this.syncFromStorage("settings-response"));
       });
     }
 
-    // No managed proxy base URL is trusted in the restricted edition.
-    validProxyBase() {
-      return false;
+    getSettingsFrame(source = null) {
+      for (const id of ["api-settings-overlay-iframe", "apiSettingsFrame"]) {
+        const frame = global.document?.getElementById?.(id);
+        if (!frame?.contentWindow || !frame.src ||
+            (source && source !== frame.contentWindow)) continue;
+        try {
+          const url = new URL(frame.src, global.location.href);
+          if (url.origin === global.location.origin && url.pathname === "/api-settings.html") {
+            return frame;
+          }
+        } catch (_) {}
+      }
+      return null;
     }
 
     async refreshLinkedSettings() {
-      const frame=global.document?.getElementById?.('api-settings-overlay-iframe');
+      const frame = this.getSettingsFrame();
       if (!frame?.contentWindow) return this.syncFromStorage('settings-refresh-no-frame');
       const origin=new URL(frame.src,global.location.href).origin;
-      if (!this.isAllowedMessageOrigin(origin)) throw new Error('API Settings origin is not trusted.');
       if (this.pendingSettingsRequest) return this.pendingSettingsRequest.promise;
       const id='topic-settings-'+Date.now();
       const pending={id};
@@ -553,87 +513,6 @@
       this.pendingSettingsRequest=pending;
       frame.contentWindow.postMessage({type:'smart-widget',action:'request-settings',data:{requestId:id}},origin);
       return pending.promise;
-    }
-
-    isAllowedMessageOrigin(origin) {
-      if (origin === "null" || origin === global.location?.origin) return true;
-
-      if (WIDGET_ALLOWED_PROD_ORIGINS.includes(origin)) return true;
-      if (WIDGET_ALLOWED_DEV_ORIGINS.includes(origin)) return true;
-      if (WIDGET_ALLOWED_VERCEL_PATTERN.test(origin)) return true;
-
-      return false;
-    }
-
-    canAcceptSecretSettings(origin) {
-      return Boolean(
-        origin &&
-        (origin === global.location?.origin ||
-          WIDGET_ALLOWED_SECRET_ORIGINS.has(origin)),
-      );
-    }
-
-    stripSecretSettings(settings = {}) {
-      return Object.fromEntries(
-        Object.entries(settings || {}).filter(([key]) => !/(ApiKey$|^smrtProxyToken$|^elevenlabsVoice(?:Id)?$|^elevenlabsCustomVoiceId$)/i.test(key)),
-      );
-    }
-
-    applyIncomingSettings(incomingSettings, origin = "") {
-      const rawSettings =
-        typeof incomingSettings === "string"
-          ? safeJsonParse(incomingSettings)
-          : incomingSettings;
-
-      if (!rawSettings || typeof rawSettings !== "object") return false;
-      if (declaresManagedMode(rawSettings)) {
-        console.warn(
-          "[Smart AI API] Rejected API settings that declare a managed proxy mode.",
-        );
-        return false;
-      }
-      const parsedSettings = restrictToByok(rawSettings);
-      const hasSecrets = Object.keys(parsedSettings).some(
-        (key) => /ApiKey$/i.test(key) && parsedSettings[key],
-      );
-      const settingsToImport =
-        hasSecrets && !this.canAcceptSecretSettings(origin)
-          ? this.stripSecretSettings(parsedSettings)
-          : parsedSettings;
-      const storageKey =
-        hasSecrets && !this.canAcceptSecretSettings(origin)
-          ? "smdeltartPreferences"
-          : "smdeltartApiSettings";
-
-      try {
-        global.localStorage?.setItem("topicEarthLinkedApiPreferences",JSON.stringify(this.stripSecretSettings(parsedSettings)));
-        global.localStorage?.setItem(
-          storageKey,
-          JSON.stringify(this.stripSecretSettings(settingsToImport)),
-        );
-        if (storageKey === "smdeltartApiSettings") {
-          global.localStorage?.setItem(
-            "smartApiSettings",
-            JSON.stringify(settingsToImport),
-          );
-          global.localStorage?.setItem(
-            "cadAiApiSettings",
-            JSON.stringify(settingsToImport),
-          );
-        }
-        if (storageKey === "smdeltartPreferences") {
-          console.warn(
-            "[Smart AI API] Ignored API keys from cross-origin api-settings message; imported preferences only.",
-          );
-        }
-        return true;
-      } catch (error) {
-        console.warn(
-          "[Smart AI API] Could not import posted API settings:",
-          error,
-        );
-        return false;
-      }
     }
 
     readApiSettings() {
@@ -648,7 +527,8 @@
         smartSettings,
       );
       const merged = restrictToByok(
-        mergeApiSettings(preferences, plain, linkedPreferences),
+        // Legacy iframe preferences remain a fallback for fields missing from the local provider settings.
+        mergeApiSettings(preferences, linkedPreferences, plain),
       );
 
       return {
@@ -785,17 +665,23 @@
     }
 
     getTextConfig(apiSettings = this.readApiSettings()) {
-      const activeTier =
-        apiSettings.activeTextProvider ||
-        (apiSettings.paidTextApiRadio
-          ? "paid"
-          : apiSettings.freeTextApiRadio
-            ? "free"
-            : "paid");
-      const rawProvider =
-        activeTier === "free"
-          ? apiSettings.freeTextApi
-          : apiSettings.paidTextApi;
+      const quick = this.getRuntimeSettings().ollamaQuickConnect;
+      let localHost = "";
+      if (quick?.enabled === true && quick.host && typeof quick.model === "string" && quick.model.trim()) {
+        try {
+          const url = new URL(quick.host);
+          if (["http:", "https:"].includes(url.protocol) &&
+              ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) &&
+              !url.username && !url.password && !url.search && !url.hash && url.pathname === "/") {
+            localHost = url.origin;
+          }
+        } catch (_) {}
+      }
+      const activeTier = localHost ? "free" : apiSettings.activeTextProvider ||
+        (apiSettings.paidTextApiRadio ? "paid" : apiSettings.freeTextApiRadio ? "free" : "paid");
+      const savedProvider = activeTier === "free" ? apiSettings.freeTextApi : apiSettings.paidTextApi;
+      const disconnected = quick?.enabled === false && savedProvider === "ollama";
+      const rawProvider = localHost ? "ollama" : disconnected ? "" : savedProvider;
       const provider = TEXT_PROVIDER_ALIASES[rawProvider] || rawProvider || "";
       const providerConfig = TEXT_PROVIDERS[provider];
       const apiKey =
@@ -813,8 +699,8 @@
         provider === "ollama"
           ? {
               ...providerConfig,
-              host: normalizeOllamaHost(apiSettings.ollamaHost),
-              endpoint: `${normalizeOllamaHost(apiSettings.ollamaHost)}/api/generate`,
+              host: localHost || normalizeOllamaHost(apiSettings.ollamaHost),
+              endpoint: `${localHost || normalizeOllamaHost(apiSettings.ollamaHost)}/api/generate`,
             }
           : providerConfig;
 
@@ -822,12 +708,10 @@
         activeTier,
         provider,
         providerName: providerConfig?.name || rawProvider || "",
-        apiKey,
-        model: this.getTextModelForProvider(
-          provider,
-          providerConfig,
-          apiSettings,
-        ),
+        apiKey: provider === "ollama" ? "" : apiKey,
+        model: localHost ? quick.model : this.getTextModelForProvider(provider, providerConfig, apiSettings),
+        localOnly: Boolean(localHost),
+        disconnected,
         config,
       };
     }
@@ -980,6 +864,7 @@
       // Pollinations stays available, but only when the user explicitly enabled it in Settings.
       // It is never an automatic fallback, and a stale legacy `enableFallback` cannot enable it.
       const fallbackAllowed =
+        textConfig.provider !== "ollama" && !textConfig.disconnected &&
         runtimeSettings.aiWebSearchEnabled === true &&
         runtimeSettings.aiWebSearchExplicit === true;
 
@@ -1187,22 +1072,17 @@
     }
 
     async callOllamaText(request, textConfig) {
-      const response = await fetch(textConfig.config.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: textConfig.model || textConfig.config.defaultModel,
-          prompt: compactMessages(request.messages),
-          stream: false,
-          options: { temperature: request.temperature ?? 0.3 },
-        }),
-      });
-
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(
-          payload.error || `Ollama failed with ${response.status}`,
-        );
+      const { OllamaConnectionManager, ollamaDiagnostic } = await import("/lib/ollama-connection.mjs");
+      const client = new OllamaConnectionManager(textConfig.config.host, { localOnly: textConfig.localOnly });
+      let payload;
+      try {
+        payload = await client.generate(textConfig.model || textConfig.config.defaultModel,
+          compactMessages(request.messages), {
+            options: { temperature: request.temperature ?? 0.3 },
+            ...(request.json && { format: "json" }),
+          });
+      } catch (error) {
+        throw new Error(ollamaDiagnostic(error), { cause: error });
       }
 
       return {

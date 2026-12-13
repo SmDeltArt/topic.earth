@@ -888,17 +888,6 @@ async function testAndUpdateApiStatus(provider, apiKey, statusElementId) {
 async function testAllApisReal() {
   addLogEntry("🧪 Starting comprehensive API tests...", "info");
 
-  // In Secure Proxy mode, local key inputs are hidden/disabled — never read
-  // or validate them. Test the managed services through their Vercel routes.
-  const providerMode =
-    (typeof _getActiveProviderMode === "function" &&
-      _getActiveProviderMode()) ||
-    "byok";
-  if (providerMode === "proxy") {
-    await _testAllApisProxyMode();
-    return;
-  }
-
   let successCount = 0;
   let totalTests = 0;
 
@@ -2644,32 +2633,21 @@ function _normaliseSpeechProvider(provider, fallback = "browser") {
 
 function _buildNormalizedSettingsContract(settings, proxyTokenPresent = false) {
   const providerMode = window.SMART_API_SETTINGS_EDITION.providerMode;
-  const browserMode = false;
-  const proxyMode = false;
-  const proxyBaseUrl = "";
-  const ttsProvider = browserMode
-    ? "browser"
-    : _normaliseSpeechProvider(
-        settings.proxyTtsProvider ||
-          (proxyMode || settings.externalTtsApiRadio
-            ? settings.externalTtsApi
-            : "browser"),
-        proxyMode ? "openai" : "browser",
-      );
-  const sttProvider = browserMode
-    ? "browser"
-    : _normaliseSpeechProvider(
-        settings.proxySttProvider ||
-          (proxyMode || settings.externalSttApiRadio
-            ? settings.externalSttApi
-            : "browser"),
-        proxyMode ? "openai" : "browser",
-      );
+  const ttsProvider = _normaliseSpeechProvider(
+    settings.proxyTtsProvider ||
+      (settings.externalTtsApiRadio ? settings.externalTtsApi : "browser"),
+    "browser",
+  );
+  const sttProvider = _normaliseSpeechProvider(
+    settings.proxySttProvider ||
+      (settings.externalSttApiRadio ? settings.externalSttApi : "browser"),
+    "browser",
+  );
 
   return {
     schemaVersion: 1,
     providerMode,
-    proxyBaseUrl,
+    proxyBaseUrl: "",
     proxyTokenPresent: false,
     tts: {
       provider: ttsProvider,
@@ -2684,9 +2662,7 @@ function _buildNormalizedSettingsContract(settings, proxyTokenPresent = false) {
             "gpt-4o-mini-tts",
       voice:
         ttsProvider === "elevenlabs"
-          ? proxyMode
-            ? "server-default"
-            : ""
+          ? ""
           : settings.openaiTtsVoice || "nova",
     },
     stt: {
@@ -2731,24 +2707,6 @@ function saveApiSettingsLocally() {
     localStorage.setItem("smartApiSettings", JSON.stringify(settings));
     logExplain("✅ API settings saved to local storage");
 
-    // Notify parent window (if in iframe) via widget-bridge protocol
-    // Send full settings so cross-origin parents (media.caddeltai.com etc.) can
-    // cache keys in their own localStorage via the postMessage receiver.
-    if (window.parent !== window) {
-      const targetOrigin = _trustedProxySessionParentOrigin();
-      if (targetOrigin) {
-        window.parent.postMessage(
-          {
-            type: "smart-widget",
-            action: "settings-saved",
-            data: settings,
-          },
-          targetOrigin,
-        );
-        // The token travels only in the separate, session-scoped message.
-        _notifyParentProxySession();
-      }
-    }
   } catch (error) {
     logExplain("❌ Local save failed: " + error.message);
   }
@@ -3038,23 +2996,11 @@ function updateApiSectionVisibility() {
   const paidImageApiKey = document.getElementById("paidImageApiKey");
 
   if (testPaidTextBtn && paidTextApi && paidTextApiKey) {
-    // In Secure Proxy mode the key is server-side/hidden — show the test button
-    // as soon as a provider is picked so the model check can be verified on URL.
-    const proxyMode =
-      typeof _getActiveProviderMode === "function" &&
-      _getActiveProviderMode() === "proxy";
-    const showText = proxyMode
-      ? !!paidTextApi.value
-      : !!(paidTextApi.value && paidTextApiKey.value);
+    const showText = Boolean(paidTextApi.value && paidTextApiKey.value);
     testPaidTextBtn.style.display = showText ? "block" : "none";
   }
   if (testPaidImageBtn && paidImageApi && paidImageApiKey) {
-    const proxyMode =
-      typeof _getActiveProviderMode === "function" &&
-      _getActiveProviderMode() === "proxy";
-    const showImage = proxyMode
-      ? !!paidImageApi.value
-      : !!(paidImageApi.value && paidImageApiKey.value);
+    const showImage = Boolean(paidImageApi.value && paidImageApiKey.value);
     testPaidImageBtn.style.display = showImage ? "block" : "none";
   }
 
@@ -3076,8 +3022,6 @@ function updateApiSectionVisibility() {
       freeImageApi.value === "ollama-vision" ? "block" : "none";
   }
 
-  // Ensure "Get API Key" links remain disabled while proxy mode is active.
-  _setApiInfoLinkVisibility(_getActiveProviderMode() !== "proxy");
 }
 
 function setupRealTimeValidation() {
@@ -3389,7 +3333,6 @@ function setupTTSAPIHandlers() {
 
       const isFree = selectedOption.getAttribute("data-free") === "true";
       const keyFormat = selectedOption.getAttribute("data-key-format") || "";
-      const isProxyMode = _getActiveProviderMode() === "proxy";
 
       // Show/hide API key input based on whether it's free
       if (isFree) {
@@ -3399,15 +3342,11 @@ function setupTTSAPIHandlers() {
         externalTtsHint.style.display = "none";
         externalTtsHint.textContent = "";
       } else {
-        externalTtsKey.style.display = isProxyMode ? "none" : "block";
-        externalTtsKey.disabled = isProxyMode;
+        externalTtsKey.style.display = "block";
+        externalTtsKey.disabled = false;
         externalTtsLink.style.display = "block";
-        externalTtsHint.style.display = isProxyMode ? "none" : "block";
-        externalTtsHint.textContent = isProxyMode
-          ? ""
-          : keyFormat
-            ? `Key format: ${keyFormat}...`
-            : "API key required";
+        externalTtsHint.style.display = "block";
+        externalTtsHint.textContent = keyFormat ? `Key format: ${keyFormat}...` : "API key required";
 
         // Set API info links
         const apiLinks = {
@@ -3440,16 +3379,10 @@ function setupTTSAPIHandlers() {
           apiValue === "elevenlabs" ? "block" : "none";
       }
 
-      if (apiValue === "elevenlabs") {
-        if (_getActiveProviderMode() === "proxy") {
-          _proxyFetchElevenLabsVoices().catch((err) => {
-            console.warn("Could not load ElevenLabs voices via proxy:", err);
-          });
-        } else if (externalTtsKey.value?.trim()) {
-          fetchElevenLabsVoices(externalTtsKey.value.trim()).catch((err) => {
-            console.warn("Could not load ElevenLabs voices:", err);
-          });
-        }
+      if (apiValue === "elevenlabs" && externalTtsKey.value?.trim()) {
+        fetchElevenLabsVoices(externalTtsKey.value.trim()).catch((error) => {
+          console.warn("Could not load ElevenLabs voices:", error);
+        });
       }
 
       testTtsBtn.style.display = "block";
@@ -3664,42 +3597,6 @@ async function testESpeakTTS(text) {
 
 // Paid TTS API Tests (would require actual API implementation)
 async function testElevenLabsTTS(text, apiKey) {
-  if (_getActiveProviderMode() === "proxy") {
-    try {
-      await _proxyFetchElevenLabsVoices();
-      const res = await fetch(_proxyUrl("/api/elevenlabs-tts"), {
-        method: "POST",
-        headers: _proxyHeaders(),
-        body: JSON.stringify({
-          text,
-          voiceAlias: "server-default",
-          model_id:
-            document.getElementById("elevenlabsTtsModelId")?.value ||
-            "eleven_v3",
-        }),
-      });
-
-      if (!res.ok) {
-        const err = await res.json().catch(() => ({}));
-        return {
-          success: false,
-          message:
-            err?.error || err?.detail || `ElevenLabs proxy HTTP ${res.status}`,
-        };
-      }
-
-      return {
-        success: true,
-        message: "ElevenLabs proxy OK (server default)",
-      };
-    } catch (error) {
-      return {
-        success: false,
-        message: `ElevenLabs proxy error: ${error.message}`,
-      };
-    }
-  }
-
   if (!apiKey) {
     return { success: false, message: "API key required for ElevenLabs" };
   }
@@ -3819,55 +3716,6 @@ async function testOpenAITTS(text, apiKey) {
   const model =
     document.getElementById("openaiTtsModel")?.value || "gpt-4o-mini-tts";
   const voice = document.getElementById("openaiTtsVoice")?.value || "alloy";
-
-  if (_getActiveProviderMode() === "proxy") {
-    try {
-      updateTTSStatus(`Testing OpenAI TTS proxy (${voice})...`, "info");
-      const response = await fetch(_proxyUrl("/api/openai-tts"), {
-        method: "POST",
-        headers: _proxyHeaders(),
-        body: JSON.stringify({
-          model,
-          voice,
-          input: text,
-          format: "mp3",
-        }),
-      });
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}));
-        const errorMessage =
-          errorData?.error ||
-          errorData?.detail ||
-          `HTTP ${response.status} from /api/openai-tts`;
-        throw new Error(errorMessage);
-      }
-
-      const audioBlob = await response.blob();
-      const audioUrl = URL.createObjectURL(audioBlob);
-      const audio = new Audio(audioUrl);
-
-      await new Promise((resolve, reject) => {
-        audio.onended = () => {
-          URL.revokeObjectURL(audioUrl);
-          resolve();
-        };
-        audio.onerror = () => reject(new Error("Audio playback failed"));
-        audio.play();
-      });
-
-      return {
-        success: true,
-        message: `OpenAI proxy TTS working! Voice: ${voice}`,
-      };
-    } catch (error) {
-      console.error("OpenAI Proxy TTS Test Error:", error);
-      return {
-        success: false,
-        message: `OpenAI proxy TTS error: ${error.message}`,
-      };
-    }
-  }
 
   if (!apiKey) {
     return { success: false, message: "API key required for OpenAI TTS" };
@@ -4027,9 +3875,6 @@ function setupTextAPIHandlers() {
   testTextBtn?.addEventListener("click", () => testFreeTextAPI());
 
   // Ollama: refresh installed model list from /api/tags
-  document
-    .getElementById("refreshOllamaModelsBtn")
-    ?.addEventListener("click", refreshOllamaModelList);
 
   document.getElementById("ollamaModelList")?.addEventListener("change", () => {
     const model = document.getElementById("ollamaModelList")?.value?.trim();
@@ -4329,347 +4174,52 @@ async function testSambaNova(prompt) {
 // ── Ollama helpers ─────────────────────────────────────────────────────────────
 /** Returns the configured Ollama base URL (no trailing slash). */
 function getOllamaHost() {
-  return (
-    document.getElementById("ollamaHost")?.value?.trim().replace(/\/$/, "") ||
-    "http://localhost:11434"
-  );
+  return document.getElementById("ollamaHost")?.value?.trim().replace(/\/$/, "") ||
+    "http://127.0.0.1:11434";
 }
 
-/** Fetch installed models from /api/tags and populate the dropdown. */
-async function refreshOllamaModelList() {
-  const btn = document.getElementById("refreshOllamaModelsBtn");
-  const select = document.getElementById("ollamaModelList");
-  const modelInput = document.getElementById("ollamaModel");
-  if (!select) return;
-
-  const origText = btn?.textContent || "🔄 Refresh";
-  if (btn) {
-    btn.textContent = "⏳";
-    btn.disabled = true;
-  }
-
-  const savedModel =
-    modelInput?.value?.trim() || select.value?.trim() || "qwen2.5-coder:7b";
-
-  try {
-    const r = await fetch(`${getOllamaHost()}/api/tags`, {
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const { models = [] } = await r.json();
-
-    // Separate local vs cloud models (cloud = tag contains ':cloud' or suffix '-cloud')
-    const isCloud = (name) =>
-      name.includes(":cloud") || name.endsWith("-cloud");
-    const localModels = models
-      .filter((m) => !isCloud(m.name))
-      .sort((a, b) => a.name.localeCompare(b.name));
-    const cloudModels = models
-      .filter((m) => isCloud(m.name))
-      .sort((a, b) => a.name.localeCompare(b.name));
-
-    select.innerHTML = "";
-    if (localModels.length === 0 && cloudModels.length === 0) {
-      select.innerHTML = "<option value=''>— no models found —</option>";
-      const option = document.createElement("option");
-      option.value = savedModel;
-      option.textContent = `${savedModel} (saved · not installed)`;
-      option.selected = true;
-      select.appendChild(option);
-    } else {
-      if (localModels.length) {
-        const lg = document.createElement("optgroup");
-        lg.label = `🖥️ Local (${localModels.length})`;
-        localModels.forEach((m) => {
-          const opt = document.createElement("option");
-          opt.value = m.name;
-          opt.textContent = m.name;
-          lg.appendChild(opt);
-        });
-        select.appendChild(lg);
-      }
-      if (cloudModels.length) {
-        const cg = document.createElement("optgroup");
-        cg.label = `☁️ Cloud – Ollama subscription (${cloudModels.length})`;
-        cloudModels.forEach((m) => {
-          const opt = document.createElement("option");
-          opt.value = m.name;
-          opt.textContent = m.name;
-          cg.appendChild(opt);
-        });
-        select.appendChild(cg);
-      }
-      const availableModels = [...localModels, ...cloudModels].map(
-        (model) => model.name,
-      );
-      if (!availableModels.includes(savedModel)) {
-        const option = document.createElement("option");
-        option.value = savedModel;
-        option.textContent = `${savedModel} (saved · not installed)`;
-        select.appendChild(option);
-      }
-      select.value = savedModel;
-      if (!select.value && localModels.length) {
-        select.value = localModels[0].name;
-      } else if (!select.value && cloudModels.length) {
-        select.value = cloudModels[0].name;
-      }
-      if (modelInput && select.value) modelInput.value = select.value;
-    }
-
-    if (btn) {
-      btn.textContent = `✅ ${models.length}`;
-      setTimeout(() => {
-        btn.textContent = origText;
-        btn.disabled = false;
-      }, 2000);
-    }
-    window.SmartModelUpdater?.cacheOllamaModels?.(
-      models.map((model) => model.name),
-    );
-    window.SmartModelUpdater?.notifyOllamaModelsUpdated?.(models.length);
-    const info = document.getElementById("ollamaModelInfo");
-    if (info) {
-      info.textContent = `✅ ${models.length} model${models.length === 1 ? "" : "s"} detected.`;
-      info.style.color = "#4ade80";
-    }
-  } catch (e) {
-    const info = document.getElementById("ollamaModelInfo");
-    if (info) {
-      info.textContent = `⚠️ Could not refresh Ollama models: ${e.message || e}`;
-      info.style.color = "#f87171";
-    }
-    if (btn) {
-      btn.textContent = "❌ offline";
-      btn.title = e.message;
-      setTimeout(() => {
-        btn.textContent = origText;
-        btn.disabled = false;
-        btn.title = "Query /api/tags and refresh list";
-      }, 3000);
-    }
-  }
+// The model updater owns the single refresh handler and its cache.
+function refreshOllamaModelList() {
+  return window.SmartModelUpdater?.refreshOllama();
 }
 
 async function testOllama(prompt) {
+  const { OllamaConnectionManager, ollamaDiagnostic, matchesOllamaModel } = await import("/lib/ollama-connection.mjs");
+  const model = getSelectedOllamaModel() || "qwen2.5-coder:7b";
+  let result;
   try {
-    // Get the selected Ollama model from UI
-    const ollamaModelList = document.getElementById("ollamaModelList");
-    const ollamaModel = ollamaModelList?.value?.trim() || "qwen2.5-coder:7b";
-
-    addLogEntry(
-      `🔍 Testing Ollama: Checking server status... (Model: ${ollamaModel})`,
-      "info",
-    );
-
-    // First check if Ollama server is running
-    const versionResponse = await fetch(`${getOllamaHost()}/api/version`, {
-      method: "GET",
-      signal: AbortSignal.timeout(3000),
-    });
-
-    if (!versionResponse.ok) {
-      addLogEntry(
-        `❌ Ollama server not responding (status: ${versionResponse.status})`,
-        "error",
-      );
-      return {
-        success: false,
-        message: `Ollama server not responding (status: ${versionResponse.status})`,
-      };
-    }
-
-    addLogEntry(
-      `✅ Ollama server is running, testing ${ollamaModel}...`,
-      "info",
-    );
-
-    // Then test actual text generation with the selected model
-    const generateResponse = await fetch(`${getOllamaHost()}/api/generate`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: ollamaModel,
-        prompt: "Hello",
-        stream: false,
-      }),
-      signal: AbortSignal.timeout(15000), // Longer timeout for generation
-    });
-
-    if (!generateResponse.ok) {
-      const errorText = await generateResponse.text().catch(() => "");
-      addLogEntry(
-        `❌ Ollama generation failed (status: ${generateResponse.status})`,
-        "error",
-      );
-
-      if (
-        errorText.includes("model not found") ||
-        errorText.includes("pull model")
-      ) {
-        const message = `Ollama model "${ollamaModel}" not found. Run: ollama pull ${ollamaModel}`;
-        addLogEntry(`💡 ${message}`, "warning");
-        return { success: false, message };
-      }
-      return {
-        success: false,
-        message: `Ollama generation failed (${generateResponse.status}): ${errorText.slice(0, 100)}`,
-      };
-    }
-
-    const result = await generateResponse.json();
-    if (result.response && result.response.trim()) {
-      addLogEntry(
-        `✅ Ollama ${ollamaModel} text generation successful!`,
-        "success",
-      );
-
-      // DEBUG: Manually update status to ensure it works
-      console.log("🔧 Ollama test succeeded, updating UI status...");
-      updateApiStatus(
-        "freeTextStatus",
-        true,
-        `Ollama running with ${ollamaModel} model`,
-      );
-      updateCategoryStatus(); // Update the main AI Text API category status
-
-      return {
-        success: true,
-        message: `Ollama local server running with ${ollamaModel} model`,
-      };
+    const client = new OllamaConnectionManager(getOllamaHost());
+    const { models } = await client.discover();
+    if (!models.some(entry => matchesOllamaModel(entry.name, model))) {
+      result = { success: false, message: ollamaDiagnostic({ code: "missingModel" }) };
     } else {
-      addLogEntry("⚠️ Ollama responded but generated no text", "warning");
-      return {
-        success: false,
-        message: "Ollama responded but no text generated",
-      };
+      await client.test(model, prompt);
+      result = { success: true, message: `Ollama generated a reply with ${model}.` };
     }
   } catch (error) {
-    let errorMessage;
-    if (error.name === "TimeoutError") {
-      errorMessage =
-        "Ollama server timeout - check if localhost:11434 is accessible";
-      addLogEntry(`⏱️ ${errorMessage}`, "error");
-    } else if (error.message.includes("CORS")) {
-      errorMessage =
-        "CORS error - Ollama server needs CORS headers for browser access";
-      addLogEntry(`🚫 ${errorMessage}`, "error");
-      addLogEntry(
-        '💡 Try running: ollama serve --cors-allow-origin="*"',
-        "info",
-      );
-    } else if (error.message.includes("Failed to fetch")) {
-      errorMessage =
-        "Cannot connect to Ollama server - is it running on localhost:11434?";
-      addLogEntry(`🔌 ${errorMessage}`, "error");
-      addLogEntry("💡 Start Ollama with: ollama serve", "info");
-    } else {
-      errorMessage = `Ollama error: ${error.message}`;
-      addLogEntry(`❌ ${errorMessage}`, "error");
-    }
-
-    // DEBUG: Update failed status
-    console.log("🔧 Ollama test failed, updating UI status...");
-    updateApiStatus("freeTextStatus", false, errorMessage);
-    updateCategoryStatus();
-
-    return { success: false, message: errorMessage };
+    result = { success: false, message: ollamaDiagnostic(error) };
   }
+  updateApiStatus("freeTextStatus", result.success, result.message);
+  updateCategoryStatus();
+  return result;
 }
 
 async function testOllamaVision() {
+  const { OllamaConnectionManager, ollamaDiagnostic } = await import("/lib/ollama-connection.mjs");
+  const model = document.getElementById("ollamaVisionModel")?.value?.trim() || "llama3.2-vision";
+  let result;
   try {
-    // Get the selected Ollama vision model from UI
-    const ollamaVisionModelInput = document.getElementById("ollamaVisionModel");
-    const ollamaVisionModel =
-      ollamaVisionModelInput?.value?.trim() || "llama3.2-vision";
-
-    addLogEntry(
-      `🔍 Testing Ollama Vision: Checking server status... (Model: ${ollamaVisionModel})`,
-      "info",
-    );
-
-    // First check if Ollama server is running
-    const versionResponse = await fetch(`${getOllamaHost()}/api/version`, {
-      method: "GET",
-      signal: AbortSignal.timeout(3000),
-    });
-
-    if (!versionResponse.ok) {
-      addLogEntry(
-        `❌ Ollama server not responding (status: ${versionResponse.status})`,
-        "error",
-      );
-      return {
-        success: false,
-        message: `Ollama server not responding (status: ${versionResponse.status})`,
-      };
-    }
-
-    addLogEntry(
-      `✅ Ollama server is running, checking ${ollamaVisionModel} model...`,
-      "info",
-    );
-
-    // Check if the vision model exists by listing models
-    const listResponse = await fetch(`${getOllamaHost()}/api/tags`, {
-      method: "GET",
-      signal: AbortSignal.timeout(5000),
-    });
-
-    if (listResponse.ok) {
-      const models = await listResponse.json();
-      const modelExists = models.models?.some(
-        (m) =>
-          m.name === ollamaVisionModel ||
-          m.name.startsWith(ollamaVisionModel + ":"),
-      );
-
-      if (!modelExists) {
-        const message = `Vision model "${ollamaVisionModel}" not found. Run: ollama pull ${ollamaVisionModel}`;
-        addLogEntry(`⚠️ ${message}`, "warning");
-        return { success: false, message };
-      }
-    }
-
-    addLogEntry(
-      `✅ Ollama Vision ${ollamaVisionModel} model available!`,
-      "success",
-    );
-
-    // Update status
-    updateApiStatus(
-      "freeImageStatus",
-      true,
-      `Ollama Vision running with ${ollamaVisionModel} model`,
-    );
-    updateCategoryStatus();
-
-    return {
-      success: true,
-      message: `Ollama Vision local server running with ${ollamaVisionModel} model`,
-    };
+    const { models } = await new OllamaConnectionManager(getOllamaHost()).discover();
+    const available = models.some(({ name }) => name === model || name.startsWith(model + ":"));
+    result = available
+      ? { success: true, message: `Ollama Vision model ${model} is installed.` }
+      : { success: false, message: ollamaDiagnostic({ code: "missingModel" }) };
   } catch (error) {
-    let errorMessage;
-    if (error.name === "TimeoutError") {
-      errorMessage = `Ollama server timeout - check if ${getOllamaHost()} is accessible`;
-      addLogEntry(`⏱️ ${errorMessage}`, "error");
-    } else if (error.message.includes("Failed to fetch")) {
-      errorMessage = `Cannot connect to Ollama server - is it running on ${getOllamaHost()}?`;
-      addLogEntry(`🔌 ${errorMessage}`, "error");
-      addLogEntry("💡 Start Ollama with: ollama serve", "info");
-    } else {
-      errorMessage = `Ollama Vision error: ${error.message}`;
-      addLogEntry(`❌ ${errorMessage}`, "error");
-    }
-
-    updateApiStatus("freeImageStatus", false, errorMessage);
-    updateCategoryStatus();
-
-    return { success: false, message: errorMessage };
+    result = { success: false, message: ollamaDiagnostic(error) };
   }
+  updateApiStatus("freeImageStatus", result.success, result.message);
+  updateCategoryStatus();
+  return result;
 }
 
 async function testGroq(prompt, apiKey) {
@@ -6357,16 +5907,6 @@ async function testIndividualAPI(type) {
 
   const provider = config.select.value;
 
-  // Secure Proxy mode — never read local keys; test via Vercel endpoints so the
-  // status/model check can turn green even when local BYOK keys are cleared.
-  if (
-    typeof _getActiveProviderMode === "function" &&
-    _getActiveProviderMode() === "proxy"
-  ) {
-    await _testIndividualApiProxyMode(type, provider, config);
-    return;
-  }
-
   const apiKey = config.input.value.trim();
 
   if (!provider || !apiKey) {
@@ -6425,100 +5965,6 @@ async function testIndividualAPI(type) {
     updateStatus(config.status, "❌");
     logMessage(`❌ ${provider}: ${error.message}`, "error");
   }
-}
-
-// �️ Secure Proxy variant of the per-provider test button — routes to the
-// Vercel proxy endpoints and never reads local key inputs.
-async function _testIndividualApiProxyMode(type, provider, config) {
-  if (!provider) {
-    updateStatus(config.status, "⚠️ Select a provider first");
-    return;
-  }
-  updateStatus(config.status, "🔍 Testing via proxy…");
-
-  // Text APIs → the selected provider's secure proxy.
-  if (type === "paidText" || type === "freeText") {
-    const res = await _runProxyTextTest();
-    updateStatus(config.status, res.success ? "✅" : "❌");
-    if (res.provider === "openai") {
-      _setOpenAITextModelVerified(res.success, res.model, res.message);
-    }
-    logMessage(
-      res.success ? `✅ ${res.message}` : `❌ ${res.message}`,
-      res.success ? "success" : "error",
-    );
-    updateCategoryStatus();
-    return;
-  }
-
-  // Image APIs — free/no-key providers stay testable; OpenAI images now run
-  // through the secure server proxy (no browser origin limits, no local key).
-  if (type === "paidImage" || type === "freeImage") {
-    if (_selectedOptionNeedsNoKey(config.select.id)) {
-      const ok = await testAndUpdateApiStatus(provider, "", config.status.id);
-      logMessage(
-        ok ? `✅ ${provider} image OK (no key)` : `❌ ${provider} image failed`,
-        ok ? "success" : "error",
-      );
-      return;
-    }
-    if (
-      provider === "openai-dalle" ||
-      provider === "openai-image" ||
-      provider === "openai"
-    ) {
-      const res = await _runProxyOpenAIImageTest();
-      updateStatus(config.status, res.success ? "✅" : "❌");
-      logMessage(
-        res.success ? `✅ ${res.message}` : `❌ ${res.message}`,
-        res.success ? "success" : "error",
-      );
-      updateCategoryStatus();
-      return;
-    }
-    updateStatus(config.status, "ℹ️");
-    logMessage(
-      `ℹ️ ${provider || "This image API"} has no Secure Proxy route yet.`,
-      "info",
-    );
-    return;
-  }
-
-  // TTS APIs → ElevenLabs / OpenAI TTS proxies; free/no-key stay local.
-  if (type === "externalTts") {
-    const ttsApi = config.select.value;
-    let res;
-    if (ttsApi === "elevenlabs") {
-      res = await _runProxyElevenLabsTest();
-    } else if (ttsApi === "openai-tts") {
-      res = await _runProxyOpenAITtsTest();
-    } else if (ttsApi && _selectedOptionNeedsNoKey(config.select.id)) {
-      const ok = await testAndUpdateApiStatus(ttsApi, "", config.status.id);
-      logMessage(
-        ok ? `✅ ${ttsApi} TTS OK (no key)` : `❌ ${ttsApi} TTS failed`,
-        ok ? "success" : "error",
-      );
-      return;
-    } else {
-      updateStatus(config.status, "ℹ️");
-      logMessage(
-        `ℹ️ ${ttsApi || "TTS"} requires a local key — skipped in Secure Proxy mode.`,
-        "info",
-      );
-      return;
-    }
-    updateStatus(config.status, res.success ? "✅" : "❌");
-    logMessage(
-      res.success ? `✅ ${res.message}` : `❌ ${res.message}`,
-      res.success ? "success" : "error",
-    );
-    updateCategoryStatus();
-    return;
-  }
-
-  // Video / other — no proxy route yet.
-  updateStatus(config.status, "ℹ️");
-  logMessage("ℹ️ This API has no Secure Proxy route yet.", "info");
 }
 
 // �🖼️ Test OpenAI Image API with selected model
@@ -7519,7 +6965,6 @@ window.ApiVault = {
       try {
         const keys = await this.unlockVault(password);
         this.applyDecryptedKeys(keys);
-        _restoreProxyTokenToSession(keys?.smrtProxyToken);
         updateVaultButtonState();
         logMessage("🔐 Vault auto-unlocked via browser", "success");
       } catch (e) {
@@ -7682,7 +7127,6 @@ window.ApiVault = {
     try {
       const keys = await this.unlockVault(password);
       this.applyDecryptedKeys(keys);
-      _restoreProxyTokenToSession(keys?.smrtProxyToken);
 
       // Save to password manager for next time
       await this.saveToPasswordManager(password);
@@ -7808,7 +7252,6 @@ window.ApiVault = {
     });
 
     const saved = await this.saveKeys(keys);
-    _restoreProxyTokenToSession(keys.smrtProxyToken);
     return saved;
   },
 
@@ -7941,7 +7384,6 @@ window.ApiVault = {
     });
 
     await this.createVault(pass1, keys);
-    _restoreProxyTokenToSession(keys.smrtProxyToken);
 
     document.getElementById("vaultSetupDialog")?.remove();
     logMessage("🔐 API Vault created! Keys are now encrypted.", "success");
@@ -7955,7 +7397,6 @@ window.ApiVault = {
   deleteVaultAndReset() {
     clearApiCredentialStorage({ includePreferences: true });
     clearApiSecretsFromForms();
-    _notifyParentProxySession({ clear: true });
     this.isUnlocked = false;
     this.masterKey = null;
 
@@ -8721,11 +8162,6 @@ function _legacyEncryptedSettings(settings, plainSettings) {
   return legacy;
 }
 
-// Restricted edition: proxy tokens in imports and Vault backups are ignored.
-function _restoreProxyTokenToSession() {
-  return false;
-}
-
 function saveSettingsToLocalStorage(skipWarning = false) {
   showContextualHelp(
     "Save Locally",
@@ -8745,7 +8181,6 @@ function saveSettingsToLocalStorage(skipWarning = false) {
 
   try {
     const settings = collectAllSettings();
-    if (!settings.proxyBaseUrl) settings.proxyBaseUrl = _defaultProxyBaseUrl();
 
     // Collect ALL plain (unencrypted) API keys for manager compatibility
     const plainSettings = {
@@ -8901,7 +8336,7 @@ function saveSettingsToLocalStorage(skipWarning = false) {
       modeByok: plainSettings.modeByok,
       modeLocalProxy: plainSettings.modeLocalProxy,
       modeProxy: plainSettings.modeProxy,
-      proxyBaseUrl: persistentSettings.proxyBaseUrl || _defaultProxyBaseUrl(),
+      proxyBaseUrl: "",
       normalized: persistentSettings.normalized,
       // Provider selections (not keys)
       paidTextApi: plainSettings.paidTextApi,
@@ -8970,20 +8405,6 @@ function saveSettingsToLocalStorage(skipWarning = false) {
       Object.keys(legacySettings),
     );
 
-    // Notify parent window (if in iframe) via widget-bridge protocol
-    if (window.parent !== window) {
-      const targetOrigin = _trustedProxySessionParentOrigin();
-      if (targetOrigin) {
-        window.parent.postMessage(
-          {
-            type: "smart-widget",
-            action: "settings-saved",
-            data: legacySettings,
-          },
-          targetOrigin,
-        );
-      }
-    }
 
     // Also save to vault if unlocked (AES-256-GCM encrypted)
     if (ApiVault.isUnlocked) {
@@ -9035,12 +8456,6 @@ function loadSavedSettings() {
         const savedVoiceName = settings.elevenlabsVoiceName || "";
         // Try to fetch full voice list (needs decrypted key from form)
         setTimeout(() => {
-          if (_getActiveProviderMode() === "proxy") {
-            _proxyFetchElevenLabsVoices(savedVoiceName).catch((e) => {
-              console.warn("Could not fetch ElevenLabs voices via proxy:", e);
-            });
-            return;
-          }
           const elKey = document.getElementById("externalTtsApiKey")?.value;
           if (elKey) {
             fetchElevenLabsVoices(elKey, savedVoiceName).catch((e) => {
@@ -9099,10 +8514,6 @@ function _persistElevenLabsVoiceCache(
 }
 
 async function fetchElevenLabsVoices(apiKey, selectId) {
-  if (_getActiveProviderMode() === "proxy") {
-    await _proxyFetchElevenLabsVoices(selectId);
-    return;
-  }
   if (!apiKey) return;
   // Decrypt if stored encrypted
   if (apiKey.startsWith("ENC:")) {
@@ -9371,7 +8782,6 @@ async function testAllConfiguredAPIs() {
  */
 const WIDGET_CHANNEL_NAME = "smdeltart-api-settings-sync";
 let widgetSyncChannel = null;
-let parentWindowRef = null;
 let isDetachedWindow = false;
 
 // Initialize sync channel
@@ -9417,41 +8827,6 @@ function broadcastSync(data) {
     }
   }
 
-  // Also try postMessage to opener window
-  if (window.opener && !window.opener.closed) {
-    try {
-      const targetOrigin = _trustedParentOrigin();
-      if (targetOrigin) {
-        window.opener.postMessage(
-          {
-            type: "smdeltart-widget-sync",
-            ...data,
-          },
-          targetOrigin,
-        );
-      }
-    } catch (e) {
-      console.log("Could not message opener:", e);
-    }
-  }
-
-  // And to parent frame if in iframe
-  if (window.parent !== window) {
-    try {
-      const targetOrigin = _trustedParentOrigin();
-      if (targetOrigin) {
-        window.parent.postMessage(
-          {
-            type: "smdeltart-widget-sync",
-            ...data,
-          },
-          targetOrigin,
-        );
-      }
-    } catch (e) {
-      console.log("Could not message parent:", e);
-    }
-  }
 }
 
 // Handle incoming sync messages
@@ -9465,14 +8840,6 @@ function handleSyncMessage(data) {
         loadSavedSettings();
         addLogEntry("🔄 Settings synced from another window", "info");
       }
-      break;
-
-    case "request-settings":
-      // Send current settings to requester
-      broadcastSync({
-        type: "settings-response",
-        settings: localStorage.getItem("smdeltartApiSettings"),
-      });
       break;
 
     case "close-detached":
@@ -9567,7 +8934,6 @@ function openDetachedWindow() {
   );
 
   if (detachedWindow) {
-    parentWindowRef = detachedWindow;
 
     // Notify via broadcast channel (convert URL to string for cloning)
     broadcastSync({ type: "detached-opened", url: widgetUrl.toString() });
@@ -9592,24 +8958,6 @@ function openDetachedWindow() {
   }
 }
 
-// Restricted edition: only the configured parent origins receive sync messages.
-function _trustedParentOrigin() {
-  try {
-    const origin = new URL(document.referrer).origin;
-    const { hostname, protocol } = new URL(origin);
-    const local =
-      (hostname === "localhost" || hostname === "127.0.0.1") &&
-      /^https?:$/.test(protocol);
-    return local ||
-      origin === window.location.origin ||
-      TRUSTED_PARENT_ORIGINS.has(origin)
-      ? origin
-      : "";
-  } catch {
-    return "";
-  }
-}
-
 // Sync settings when saved
 const originalSaveSettings = window.saveSettings;
 window.saveSettings = function (...args) {
@@ -9618,18 +8966,11 @@ window.saveSettings = function (...args) {
   // Broadcast settings update to all connected windows
   broadcastSync({
     type: "settings-updated",
-    settings: localStorage.getItem("smdeltartApiSettings"),
   });
 
   return result;
 };
 
-// Listen for messages from parent/opener
-window.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "smdeltart-widget-sync") {
-    handleSyncMessage(event.data);
-  }
-});
 
 // Apply content scale from URL parameter (for zoom-adjusted popup windows)
 function applyContentScale() {
@@ -9846,14 +9187,6 @@ function initAnimatedFavicon() {
 // 🔒 PROVIDER MODE — fixed BYOG / BYOK (restricted edition)
 // ====================================================================
 
-let _proxyHealthOk = false;
-
-function _applyProxySensitiveUi(mode) {
-  const hideKeys = mode === "proxy";
-  _setKeyInputVisibility(!hideKeys);
-  _setApiInfoLinkVisibility(!hideKeys);
-}
-
 function initProviderMode() {
   const edition = window.SMART_API_SETTINGS_EDITION;
   applyProviderModeUI(edition.providerMode);
@@ -9864,41 +9197,13 @@ function _getActiveProviderMode() {
   return window.SMART_API_SETTINGS_EDITION.providerMode;
 }
 
-function _isLoopbackApiSettingsOrigin() {
-  return (
-    /^https?:$/.test(window.location.protocol) &&
-    ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname)
-  );
-}
-
-// Restricted edition: a stored mode is ignored; the policy decides.
-function _readStoredProviderMode() {
-  return window.SMART_API_SETTINGS_EDITION.providerMode;
-}
-
-// Restricted edition: the mode is fixed, so there is nothing to persist.
-function _persistProviderMode() {}
-
 // Test the currently chosen OpenAI model directly from its section when the
-// model dropdown changes, so the section "check" turns green/red immediately
-// — without needing to open the proxy section. Works in both Secure Proxy and
-// Local BYOK modes. Debounced by the caller.
+// model dropdown changes. The caller debounces the check.
 async function _testModelChoiceDirect(kind) {
   if (isLoadingSettings) return;
-  const proxyMode = _getActiveProviderMode() === "proxy";
 
   if (kind === "text") {
     const statusId = "paidTextStatus";
-    if (proxyMode) {
-      updateStatus(document.getElementById(statusId), "🔍");
-      const res = await _runProxyTextTest();
-      updateApiStatus(statusId, res.success, res.message);
-      if (res.provider === "openai") {
-        _setOpenAITextModelVerified(res.success, res.model, res.message);
-      }
-      updateCategoryStatus();
-      return;
-    }
     const apiKey = document.getElementById("paidTextApiKey")?.value?.trim();
     if (!apiKey) return; // No key to test with in BYOK mode.
     await testOpenAITextAPI(apiKey, document.getElementById(statusId));
@@ -9908,13 +9213,6 @@ async function _testModelChoiceDirect(kind) {
 
   if (kind === "image") {
     const statusId = "paidImageStatus";
-    if (proxyMode) {
-      updateStatus(document.getElementById(statusId), "🔍");
-      const res = await _runProxyOpenAIImageTest();
-      updateApiStatus(statusId, res.success, res.message);
-      updateCategoryStatus();
-      return;
-    }
     const apiKey = document.getElementById("paidImageApiKey")?.value?.trim();
     if (!apiKey) return;
     await testOpenAIImageAPI(apiKey, document.getElementById(statusId));
@@ -9923,7 +9221,8 @@ async function _testModelChoiceDirect(kind) {
 }
 
 function applyProviderModeUI() {
-  _applyProxySensitiveUi(window.SMART_API_SETTINGS_EDITION.providerMode);
+  _setKeyInputVisibility(true);
+  _setApiInfoLinkVisibility(true);
   const statusEl = document.getElementById("providerModeStatus");
   if (statusEl) statusEl.textContent = "🔑";
 }
@@ -9958,70 +9257,6 @@ function _setApiInfoLinkVisibility(visible) {
   });
 }
 
-// After a successful proxy test, never keep the raw key visible in the local
-// (BYOK) section — replace it with a masked status chip. The stored value is
-// untouched; only the on-screen rendering changes.
-function _showLocalKeyConnected(statusText = "Connected · stored locally") {
-  const input = document.getElementById("paidTextApiKey");
-  if (!input) return;
-  input.dataset.maskedConnected = "1";
-  input.style.display = "none";
-
-  let chip = document.getElementById("localKeyConnectedStatus");
-  if (!chip) {
-    chip = document.createElement("div");
-    chip.id = "localKeyConnectedStatus";
-    chip.style.cssText =
-      "margin:6px 0;padding:6px 10px;border-radius:6px;" +
-      "background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.35);" +
-      "color:#86efac;font-size:0.8em;font-weight:600;";
-    input.parentNode.insertBefore(chip, input.nextSibling);
-  }
-  chip.textContent = `🔒 ${statusText}`;
-  chip.style.display = "";
-}
-
-// Restricted edition: no managed proxy exists, so there is no base URL or token.
-function _defaultProxyBaseUrl() {
-  return "";
-}
-
-function _proxyBaseUrl() {
-  return "";
-}
-function _proxyToken() {
-  return "";
-}
-
-const TRUSTED_PARENT_ORIGINS = new Set(["https://topic.earth","https://www.topic.earth","https://topic-earth.vercel.app"]);
-
-function _trustedProxySessionParentOrigin() {
-  try {
-    const referrer = new URL(document.referrer);
-    const isLocal =
-      (referrer.hostname === "localhost" ||
-        referrer.hostname === "127.0.0.1") &&
-      (referrer.protocol === "http:" || referrer.protocol === "https:");
-    if (
-      referrer.origin === window.location.origin ||
-      TRUSTED_PARENT_ORIGINS.has(referrer.origin) ||
-      isLocal
-    ) {
-      return referrer.origin;
-    }
-  } catch (_) {}
-  return "";
-}
-
-// Restricted edition: proxy-session messages are neither built nor sent.
-function _collectProxySessionSettings() {
-  return {};
-}
-
-function _notifyParentProxySession() {
-  return false;
-}
-
 function _purgePlaintextProxyToken() {
   ["smdeltartApiSettings", "cadAiApiSettings", "smartApiSettings"].forEach(
     (key) => {
@@ -10039,21 +9274,6 @@ function _purgePlaintextProxyToken() {
   );
 }
 _purgePlaintextProxyToken();
-
-function _managedServiceBlocked() {
-  return new window.SMART_API_SETTINGS_EDITION.RestrictedEditionError(
-    "Managed professional services are not available in this edition. Use your own provider key or a local model.",
-  );
-}
-function _proxyHeaders() {
-  throw _managedServiceBlocked();
-}
-function _proxyUrl() {
-  throw _managedServiceBlocked();
-}
-// The model-list helper is loaded as a separate classic script.
-window._proxyUrl = _proxyUrl;
-window._proxyHeaders = _proxyHeaders;
 
 function _isGpt5StyleModel(model) {
   return /^gpt-5(\b|[\s.-])/i.test(String(model || "").trim());
@@ -10114,40 +9334,8 @@ function _shouldRetryWithMaxCompletionTokens(response, data) {
   return msg.includes("max_tokens") && msg.includes("max_completion_tokens");
 }
 
-async function _proxyCheckHealth() {
-  const el = document.getElementById("proxyHealthStatus");
-  if (el) el.textContent = "⏳ Checking…";
-  try {
-    const r = await fetch(_proxyUrl("/api/ai-health"), {
-      headers: _proxyHeaders(),
-    });
-    if (!r.ok) {
-      _proxyHealthOk = false;
-      _applyProxySensitiveUi(_getActiveProviderMode());
-      if (el) el.textContent = `❌ HTTP ${r.status}`;
-      return;
-    }
-    const d = await r.json();
-    const services = d?.services || d || {};
-    _proxyHealthOk = Boolean(
-      services.openai || services.moonshot || services.elevenlabs,
-    );
-    _applyProxySensitiveUi(_getActiveProviderMode());
-    const parts = [
-      services.openai ? "✅ OpenAI" : "⚠️ OpenAI (not set)",
-      services.moonshot ? "✅ Moonshot Kimi" : "⚠️ Moonshot Kimi (not set)",
-      services.elevenlabs ? "✅ ElevenLabs" : "⚠️ ElevenLabs (not set)",
-    ];
-    if (el) el.textContent = parts.join(" · ");
-  } catch (err) {
-    _proxyHealthOk = false;
-    _applyProxySensitiveUi(_getActiveProviderMode());
-    if (el) el.textContent = `❌ ${err.message}`;
-  }
-}
-
 // Mark the chosen OpenAI text model as verified (green) or failed (red) on the
-// model status line — works for both Secure Proxy and Local BYOK tests.
+// model status line after a personal provider test.
 function _setOpenAITextModelVerified(ok, model, note = "") {
   const el = document.getElementById("openaiTextModelStatus");
   if (!el) return;
@@ -10167,536 +9355,6 @@ function _setOpenAITextModelVerified(ok, model, note = "") {
 }
 window._setOpenAITextModelVerified = _setOpenAITextModelVerified;
 
-// ── Reusable proxy test cores (return structured results) ─────────────────
-async function _runProxyOpenAITest() {
-  const endpoint = _proxyUrl("/api/openai-chat");
-  const model =
-    document.getElementById("openaiTextModel")?.value ||
-    document.getElementById("openaiTextModel")?.options?.[0]?.value ||
-    "gpt-5.5";
-  try {
-    let r = await fetch(endpoint, {
-      method: "POST",
-      headers: _proxyHeaders(),
-      body: JSON.stringify(
-        _buildOpenAIChatPayload(
-          model,
-          [{ role: "user", content: "Reply with exactly: OK" }],
-          5,
-        ),
-      ),
-    });
-    let d = await r.json().catch(() => ({}));
-
-    if (!r.ok && _shouldRetryWithMaxCompletionTokens(r, d)) {
-      r = await fetch(endpoint, {
-        method: "POST",
-        headers: _proxyHeaders(),
-        body: JSON.stringify(
-          _buildOpenAIChatPayload(
-            model,
-            [{ role: "user", content: "Reply with exactly: OK" }],
-            5,
-            { forceMaxCompletionTokens: true },
-          ),
-        ),
-      });
-      d = await r.json().catch(() => ({}));
-    }
-
-    if (r.ok) {
-      const content = d.choices?.[0]?.message?.content?.trim() || "OK";
-      return {
-        success: true,
-        provider: "openai",
-        message: `OpenAI proxy OK — "${content}"`,
-        status: r.status,
-        model,
-      };
-    }
-    const msg = _extractApiErrorMessage(d, "Unknown error");
-    return {
-      success: false,
-      provider: "openai",
-      message: `OpenAI proxy failed | HTTP ${r.status} | endpoint: ${endpoint} | model: ${model} | error: ${msg}`,
-      status: r.status,
-      model,
-    };
-  } catch (err) {
-    return {
-      success: false,
-      provider: "openai",
-      message: `OpenAI proxy error: ${err.message}`,
-      status: 0,
-      model,
-    };
-  }
-}
-async function _runProxyMoonshotTest() {
-  const endpoint = _proxyUrl("/api/moonshot-chat");
-  const model =
-    document.getElementById("kimiTextModel")?.value || "kimi-k3.1-pro";
-  const reasoningEffort =
-    document.getElementById("kimiReasoningEffort")?.value || "low";
-  try {
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: _proxyHeaders(),
-      body: JSON.stringify({
-        model,
-        messages: [{ role: "user", content: "Reply with exactly: OK" }],
-        max_completion_tokens: 32,
-        reasoning_effort: reasoningEffort,
-      }),
-    });
-    const data = await response.json().catch(() => ({}));
-    if (response.ok) {
-      const content = data.choices?.[0]?.message?.content?.trim() || "OK";
-      return {
-        success: true,
-        provider: "kimi",
-        message: `Moonshot Kimi proxy OK — "${content}"`,
-        status: response.status,
-        model,
-      };
-    }
-    return {
-      success: false,
-      provider: "kimi",
-      message: `Moonshot Kimi proxy failed | HTTP ${response.status} | model: ${model} | error: ${_extractApiErrorMessage(data, "Unknown error")}`,
-      status: response.status,
-      model,
-    };
-  } catch (error) {
-    return {
-      success: false,
-      provider: "kimi",
-      message: `Moonshot Kimi proxy error: ${error.message}`,
-      status: 0,
-      model,
-    };
-  }
-}
-
-async function _runProxyTextTest() {
-  return document.getElementById("paidTextApi")?.value === "kimi"
-    ? _runProxyMoonshotTest()
-    : _runProxyOpenAITest();
-}
-
-async function _runProxyElevenLabsTest() {
-  const endpoint = _proxyUrl("/api/elevenlabs-tts");
-  try {
-    const r = await fetch(endpoint, {
-      method: "POST",
-      headers: _proxyHeaders(),
-      body: JSON.stringify({
-        text: "Test",
-        voiceAlias: "server-default",
-        model_id:
-          document.getElementById("elevenlabsTtsModelId")?.value ||
-          "eleven_v3",
-      }),
-    });
-    if (!r.ok) {
-      const e = await r.json().catch(() => ({ error: r.status }));
-      return {
-        success: false,
-        provider: "elevenlabs",
-        message: `ElevenLabs proxy: ${_extractApiErrorMessage(e, r.status)}`,
-        status: r.status,
-      };
-    }
-    return {
-      success: true,
-      provider: "elevenlabs",
-      message: "ElevenLabs proxy OK — audio/mpeg received",
-      status: r.status,
-    };
-  } catch (err) {
-    return {
-      success: false,
-      provider: "elevenlabs",
-      message: `ElevenLabs proxy error: ${err.message}`,
-      status: 0,
-    };
-  }
-}
-
-async function _runProxyOpenAITtsTest() {
-  const endpoint = _proxyUrl("/api/openai-tts");
-  const model =
-    document.getElementById("openaiTtsModel")?.value || "gpt-4o-mini-tts";
-  const voice = document.getElementById("openaiTtsVoice")?.value || "alloy";
-  try {
-    const r = await fetch(endpoint, {
-      method: "POST",
-      headers: _proxyHeaders(),
-      body: JSON.stringify({ text: "Test", model, voice }),
-    });
-    if (!r.ok) {
-      const e = await r.json().catch(() => ({ error: r.status }));
-      return {
-        success: false,
-        provider: "openai-tts",
-        message: `OpenAI TTS proxy: ${_extractApiErrorMessage(e, r.status)}`,
-        status: r.status,
-      };
-    }
-    return {
-      success: true,
-      provider: "openai-tts",
-      message: "OpenAI TTS proxy OK — audio received",
-      status: r.status,
-    };
-  } catch (err) {
-    return {
-      success: false,
-      provider: "openai-tts",
-      message: `OpenAI TTS proxy error: ${err.message}`,
-      status: 0,
-    };
-  }
-}
-
-// Image generation via the secure server proxy (no browser origin limits, no
-// local key). Returns a structured result like the other proxy cores.
-async function _runProxyOpenAIImageTest() {
-  const endpoint = _proxyUrl("/api/openai-image");
-  const model =
-    document.getElementById("openaiImageModel")?.value || "gpt-image-2";
-  try {
-    const r = await fetch(endpoint, {
-      method: "POST",
-      headers: _proxyHeaders(),
-      body: JSON.stringify({
-        prompt: "A simple blue circle on a white background, minimalist",
-        model,
-        n: 1,
-        size: model === "dall-e-2" ? "256x256" : "1024x1024",
-        ...(model.startsWith("gpt-image")
-          ? {
-              quality: "low",
-              background: "opaque",
-              output_format: "png",
-            }
-          : {}),
-      }),
-    });
-    const d = await r.json().catch(() => ({}));
-    if (r.ok && Array.isArray(d.data) && d.data.length) {
-      return {
-        success: true,
-        provider: "openai-image",
-        message: `OpenAI Image proxy OK — ${model} generated 1 image`,
-        status: r.status,
-        model,
-      };
-    }
-    const msg = _extractApiErrorMessage(d, `HTTP ${r.status}`);
-    return {
-      success: false,
-      provider: "openai-image",
-      message: `OpenAI Image proxy failed | HTTP ${r.status} | model: ${model} | error: ${msg}`,
-      status: r.status,
-      model,
-    };
-  } catch (err) {
-    return {
-      success: false,
-      provider: "openai-image",
-      message: `OpenAI Image proxy error: ${err.message}`,
-      status: 0,
-      model,
-    };
-  }
-}
-
-// True when the currently selected <option> needs no API key (free / no-key).
-function _selectedOptionNeedsNoKey(selectId) {
-  const sel = document.getElementById(selectId);
-  const opt = sel?.selectedOptions?.[0];
-  if (!opt) return false;
-  const fmt = opt.getAttribute("data-key-format");
-  const isFree = opt.getAttribute("data-free") === "true";
-  return isFree || fmt === "" || fmt === null;
-}
-
-// Secure Proxy "Test APIs" flow — never reads or validates local key inputs.
-async function _testAllApisProxyMode() {
-  addLogEntry(
-    "🛡️ Secure Proxy mode — testing via Vercel endpoints (local keys skipped)...",
-    "info",
-  );
-  let successCount = 0;
-  let totalTests = 0;
-  const setIcon = (id, ok) => {
-    const e = document.getElementById(id);
-    if (e) e.textContent = ok ? "✅" : "❌";
-  };
-
-  // [1/4] Text → selected OpenAI or Moonshot Kimi proxy.
-  addLogEntry("[1/4] 📝 Text API via selected secure proxy...", "info");
-  {
-    totalTests++;
-    const res = await _runProxyTextTest();
-    if (res.provider === "openai") {
-      _setOpenAITextModelVerified(res.success, res.model, res.message);
-    }
-    if (res.success) {
-      successCount++;
-      addLogEntry(`✅ ${res.message}`, "success");
-      setIcon("paidTextStatus", true);
-      setIcon("textApiStatus", true);
-    } else {
-      addLogEntry(`❌ ${res.message}`, "error");
-      setIcon("paidTextStatus", false);
-    }
-  }
-
-  // [2/4] Image — no proxy image route; free/no-key providers still testable.
-  const imageProvider = document.querySelector(
-    'input[name="imageApiProvider"]:checked',
-  )?.value;
-  addLogEntry(
-    `[2/4] 🎨 Image API via proxy (Provider: ${imageProvider})...`,
-    "info",
-  );
-  if (imageProvider === "free" && _selectedOptionNeedsNoKey("freeImageApi")) {
-    const freeImageApi = document.getElementById("freeImageApi")?.value;
-    if (freeImageApi) {
-      totalTests++;
-      try {
-        const ok = await testAndUpdateApiStatus(
-          freeImageApi,
-          "",
-          "freeImageStatus",
-        );
-        if (ok) {
-          successCount++;
-          addLogEntry(`✅ ${freeImageApi} image OK (local, no key)`, "success");
-        } else {
-          addLogEntry(`❌ ${freeImageApi} image failed`, "error");
-        }
-      } catch (e) {
-        addLogEntry(`❌ Image error: ${e.message}`, "error");
-      }
-    } else {
-      addLogEntry("⚠️ No free image API selected", "warning");
-    }
-  } else if (imageProvider === "paid") {
-    const paidImageApi = document.getElementById("paidImageApi")?.value;
-    if (
-      paidImageApi === "openai-dalle" ||
-      paidImageApi === "openai-image" ||
-      paidImageApi === "openai"
-    ) {
-      totalTests++;
-      const res = await _runProxyOpenAIImageTest();
-      if (res.success) {
-        successCount++;
-        addLogEntry(`✅ ${res.message}`, "success");
-        setIcon("paidImageStatus", true);
-        setIcon("imageApiStatus", true);
-      } else {
-        addLogEntry(`❌ ${res.message}`, "error");
-        setIcon("paidImageStatus", false);
-      }
-    } else if (paidImageApi) {
-      addLogEntry(
-        `ℹ️ ${paidImageApi} image has no Secure Proxy route — skipped.`,
-        "info",
-      );
-    } else {
-      addLogEntry("⚠️ No paid image API selected", "warning");
-    }
-  } else {
-    addLogEntry(
-      "ℹ️ No proxy-testable image provider selected (key not evaluated).",
-      "info",
-    );
-  }
-
-  // [3/4] TTS → ElevenLabs / OpenAI TTS proxies; free/no-key stay local.
-  const ttsProvider = document.querySelector(
-    'input[name="ttsApiProvider"]:checked',
-  )?.value;
-  addLogEntry(
-    `[3/4] 🗣️ TTS API via proxy (Provider: ${ttsProvider})...`,
-    "info",
-  );
-  if (ttsProvider === "external") {
-    const ttsApi = document.getElementById("externalTtsApi")?.value;
-    if (ttsApi === "elevenlabs") {
-      totalTests++;
-      const res = await _runProxyElevenLabsTest();
-      if (res.success) {
-        successCount++;
-        addLogEntry(`✅ ${res.message}`, "success");
-        setIcon("externalTtsStatus", true);
-      } else {
-        addLogEntry(`❌ ${res.message}`, "error");
-        setIcon("externalTtsStatus", false);
-      }
-    } else if (ttsApi === "openai-tts") {
-      totalTests++;
-      const res = await _runProxyOpenAITtsTest();
-      if (res.success) {
-        successCount++;
-        addLogEntry(`✅ ${res.message}`, "success");
-        setIcon("externalTtsStatus", true);
-      } else {
-        addLogEntry(`❌ ${res.message}`, "error");
-        setIcon("externalTtsStatus", false);
-      }
-    } else if (ttsApi && _selectedOptionNeedsNoKey("externalTtsApi")) {
-      totalTests++;
-      try {
-        const ok = await testAndUpdateApiStatus(
-          ttsApi,
-          "",
-          "externalTtsStatus",
-        );
-        if (ok) {
-          successCount++;
-          addLogEntry(`✅ ${ttsApi} TTS OK (local, no key)`, "success");
-        } else {
-          addLogEntry(`❌ ${ttsApi} TTS failed`, "error");
-        }
-      } catch (e) {
-        addLogEntry(`❌ TTS error: ${e.message}`, "error");
-      }
-    } else if (ttsApi) {
-      addLogEntry(
-        `ℹ️ ${ttsApi} requires a local key — skipped in Secure Proxy mode.`,
-        "info",
-      );
-    } else {
-      addLogEntry("⚠️ No external TTS API selected", "warning");
-    }
-  } else if (ttsProvider === "browser") {
-    addLogEntry("ℹ️ Using Browser TTS (always available)", "info");
-  } else {
-    addLogEntry("⚠️ No TTS provider selected", "warning");
-  }
-
-  // [4/4] Summary — count only proxy-backed results.
-  addLogEntry("[4/4] 📊 Generating proxy test summary...", "info");
-  addLogEntry("─".repeat(50), "info");
-  if (totalTests === 0) {
-    addLogEntry("ℹ️ No proxy-backed APIs configured to test", "info");
-  } else {
-    addLogEntry(
-      `🎯 Proxy APIs tested: ${successCount}/${totalTests} working`,
-      successCount === totalTests ? "success" : "warning",
-    );
-    if (successCount === totalTests) {
-      addLogEntry("🎉 Secure proxy services responded correctly!", "success");
-    } else if (successCount > 0) {
-      addLogEntry(
-        "⚠️ Some proxy services failed — check the proxy configuration.",
-        "warning",
-      );
-    } else {
-      addLogEntry(
-        "❌ All proxy tests failed — check the Vercel proxy.",
-        "error",
-      );
-    }
-  }
-}
-
-async function _proxyTestOpenAI() {
-  const el = document.getElementById("proxyTestResult");
-  if (el) el.textContent = "⏳ Testing OpenAI proxy…";
-  console.log("POST", _proxyUrl("/api/openai-chat"));
-  const res = await _runProxyOpenAITest();
-  if (el)
-    el.textContent = res.success ? `✅ ${res.message}` : `❌ ${res.message}`;
-  _setOpenAITextModelVerified(res.success, res.model, res.message);
-  if (res.success) _showLocalKeyConnected();
-  return res;
-}
-
-async function _proxyTestMoonshot() {
-  const el = document.getElementById("proxyTestResult");
-  if (el) el.textContent = "⏳ Testing Moonshot Kimi proxy…";
-  const res = await _runProxyMoonshotTest();
-  if (el)
-    el.textContent = res.success ? `✅ ${res.message}` : `❌ ${res.message}`;
-  return res;
-}
-
-async function _proxyTestElevenLabs() {
-  const el = document.getElementById("proxyTestResult");
-  if (el) el.textContent = "⏳ Testing ElevenLabs proxy…";
-  const res = await _runProxyElevenLabsTest();
-  if (el)
-    el.textContent = res.success ? `✅ ${res.message}` : `❌ ${res.message}`;
-  return res;
-}
-
-async function _proxyFetchElevenLabsVoices(selectId) {
-  const sel = document.getElementById("elevenlabsVoice");
-  if (!sel) return;
-
-  const response = await fetch(_proxyUrl("/api/elevenlabs-tts"), {
-    method: "GET",
-    headers: _proxyHeaders(),
-  });
-
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    throw new Error(
-      data?.error ||
-        data?.detail ||
-        `ElevenLabs voice list HTTP ${response.status}`,
-    );
-  }
-
-  const voices = Array.isArray(data?.voices) ? data.voices : [];
-  if (!voices.length) return;
-
-  sel.innerHTML = "";
-  voices.forEach((v) => {
-    const opt = document.createElement("option");
-    opt.value = v.alias || "server-default";
-    opt.dataset.voiceName = v.label || "Server default";
-    opt.textContent = v.label || "Server default";
-    sel.appendChild(opt);
-  });
-  sel.value = data.defaultVoiceAlias || voices[0]?.alias || "server-default";
-  const selectedOption = sel.selectedOptions?.[0];
-  _persistElevenLabsVoiceCache(
-    [],
-    "",
-    selectedOption?.dataset?.voiceName || selectedOption?.textContent || "",
-  );
-}
-
-async function _proxyTestAiHealth() {
-  const el = document.getElementById("proxyTestResult");
-  if (el) el.textContent = "⏳ Checking AI health…";
-  try {
-    const r = await fetch(_proxyUrl("/api/ai-health"), {
-      headers: _proxyHeaders(),
-    });
-    if (!r.ok) {
-      if (el) el.textContent = `❌ Health HTTP ${r.status}`;
-      return;
-    }
-    const d = await r.json();
-    const services = d?.services || d || {};
-    if (el)
-      el.textContent = [
-        `OpenAI: ${services.openai ? "✅ configured" : "⚠️ not set"}`,
-        `ElevenLabs: ${services.elevenlabs ? "✅ configured" : "⚠️ not set"}`,
-        `Cloudinary: ${services.cloudinary ? "✅ configured" : "⚠️ not set"}`,
-      ].join(" · ");
-  } catch (err) {
-    if (el) el.textContent = `❌ Health error: ${err.message}`;
-  }
-}
 
 window.addEventListener("message", (event) => {
   const message = event.data || {};
@@ -10705,12 +9363,7 @@ window.addEventListener("message", (event) => {
     message.action !== "api-settings-privacy-reset-request" ||
     Number(message.data?.version || 0) !== API_PRIVACY_RESET_VERSION
   ) return;
-  let trusted = event.origin === location.origin || TRUSTED_PARENT_ORIGINS.has(event.origin);
-  try {
-    const url = new URL(event.origin);
-    trusted ||= ["localhost", "127.0.0.1"].includes(url.hostname) && /^https?:$/.test(url.protocol);
-  } catch (_) {}
-  if (!trusted) return;
+  if (!isSettingsHostMessage(event)) return;
   const clearedStores = _migratePrivateVoiceStorage();
   _elevenLabsVoiceIdsByRef.clear();
   const select = document.getElementById("elevenlabsVoice");
@@ -10740,15 +9393,22 @@ window.addEventListener("beforeunload", () => {
 });
 
 
-// A cross-origin consumer must explicitly request the current widget snapshot.
-// Origin + actual parent/opener source are both required; provider keys are excluded.
+// The restricted widget accepts requests only from its same-origin host.
+function isSettingsHostMessage(event) {
+  const host = window.parent !== window ? window.parent : window.opener;
+  return Boolean(host && event.source === host && event.origin === location.origin);
+}
+
 window.addEventListener("message", (event) => {
-  const message=event.data || {};
-  if (message.type !== "smart-widget" || message.action !== "request-settings") return;
-  const target=window.parent !== window ? window.parent : window.opener;
-  if (!target || event.source !== target || event.origin !== _trustedProxySessionParentOrigin()) return;
-  const settings=_attachNormalizedSettingsContract(_sanitizePrivateVoiceData(collectAllApiSettings()),false);
-  for (const key of Object.keys(settings)) if (/ApiKey$/i.test(key) || key === 'smrtProxyToken') delete settings[key];
-  event.source.postMessage({type:"smart-widget",action:"settings-response",requestId:message.data?.requestId || "",data:settings},event.origin);
-  _notifyParentProxySession();
+  const message = event.data;
+  if (!isSettingsHostMessage(event) || message?.type !== "smart-widget" ||
+      message.action !== "request-settings" ||
+      typeof message.data?.requestId !== "string" || !message.data.requestId) return;
+
+  event.source.postMessage({
+    type: "smart-widget",
+    action: "settings-response",
+    requestId: message.data.requestId,
+    data: { providerMode: window.SMART_API_SETTINGS_EDITION.providerMode },
+  }, event.origin);
 });

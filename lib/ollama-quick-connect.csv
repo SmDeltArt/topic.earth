@@ -1,0 +1,61 @@
+key,en,fr,nl,de
+ollama.title,Ollama · Quick Connect,Ollama · Connexion rapide,Ollama · Snel verbinden,Ollama · Schnellverbindung
+ollama.settings,API Settings,Paramètres API,API-instellingen,API-Einstellungen
+ollama.check,Check,Vérifier,Controleren,Prüfen
+ollama.host,Local server,Serveur local,Lokale server,Lokaler Server
+ollama.models,Installed local models,Modèles locaux installés,Geïnstalleerde lokale modellen,Installierte lokale Modelle
+ollama.refresh,Check Ollama,Vérifier Ollama,Ollama controleren,Ollama prüfen
+ollama.test,Test AI,Tester l’IA,AI testen,KI testen
+ollama.connect,Connect,Connecter,Verbinden,Verbinden
+ollama.repair,Install / Repair,Installer / Réparer,Installeren / Herstellen,Installieren / Reparieren
+ollama.download,Official Ollama download,Téléchargement officiel d’Ollama,Officiële Ollama-download,Offizieller Ollama-Download
+ollama.windows,Windows: install Ollama and open it from Start or the system tray.,"Windows : installez Ollama, puis ouvrez-le depuis Démarrer ou la zone de notification.",Windows: installeer Ollama en open het via Start of het systeemvak.,Windows: Ollama installieren und über das Startmenü oder den Infobereich öffnen.
+ollama.mac,macOS: install Ollama in Applications and open it.,"macOS : installez Ollama dans Applications, puis ouvrez-le.",macOS: installeer Ollama in Programma’s en open het.,macOS: Ollama unter Programme installieren und öffnen.
+ollama.linux,Linux: follow the official installation steps.,Linux : suivez les étapes d’installation officielles.,Linux: volg de officiële installatiestappen.,Linux: Der offiziellen Installationsanleitung folgen.
+ollama.recommendCoder,4.7 GB download. Recommended for Topic Story HTML and coding.,"Téléchargement de 4,7 Go. Recommandé pour le HTML des Topic Stories et le code.","Download van 4,7 GB. Aanbevolen voor HTML van Topic Stories en programmeren.","4,7 GB Download. Empfohlen für Topic-Story-HTML und Programmierung."
+ollama.recommendSmall,1.9 GB download. A smaller option for short drafts and summaries.,"Téléchargement de 1,9 Go. Une option plus légère pour les brouillons courts et les résumés.","Download van 1,9 GB. Een kleiner model voor korte conceptteksten en samenvattingen.","1,9 GB Download. Eine kleinere Option für kurze Entwürfe und Zusammenfassungen."
+ollama.origin,"Add this exact site origin to the existing comma-separated OLLAMA_ORIGINS value, then restart Ollama. Keep the loopback binding.","Ajoutez cette origine exacte à la liste existante d’OLLAMA_ORIGINS, séparée par des virgules, puis redémarrez Ollama. Gardez l’écoute sur la boucle locale.","Voeg deze exacte site-oorsprong toe aan de bestaande lijst in OLLAMA_ORIGINS, gescheiden door komma’s, en herstart Ollama. Behoud de loopbackbinding.","Diese genaue Website-Origin zum vorhandenen, kommagetrennten Wert von OLLAMA_ORIGINS hinzufügen und Ollama neu starten. Die Loopback-Bindung beibehalten."
+ollama.corsDocs,Ollama origin instructions,Instructions Ollama sur les origines,Ollama-instructies voor origins,Ollama-Anleitung zu Origins
+ollama.permissions,"Use Check Ollama and allow local or loopback network access if the browser asks. If you previously denied it, change this site's permission in the browser's site settings.","Cliquez sur Vérifier Ollama et autorisez l’accès au réseau local ou à la boucle locale si le navigateur le demande. Après un refus, modifiez l’autorisation dans les paramètres du site.",Kies Ollama controleren en sta lokale netwerk- of loopbacktoegang toe als de browser daarom vraagt. Wijzig bij een eerdere weigering de toestemming in de site-instellingen.,"Ollama prüfen wählen und den Zugriff auf das lokale Netzwerk oder Loopback erlauben, wenn der Browser fragt. Nach einer Ablehnung die Berechtigung in den Website-Einstellungen ändern."
+ollama.retry,Retry connection,Réessayer la connexion,Opnieuw verbinden,Erneut versuchen
+ollama.connected,Connected,Connexion,Verbinding,Verbindung
+ollama.change,Change model,Changer de modèle,Model wijzigen,Modell wechseln
+ollama.disconnect,Disconnect,Déconnecter,Verbinding verbreken,Trennen
+ollama.select,Choose an installed model,Choisir un modèle installé,Kies een geïnstalleerd model,Installiertes Modell wählen
+ollama.checking,Checking the local Ollama server…,Vérification du serveur Ollama local…,Lokale Ollama-server controleren…,Lokaler Ollama-Server wird geprüft…
+ollama.checkHost,Check this address to refresh installed models.,Vérifiez cette adresse pour actualiser les modèles installés.,Controleer dit adres om de modellen te vernieuwen.,"Diese Adresse prüfen, um die Modellliste zu aktualisieren."
+ollama.reachable,Ollama {version} reachable · {count} local model(s).,Ollama {version} accessible · {count} modèle(s) local(aux).,Ollama {version} bereikbaar · {count} lokaal(e) model(len).,Ollama {version} erreichbar · {count} lokale(s) Modell(e).
+ollama.noModels,Ollama {version} is reachable. No installed local models were found.,Ollama {version} est accessible. Aucun modèle local installé n’a été trouvé.,Ollama {version} is bereikbaar. Geen lokale modellen gevonden.,Ollama {version} ist erreichbar. Keine installierten lokalen Modelle gefunden.
+ollama.missing,Ollama is reachable. The saved model {model} is missing. Install it or choose another model.,Ollama est accessible. Le modèle enregistré {model} est absent. Installez-le ou choisissez-en un autre.,Ollama is bereikbaar. Het opgeslagen model {model} ontbreekt. Installeer het of kies een ander model.,Ollama ist erreichbar. Das gespeicherte Modell {model} fehlt. Installieren Sie es oder wählen Sie ein anderes Modell.
+ollama.saved,Previously selected: {model},Sélection précédente : {model},Eerder geselecteerd: {model},Zuletzt gewählt: {model}
+ollama.using,Connected · {model},Connecté · {model},Verbonden · {model},Verbunden · {model}
+ollama.unverified,Saved · {model} · connection unverified,Enregistré · {model} · connexion non vérifiée,Opgeslagen · {model} · verbinding niet geverifieerd,Gespeichert · {model} · Verbindung ungeprüft
+ollama.noConnection,Choose a model to connect it to topic.earth.,Choisissez un modèle pour le connecter à topic.earth.,Kies een model om het met topic.earth te verbinden.,"Ein Modell auswählen, um es mit topic.earth zu verbinden."
+ollama.disconnected,Ollama is disconnected.,Ollama est déconnecté.,De verbinding met Ollama is verbroken.,Ollama ist getrennt.
+ollama.testing,Testing {model}…,Test de {model}…,{model} testen…,{model} wird getestet…
+ollama.tested,{model} generated a reply.,{model} a généré une réponse.,{model} heeft een antwoord gegenereerd.,{model} hat eine Antwort erzeugt.
+ollama.testResult,Test reply in {elapsed}: {reply},Réponse du test en {elapsed} : {reply},Testantwoord in {elapsed}: {reply},Testantwort nach {elapsed}: {reply}
+ollama.webSearch,Web search · Perplexity,Recherche web · Perplexity,Zoeken op het web · Perplexity,Websuche · Perplexity
+ollama.webSearchHelp,For live sources select Perplexity as your text provider in API Settings and save your personal API key. Disconnect Ollama above to switch to the saved provider.,"Pour rechercher des sources en ligne, choisissez Perplexity comme fournisseur de texte dans les paramètres API et enregistrez votre clé API personnelle. Déconnectez Ollama ci-dessus pour utiliser le fournisseur enregistré.","Kies voor actuele bronnen Perplexity als tekstprovider in API-instellingen en sla je persoonlijke API-sleutel op. Verbreek hierboven de verbinding met Ollama om de opgeslagen provider te gebruiken.","Für aktuelle Quellen Perplexity in den API-Einstellungen als Textanbieter wählen und den persönlichen API-Schlüssel speichern. Ollama oben trennen, um den gespeicherten Anbieter zu verwenden."
+ollama.error.host,"Enter a loopback address, such as http://127.0.0.1:11434 or http://localhost:11434.","Saisissez une adresse de boucle locale, par exemple http://127.0.0.1:11434 ou http://localhost:11434.","Voer een loopbackadres in, zoals http://127.0.0.1:11434 of http://localhost:11434.","Eine Loopback-Adresse eingeben, etwa http://127.0.0.1:11434 oder http://localhost:11434."
+ollama.error.permission,Browser permission for local access is denied. Review this site's permissions and retry.,Le navigateur refuse l’accès local. Vérifiez les autorisations de ce site et réessayez.,De browser weigert lokale toegang. Controleer de site-instellingen en probeer opnieuw.,Der Browser verweigert den lokalen Zugriff. Website-Berechtigungen prüfen und erneut versuchen.
+ollama.error.timeout,"No reply before the timeout. Check the server address and browser permissions, then retry.","Aucune réponse dans le délai. Vérifiez l’adresse et les autorisations du navigateur, puis réessayez.",Geen antwoord binnen de tijd. Controleer het serveradres en de browserrechten en probeer opnieuw.,Keine Antwort innerhalb des Zeitlimits. Serveradresse und Browserberechtigungen prüfen und erneut versuchen.
+ollama.error.network,"The browser could not complete the request. Check the running server, exact allowed origin, and local-network permission.","Le navigateur n’a pas pu terminer la requête. Vérifiez le serveur, l’origine autorisée exacte et l’accès au réseau local.","De browser kon het verzoek niet voltooien. Controleer de server, de exacte toegestane oorsprong en de lokale netwerktoestemming.","Der Browser konnte die Anfrage nicht abschließen. Server, genaue zulässige Origin und lokale Netzwerkberechtigung prüfen."
+ollama.error.http,The server returned HTTP {status}. Check the address and allowed origin.,Le serveur a répondu HTTP {status}. Vérifiez l’adresse et l’origine autorisée.,De server gaf HTTP {status}. Controleer het adres en de toegestane oorsprong.,Der Server meldet HTTP {status}. Adresse und zulässige Origin prüfen.
+ollama.error.response,The server replied with an unexpected response. Check whether this address serves Ollama.,Le serveur a renvoyé une réponse inattendue. Vérifiez que cette adresse correspond à Ollama.,De server gaf een onverwacht antwoord. Controleer of Ollama op dit adres draait.,"Der Server antwortete unerwartet. Prüfen, ob unter dieser Adresse Ollama läuft."
+ollama.error.missingModel,The selected model is unavailable. Refresh the installed models.,Le modèle sélectionné n’est pas disponible. Actualisez la liste des modèles.,Het gekozen model is niet beschikbaar. Vernieuw de modellenlijst.,Das gewählte Modell ist nicht verfügbar. Modellliste aktualisieren.
+ollama.error.emptyResponse,The model replied without text. Try the test again or choose another model.,Le modèle a répondu sans texte. Réessayez ou choisissez un autre modèle.,Het model antwoordde zonder tekst. Test opnieuw of kies een ander model.,Das Modell antwortete ohne Text. Erneut testen oder ein anderes Modell wählen.
+ollama.error.storage,The browser could not save the connection.,Le navigateur n’a pas pu enregistrer la connexion.,De browser kon de verbinding niet opslaan.,Der Browser konnte die Verbindung nicht speichern.
+ollama.refreshModels,Refresh models,Actualiser les modèles,Modellen vernieuwen,Modelle aktualisieren
+ollama.details.title,Connection details,Détails de la connexion,Verbindingsdetails,Verbindungsdetails
+ollama.details.request,Request,Requête,Verzoek,Anfrage
+ollama.details.response,Server response,Réponse du serveur,Serverantwoord,Serverantwort
+ollama.details.responseUnavailable,The browser did not expose an HTTP status.,Le navigateur n’a pas rendu le statut HTTP accessible.,De browser geeft geen HTTP-status door.,Der Browser stellt keinen HTTP-Status bereit.
+ollama.details.browser,Browser error,Erreur du navigateur,Browserfout,Browserfehler
+ollama.details.timeout,Timeout limit,Délai maximal,Time-outlimiet,Zeitlimit
+ollama.details.seconds,{count} seconds,{count} secondes,{count} seconden,{count} Sekunden
+ollama.details.permission,Local network permission,Autorisation du réseau local,Toegang tot het lokale netwerk,Berechtigung für das lokale Netzwerk
+ollama.details.denied,Denied,Refusée,Geweigerd,Verweigert
+ollama.details.prompt,Permission not yet granted,Autorisation pas encore accordée,Nog geen toestemming gegeven,Berechtigung noch nicht erteilt
+ollama.details.granted,Granted,Accordée,Toegestaan,Erteilt
+ollama.details.origin,Site origin,Origine du site,Site-oorsprong,Website-Origin

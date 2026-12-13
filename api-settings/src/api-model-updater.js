@@ -1,3 +1,4 @@
+import { OllamaConnectionManager, ollamaDiagnostic } from '../../lib/ollama-connection.mjs';
 import {
   createProviderModelCacheEntry,
   includeSavedProviderModel,
@@ -417,24 +418,6 @@ import {
 
   // ---------- Ollama ----------
 
-  async function fetchOllamaModels() {
-    const configuredHost =
-      document.getElementById("ollamaHost")?.value?.trim() ||
-      "http://localhost:11434";
-    const host = configuredHost.replace(/\/+$/, "");
-    const res = await fetch(`${host}/api/tags`, {
-      method: "GET",
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    return (Array.isArray(data.models) ? data.models : []).map((m) => ({
-      name: m.name,
-      size: m.size,
-      modified: m.modified_at,
-    }));
-  }
-
   function populateOllamaSelect(models) {
     const select = document.getElementById("ollamaModelList");
     const input = document.getElementById("ollamaModel");
@@ -469,7 +452,7 @@ import {
       const opt = document.createElement("option");
       opt.value = m.name;
       const sizeGb = m.size ? ` · ${(m.size / 1e9).toFixed(1)} GB` : "";
-      opt.textContent = `${m.name}${sizeGb}`;
+      opt.textContent = `${m.name}${sizeGb}${m.cloud ? " · cloud" : ""}`;
       if (m.name === current) opt.selected = true;
       select.appendChild(opt);
     }
@@ -492,30 +475,29 @@ import {
     el.textContent = html;
   }
 
-  async function refreshOllamaUI() {
-    setOllamaInfo("⏳ Contacting the configured Ollama server …", "info");
-    try {
-      const models = await fetchOllamaModels();
-      populateOllamaSelect(models);
-      setProviderCache(
-        "ollama",
-        models.map((m) => m.name),
-      );
-      setOllamaInfo(
-        `✅ ${models.length} installed model${models.length === 1 ? "" : "s"} · pick from the list or type a custom tag.`,
-        "success",
-      );
-      broadcastModelsUpdated({ provider: "ollama", count: models.length });
-      return models;
-    } catch (err) {
-      const msg = String(err && err.message ? err.message : err);
-      setOllamaInfo(
-        `⚠️ Ollama not reachable (${msg}). Start it with ollama serve, then click Refresh.`,
-        "error",
-      );
-      populateOllamaSelect([]);
-      return [];
-    }
+  let ollamaRefresh;
+  function refreshOllamaUI() {
+    if (ollamaRefresh) return ollamaRefresh;
+    const button = document.getElementById("refreshOllamaModelsBtn");
+    if (button) button.disabled = true;
+    setOllamaInfo("Contacting Ollama…", "info");
+    ollamaRefresh = (async () => {
+      try {
+        const client = new OllamaConnectionManager(document.getElementById("ollamaHost")?.value);
+        const { version, models } = await client.discover();
+        populateOllamaSelect(models);
+        setProviderCache("ollama", models.map(model => model.name));
+        setOllamaInfo(`Ollama ${version} reachable · ${models.length} model(s).`, "success");
+        broadcastModelsUpdated({ provider: "ollama", count: models.length });
+        return models;
+      } catch (error) {
+        setOllamaInfo(ollamaDiagnostic(error), "error");
+        return [];
+      } finally {
+        if (button) button.disabled = false;
+      }
+    })().finally(() => { ollamaRefresh = null; });
+    return ollamaRefresh;
   }
 
   // ---------- Provider /v1/models ----------

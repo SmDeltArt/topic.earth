@@ -11409,6 +11409,7 @@ Rules:
           class="api-settings-overlay-iframe"
           src="${this.escapeHtml(frameSrc)}"
           title="API settings"
+          allow="local-network-access 'self'; loopback-network 'self'"
           width="430"
           height="600"
         ></iframe>
@@ -11416,6 +11417,16 @@ Rules:
     `;
 
     document.body.appendChild(overlay);
+
+    const frame = overlay.querySelector('#api-settings-overlay-iframe');
+    window.addEventListener('message', (event) => {
+      const message = event.data;
+      if (event.origin === window.location.origin && event.source === frame?.contentWindow &&
+          message?.type === 'smart-widget' && message.data?.source === 'api-settings' &&
+          ['api-settings-back', 'api-settings-close'].includes(message.action)) {
+        this.closeApiSettingsOverlay();
+      }
+    });
 
     overlay.querySelector('.api-settings-overlay-close')?.addEventListener('click', () => {
       this.closeApiSettingsOverlay();
