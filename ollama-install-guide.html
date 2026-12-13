@@ -9,8 +9,8 @@
     :root { color-scheme: dark; font: 15px/1.5 system-ui,sans-serif; background: #101622; color: #e3eaf3; }
     body { margin: 0; }
     main { max-width: 39rem; margin: auto; padding: 1rem; }
-    header, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
-    header { justify-content: space-between; margin-bottom: .8rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+    header { margin-bottom: .8rem; }
     h1 { font-size: 1.22rem; margin: 0; color: #77ecff; }
     details { background: #172131; border: 1px solid #35465e; border-radius: .6rem; margin: .55rem 0; }
     summary { cursor: pointer; padding: .7rem .8rem; font-weight: 700; }
@@ -40,7 +40,6 @@
   <main>
     <header>
       <h1 data-i18n="title">Ollama · Quick Connect</h1>
-      <a href="/api-settings.html" data-i18n="settings">API Settings</a>
     </header>
     <details id="check" open>
       <summary data-i18n="check">Check</summary>
@@ -60,6 +59,7 @@
           <button id="test" type="button" data-i18n="test" disabled>Test AI</button>
           <button id="connect" type="button" data-primary data-i18n="connect" disabled>Connect</button>
         </div>
+        <p id="test-result" class="status" role="status" hidden></p>
       </div>
     </details>
     <details id="repair">
@@ -71,8 +71,10 @@
           <li data-i18n="mac">macOS: install Ollama in Applications and open it.</li>
           <li><a href="https://ollama.com/download/linux" target="_blank" rel="noopener noreferrer" data-i18n="linux">Linux: follow the official installation steps.</a></li>
         </ul>
-        <p data-i18n="pull">Install a model if the server has none.</p>
-        <p><code>ollama pull qwen2.5:3b</code> · <code>ollama pull gemma3:4b</code></p>
+        <ul>
+          <li><code>ollama pull qwen2.5-coder:7b</code> · <span data-i18n="recommendCoder">4.7 GB download. Recommended for Topic Story HTML and coding.</span></li>
+          <li><code>ollama pull qwen2.5:3b</code> · <span data-i18n="recommendSmall">1.9 GB download. A smaller option for short drafts and summaries.</span></li>
+        </ul>
         <p data-i18n="origin">Add this exact site origin to the existing comma-separated OLLAMA_ORIGINS value, then restart Ollama. Keep the loopback binding.</p>
         <p><code id="origin"></code> · <a href="https://docs.ollama.com/faq#how-can-i-allow-additional-web-origins-to-access-ollama" target="_blank" rel="noopener noreferrer" data-i18n="corsDocs">Ollama origin instructions</a></p>
         <p data-i18n="permissions">Use Check Ollama and allow local or loopback network access if the browser asks. If you previously denied it, change this site's permission in the browser's site settings.</p>
@@ -89,8 +91,15 @@
         </div>
       </div>
     </details>
+    <details>
+      <summary data-i18n="webSearch">Web search · Perplexity</summary>
+      <div class="content">
+        <p data-i18n="webSearchHelp">For live sources, select Perplexity as your text provider in API Settings and save your personal API key. Disconnect Ollama above to switch to the saved provider.</p>
+        <a href="/api-settings.html#freeTextApi" target="_blank" rel="noopener noreferrer" data-i18n="settings">API Settings</a>
+      </div>
+    </details>
   </main>
   <script src="/shared/smart-ai-api-bridge.js?v=ollama-quick-connect-20261213"></script>
-  <script type="module" src="/lib/ollama-quick-connect.mjs?v=20261213-diagnostics"></script>
+  <script type="module" src="/lib/ollama-quick-connect.mjs?v=20261213-model-report"></script>
 </body>
 </html>

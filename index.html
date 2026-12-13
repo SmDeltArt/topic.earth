@@ -540,7 +540,7 @@
         </button>
         <iframe
           id="apiSettingsFrame"
-          src=""
+          src="about:blank"
           style="width: 100%; height: 100%; border: none; display: block"
           title="API Settings"
           allow="clipboard-read; clipboard-write; local-network-access 'self'; loopback-network 'self'"
@@ -551,8 +551,6 @@
 
     <script>
       (function () {
-        var API_SETTINGS_URL = "/api-settings.html?embed=true";
-
         var overlay = document.getElementById("apiSettingsOverlay");
         var frame = document.getElementById("apiSettingsFrame");
         var btn = document.getElementById("apiSettingsBtn");
@@ -560,8 +558,10 @@
         var close = document.getElementById("apiSettingsClose");
 
         function openPanel() {
-          if (!frame.getAttribute("src") || frame.src === "about:blank")
-            frame.src = API_SETTINGS_URL;
+          const adminOnline = document.body.classList.contains("admin-mode") && navigator.onLine !== false;
+          const path = adminOnline ? "/api-settings.html" : "/ollama-install-guide.html";
+          const src = new URL(path + "?embed=true&source=topic-earth&portable=true&host=topic-earth", location.origin).href;
+          if (frame.src !== src) frame.src = src;
           overlay.style.display = "block";
         }
         function closePanel() {

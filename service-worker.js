@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topic-earth-shell-v69-ollama-diagnostics';
+const CACHE_NAME = 'topic-earth-shell-v70-ollama-model-report';
 const APP_SHELL = [
   './lib/weather-models.mjs?v=weather-mesh-20261015',
   './assets/models/weather-symbols.glb?v=weather-mesh-20261015',
@@ -20,7 +20,7 @@ const APP_SHELL = [
   './lib/cyclone-visuals.mjs?v=cyclones-20261013',
   './index.html',
   './ollama-install-guide.html',
-  './lib/ollama-quick-connect.mjs?v=20261213-diagnostics',
+  './lib/ollama-quick-connect.mjs?v=20261213-model-report',
   './lib/ollama-quick-connect.csv',
   './lib/ollama-connection.mjs',
   './shared/smart-ai-api-bridge.js?v=ollama-quick-connect-20261213',
