@@ -11,8 +11,20 @@ $previewPattern = '^https://topic-earth-[a-z0-9][a-z0-9-]*-smdeltart-team\.verce
 $port = 11434
 $loopback = "http://127.0.0.1:$port"
 
+function Throw-SetupError {
+    param([Management.Automation.ErrorRecord]$Record)
+    if ($Record.CategoryInfo.Category -eq 'PermissionDenied' -or
+        $Record.Exception -is [UnauthorizedAccessException] -or
+        ($Record.Exception.PSObject.Properties['StatusCode'] -and $Record.Exception.StatusCode -eq 'AccessDenied') -or
+        $Record.FullyQualifiedErrorId -match 'AccessDenied|0x80041003|0x80070005') {
+        throw 'Windows denied access. Right-click Start, choose Terminal (Admin), approve the prompt with the same Windows account, and run the setup command again in a PowerShell tab.'
+    }
+    throw $Record
+}
+
 function Get-PortOwners {
-    $connections = Get-NetTCPConnection -State Listen -ErrorAction Stop
+    try { $connections = Get-NetTCPConnection -State Listen -ErrorAction Stop }
+    catch { Throw-SetupError $_ }
     $ownerIds = $connections | Where-Object LocalPort -eq $port |
         Select-Object -ExpandProperty OwningProcess -Unique
     foreach ($ownerId in $ownerIds) {
@@ -120,12 +132,14 @@ function Restart-LocalOllama {
         [void](Read-Host 'Press Enter after quitting Ollama')
     } else {
         # Retain this specific process handle and recheck the port before stopping it.
-        [void]$current.Handle
+        try { [void]$current.Handle }
+        catch { Throw-SetupError $_ }
         $confirmed = Get-OllamaListener -Owners @(Get-PortOwners)
         if (-not $confirmed -or $confirmed.Id -ne $current.Id -or $confirmed.StartTime -ne $processStartedAt) {
             throw 'The listener changed before restart. Run the assistant again.'
         }
-        Stop-Process -InputObject $current -ErrorAction Stop
+        try { Stop-Process -InputObject $current -ErrorAction Stop }
+        catch { Throw-SetupError $_ }
         [void]$current.WaitForExit(5000)
     }
     Start-LocalOllama -Executable $Executable -Origins $Origins

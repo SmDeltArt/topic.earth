@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topic-earth-shell-v73-ollama-port-check';
+const CACHE_NAME = 'topic-earth-shell-v74-ollama-terminal-copy';
 const APP_SHELL = [
   './lib/weather-models.mjs?v=weather-mesh-20261015',
   './assets/models/weather-symbols.glb?v=weather-mesh-20261015',
@@ -20,7 +20,7 @@ const APP_SHELL = [
   './lib/cyclone-visuals.mjs?v=cyclones-20261013',
   './index.html',
   './ollama-install-guide.html',
-  './lib/ollama-quick-connect.mjs?v=p7-education',
+  './lib/ollama-quick-connect.mjs?v=p7-terminal-copy',
   './lib/ollama-quick-connect.csv',
   './lib/ollama-education-models.json',
   './lib/topic-earth-ollama-setup.ps1.txt',

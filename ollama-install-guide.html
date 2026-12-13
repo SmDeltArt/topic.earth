@@ -28,7 +28,8 @@
     .status { overflow-wrap: anywhere; }
     #model-installations label { font-weight: normal; }
     #model-installations input { width: auto; min-height: auto; margin: 0 .4rem 0 0; }
-    #setup-preview { display: block; box-sizing: border-box; width: 100%; min-height: 12rem; resize: vertical; font: .85rem/1.45 monospace; color: inherit; background: #101622; }
+    #setup-preview, #setup-command { display: block; box-sizing: border-box; width: 100%; resize: vertical; font: .85rem/1.45 monospace; color: inherit; background: #101622; }
+    #setup-preview { min-height: 12rem; }
     #error-details { background: transparent; margin: .4rem 0; }
     #error-details summary { font-size: .9rem; padding: .35rem .55rem; }
     #error-items { margin: 0 .55rem .55rem; font-size: .85rem; }
@@ -81,11 +82,20 @@
         <details id="windows-setup">
           <summary data-i18n="windowsSetup">Optional Windows setup assistant</summary>
           <div class="content">
-            <p data-i18n="scriptHelp">Review the script, then download it. Open PowerShell in your Downloads folder and run:</p>
-            <p><code>.\topic-earth-ollama-setup.ps1</code></p>
+            <p data-i18n="scriptHelp">Review and download the script first. Copy the command and paste it into a PowerShell tab in Windows Terminal.</p>
             <textarea id="setup-preview" readonly spellcheck="false" aria-label="PowerShell"></textarea>
             <p id="setup-status" role="status"></p>
             <a id="download-setup" download="topic-earth-ollama-setup.ps1" hidden data-i18n="downloadSetup">Download PowerShell setup</a>
+            <div id="setup-launch" hidden>
+              <label for="setup-command" data-i18n="setupCommand">PowerShell command</label>
+              <textarea id="setup-command" rows="3" readonly spellcheck="false"></textarea>
+              <div class="actions">
+                <button id="copy-setup-command" type="button"><span aria-hidden="true">⧉</span> <span data-i18n="copySetup">Copy command</span></button>
+                <span id="copy-setup-status" role="status"></span>
+              </div>
+              <p data-i18n="setupConfirm">Type YES when the assistant asks to continue. Type RESTART only if you want to restart Ollama.</p>
+              <p data-i18n="setupAdmin">If you get Access denied, right-click the Windows Start icon and choose Terminal (Admin). Approve the Windows prompt with the same account, then paste the command into a PowerShell tab.</p>
+            </div>
           </div>
         </details>
         <p data-i18n="origin">Add this exact site origin to the existing comma-separated OLLAMA_ORIGINS value, then restart Ollama. Keep the loopback binding.</p>
@@ -107,6 +117,6 @@
     </details>
   </main>
   <script src="/shared/smart-ai-api-bridge.js?v=ollama-quick-connect-20261213"></script>
-  <script type="module" src="/lib/ollama-quick-connect.mjs?v=p7-education"></script>
+  <script type="module" src="/lib/ollama-quick-connect.mjs?v=p7-terminal-copy"></script>
 </body>
 </html>
