@@ -11409,6 +11409,7 @@ Rules:
           class="api-settings-overlay-iframe"
           src="${this.escapeHtml(frameSrc)}"
           title="API settings"
+          allow="local-network-access 'self'; loopback-network 'self'"
           width="430"
           height="600"
         ></iframe>

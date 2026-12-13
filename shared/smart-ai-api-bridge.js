@@ -450,6 +450,12 @@
 
     attachListeners() {
       global.addEventListener?.("storage", (event) => {
+        if (event.key === "euroearth_settings" &&
+            JSON.stringify(safeJsonParse(event.oldValue)?.ollamaQuickConnect) !==
+            JSON.stringify(safeJsonParse(event.newValue)?.ollamaQuickConnect)) {
+          this.syncFromStorage("ollama-quick-connect");
+          return;
+        }
         if (
           [
             "smdeltartPreferences",
@@ -659,17 +665,23 @@
     }
 
     getTextConfig(apiSettings = this.readApiSettings()) {
-      const activeTier =
-        apiSettings.activeTextProvider ||
-        (apiSettings.paidTextApiRadio
-          ? "paid"
-          : apiSettings.freeTextApiRadio
-            ? "free"
-            : "paid");
-      const rawProvider =
-        activeTier === "free"
-          ? apiSettings.freeTextApi
-          : apiSettings.paidTextApi;
+      const quick = this.getRuntimeSettings().ollamaQuickConnect;
+      let localHost = "";
+      if (quick?.enabled === true && quick.host && typeof quick.model === "string" && quick.model.trim()) {
+        try {
+          const url = new URL(quick.host);
+          if (["http:", "https:"].includes(url.protocol) &&
+              ["127.0.0.1", "localhost", "[::1]"].includes(url.hostname) &&
+              !url.username && !url.password && !url.search && !url.hash && url.pathname === "/") {
+            localHost = url.origin;
+          }
+        } catch (_) {}
+      }
+      const activeTier = localHost ? "free" : apiSettings.activeTextProvider ||
+        (apiSettings.paidTextApiRadio ? "paid" : apiSettings.freeTextApiRadio ? "free" : "paid");
+      const savedProvider = activeTier === "free" ? apiSettings.freeTextApi : apiSettings.paidTextApi;
+      const disconnected = quick?.enabled === false && savedProvider === "ollama";
+      const rawProvider = localHost ? "ollama" : disconnected ? "" : savedProvider;
       const provider = TEXT_PROVIDER_ALIASES[rawProvider] || rawProvider || "";
       const providerConfig = TEXT_PROVIDERS[provider];
       const apiKey =
@@ -687,8 +699,8 @@
         provider === "ollama"
           ? {
               ...providerConfig,
-              host: normalizeOllamaHost(apiSettings.ollamaHost),
-              endpoint: `${normalizeOllamaHost(apiSettings.ollamaHost)}/api/generate`,
+              host: localHost || normalizeOllamaHost(apiSettings.ollamaHost),
+              endpoint: `${localHost || normalizeOllamaHost(apiSettings.ollamaHost)}/api/generate`,
             }
           : providerConfig;
 
@@ -696,12 +708,10 @@
         activeTier,
         provider,
         providerName: providerConfig?.name || rawProvider || "",
-        apiKey,
-        model: this.getTextModelForProvider(
-          provider,
-          providerConfig,
-          apiSettings,
-        ),
+        apiKey: provider === "ollama" ? "" : apiKey,
+        model: localHost ? quick.model : this.getTextModelForProvider(provider, providerConfig, apiSettings),
+        localOnly: Boolean(localHost),
+        disconnected,
         config,
       };
     }
@@ -854,6 +864,7 @@
       // Pollinations stays available, but only when the user explicitly enabled it in Settings.
       // It is never an automatic fallback, and a stale legacy `enableFallback` cannot enable it.
       const fallbackAllowed =
+        textConfig.provider !== "ollama" && !textConfig.disconnected &&
         runtimeSettings.aiWebSearchEnabled === true &&
         runtimeSettings.aiWebSearchExplicit === true;
 
@@ -1061,22 +1072,17 @@
     }
 
     async callOllamaText(request, textConfig) {
-      const response = await fetch(textConfig.config.endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: textConfig.model || textConfig.config.defaultModel,
-          prompt: compactMessages(request.messages),
-          stream: false,
-          options: { temperature: request.temperature ?? 0.3 },
-        }),
-      });
-
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(
-          payload.error || `Ollama failed with ${response.status}`,
-        );
+      const { OllamaConnectionManager, ollamaDiagnostic } = await import("/lib/ollama-connection.mjs");
+      const client = new OllamaConnectionManager(textConfig.config.host, { localOnly: textConfig.localOnly });
+      let payload;
+      try {
+        payload = await client.generate(textConfig.model || textConfig.config.defaultModel,
+          compactMessages(request.messages), {
+            options: { temperature: request.temperature ?? 0.3 },
+            ...(request.json && { format: "json" }),
+          });
+      } catch (error) {
+        throw new Error(ollamaDiagnostic(error), { cause: error });
       }
 
       return {

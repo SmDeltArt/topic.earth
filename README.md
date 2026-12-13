@@ -93,9 +93,10 @@ Commit, push, deployment, and imports remain deliberate operations requiring use
 
 ## AI Settings Routing
 
-- Main Settings opens the [local Ollama guide](ollama-install-guide.html) in User mode and offline Admin mode. Online Admin opens topic.earth’s same-origin restricted API Settings.
+- Main Settings opens [Ollama Quick Connect](ollama-install-guide.html) in User mode and offline Admin mode. It checks the loopback server and lists models without running a prompt. Online Admin opens topic.earth’s same-origin restricted API Settings.
 - The top bar opens the same restricted page at `/api-settings.html?embed=true`. The old `/api/api-settings.html` path redirects here for existing links.
 - The standalone API Settings product is maintained in [CAD-DELTAI/api-settings](https://github.com/CAD-DELTAI/api-settings). Its production service is [api.caddeltai.com](https://api.caddeltai.com) and its local source is `C:\dev\__actual_vs\api-settings`. The topic.earth copy in `api-settings/` contains the restricted BYOG/BYOK edition.
+- On HTTPS, allow the exact origin shown in Quick Connect in Ollama’s existing OLLAMA_ORIGINS list and grant browser local access if prompted. Changes to Ollama’s origin list take effect after restart.
 - Topic.earth Admin permissions apply to topic.earth. CAD-DELTAI billing and managed services have their own permissions. The same-origin integration reads personal settings from browser storage, with Vault recovery handled by API Settings.
 
 ## Public Metadata

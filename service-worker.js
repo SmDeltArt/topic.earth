@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topic-earth-shell-v67-restricted-cleanup';
+const CACHE_NAME = 'topic-earth-shell-v68-ollama-quick-connect';
 const APP_SHELL = [
   './lib/weather-models.mjs?v=weather-mesh-20261015',
   './assets/models/weather-symbols.glb?v=weather-mesh-20261015',
@@ -19,6 +19,15 @@ const APP_SHELL = [
   './lib/tropical-cyclones.mjs?v=cyclones-20261013',
   './lib/cyclone-visuals.mjs?v=cyclones-20261013',
   './index.html',
+  './ollama-install-guide.html',
+  './lib/ollama-quick-connect.mjs?v=20261213',
+  './lib/ollama-quick-connect.csv',
+  './lib/ollama-connection.mjs',
+  './shared/smart-ai-api-bridge.js?v=ollama-quick-connect-20261213',
+  './lib/language.js',
+  './lib/translations.js?v=topic-earth-meteo-draft-20260531',
+  './lib/settings.js',
+  './lib/regional-location.mjs',
   './styles.css?v=regression-textures-20261103',
   './site.webmanifest?v=transparent-20261016',
   './assets/logo/local/favicon.svg?v=earth-clock-20261012',
@@ -48,7 +57,9 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || new URL(event.request.url).origin !== self.location.origin) return;
 
   if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request).catch(() => caches.match(event.request).then(cached => cached || caches.match('./index.html'))));
+    const path = new URL(event.request.url).pathname;
+    const fallback = path === '/ollama-install-guide.html' ? './ollama-install-guide.html' : './index.html';
+    event.respondWith(fetch(event.request).catch(() => caches.match(event.request).then(cached => cached || caches.match(fallback))));
     return;
   }
 

@@ -3875,9 +3875,6 @@ function setupTextAPIHandlers() {
   testTextBtn?.addEventListener("click", () => testFreeTextAPI());
 
   // Ollama: refresh installed model list from /api/tags
-  document
-    .getElementById("refreshOllamaModelsBtn")
-    ?.addEventListener("click", refreshOllamaModelList);
 
   document.getElementById("ollamaModelList")?.addEventListener("change", () => {
     const model = document.getElementById("ollamaModelList")?.value?.trim();
@@ -4177,347 +4174,52 @@ async function testSambaNova(prompt) {
 // ── Ollama helpers ─────────────────────────────────────────────────────────────
 /** Returns the configured Ollama base URL (no trailing slash). */
 function getOllamaHost() {
-  return (
-    document.getElementById("ollamaHost")?.value?.trim().replace(/\/$/, "") ||
-    "http://localhost:11434"
-  );
+  return document.getElementById("ollamaHost")?.value?.trim().replace(/\/$/, "") ||
+    "http://127.0.0.1:11434";
 }
 
-/** Fetch installed models from /api/tags and populate the dropdown. */
-async function refreshOllamaModelList() {
-  const btn = document.getElementById("refreshOllamaModelsBtn");
-  const select = document.getElementById("ollamaModelList");
-  const modelInput = document.getElementById("ollamaModel");
-  if (!select) return;
-
-  const origText = btn?.textContent || "🔄 Refresh";
-  if (btn) {
-    btn.textContent = "⏳";
-    btn.disabled = true;
-  }
-
-  const savedModel =
-    modelInput?.value?.trim() || select.value?.trim() || "qwen2.5-coder:7b";
-
-  try {
-    const r = await fetch(`${getOllamaHost()}/api/tags`, {
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const { models = [] } = await r.json();
-
-    // Separate local vs cloud models (cloud = tag contains ':cloud' or suffix '-cloud')
-    const isCloud = (name) =>
-      name.includes(":cloud") || name.endsWith("-cloud");
-    const localModels = models
-      .filter((m) => !isCloud(m.name))
-      .sort((a, b) => a.name.localeCompare(b.name));
-    const cloudModels = models
-      .filter((m) => isCloud(m.name))
-      .sort((a, b) => a.name.localeCompare(b.name));
-
-    select.innerHTML = "";
-    if (localModels.length === 0 && cloudModels.length === 0) {
-      select.innerHTML = "<option value=''>— no models found —</option>";
-      const option = document.createElement("option");
-      option.value = savedModel;
-      option.textContent = `${savedModel} (saved · not installed)`;
-      option.selected = true;
-      select.appendChild(option);
-    } else {
-      if (localModels.length) {
-        const lg = document.createElement("optgroup");
-        lg.label = `🖥️ Local (${localModels.length})`;
-        localModels.forEach((m) => {
-          const opt = document.createElement("option");
-          opt.value = m.name;
-          opt.textContent = m.name;
-          lg.appendChild(opt);
-        });
-        select.appendChild(lg);
-      }
-      if (cloudModels.length) {
-        const cg = document.createElement("optgroup");
-        cg.label = `☁️ Cloud – Ollama subscription (${cloudModels.length})`;
-        cloudModels.forEach((m) => {
-          const opt = document.createElement("option");
-          opt.value = m.name;
-          opt.textContent = m.name;
-          cg.appendChild(opt);
-        });
-        select.appendChild(cg);
-      }
-      const availableModels = [...localModels, ...cloudModels].map(
-        (model) => model.name,
-      );
-      if (!availableModels.includes(savedModel)) {
-        const option = document.createElement("option");
-        option.value = savedModel;
-        option.textContent = `${savedModel} (saved · not installed)`;
-        select.appendChild(option);
-      }
-      select.value = savedModel;
-      if (!select.value && localModels.length) {
-        select.value = localModels[0].name;
-      } else if (!select.value && cloudModels.length) {
-        select.value = cloudModels[0].name;
-      }
-      if (modelInput && select.value) modelInput.value = select.value;
-    }
-
-    if (btn) {
-      btn.textContent = `✅ ${models.length}`;
-      setTimeout(() => {
-        btn.textContent = origText;
-        btn.disabled = false;
-      }, 2000);
-    }
-    window.SmartModelUpdater?.cacheOllamaModels?.(
-      models.map((model) => model.name),
-    );
-    window.SmartModelUpdater?.notifyOllamaModelsUpdated?.(models.length);
-    const info = document.getElementById("ollamaModelInfo");
-    if (info) {
-      info.textContent = `✅ ${models.length} model${models.length === 1 ? "" : "s"} detected.`;
-      info.style.color = "#4ade80";
-    }
-  } catch (e) {
-    const info = document.getElementById("ollamaModelInfo");
-    if (info) {
-      info.textContent = `⚠️ Could not refresh Ollama models: ${e.message || e}`;
-      info.style.color = "#f87171";
-    }
-    if (btn) {
-      btn.textContent = "❌ offline";
-      btn.title = e.message;
-      setTimeout(() => {
-        btn.textContent = origText;
-        btn.disabled = false;
-        btn.title = "Query /api/tags and refresh list";
-      }, 3000);
-    }
-  }
+// The model updater owns the single refresh handler and its cache.
+function refreshOllamaModelList() {
+  return window.SmartModelUpdater?.refreshOllama();
 }
 
 async function testOllama(prompt) {
+  const { OllamaConnectionManager, ollamaDiagnostic, matchesOllamaModel } = await import("/lib/ollama-connection.mjs");
+  const model = getSelectedOllamaModel() || "qwen2.5-coder:7b";
+  let result;
   try {
-    // Get the selected Ollama model from UI
-    const ollamaModelList = document.getElementById("ollamaModelList");
-    const ollamaModel = ollamaModelList?.value?.trim() || "qwen2.5-coder:7b";
-
-    addLogEntry(
-      `🔍 Testing Ollama: Checking server status... (Model: ${ollamaModel})`,
-      "info",
-    );
-
-    // First check if Ollama server is running
-    const versionResponse = await fetch(`${getOllamaHost()}/api/version`, {
-      method: "GET",
-      signal: AbortSignal.timeout(3000),
-    });
-
-    if (!versionResponse.ok) {
-      addLogEntry(
-        `❌ Ollama server not responding (status: ${versionResponse.status})`,
-        "error",
-      );
-      return {
-        success: false,
-        message: `Ollama server not responding (status: ${versionResponse.status})`,
-      };
-    }
-
-    addLogEntry(
-      `✅ Ollama server is running, testing ${ollamaModel}...`,
-      "info",
-    );
-
-    // Then test actual text generation with the selected model
-    const generateResponse = await fetch(`${getOllamaHost()}/api/generate`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: ollamaModel,
-        prompt: "Hello",
-        stream: false,
-      }),
-      signal: AbortSignal.timeout(15000), // Longer timeout for generation
-    });
-
-    if (!generateResponse.ok) {
-      const errorText = await generateResponse.text().catch(() => "");
-      addLogEntry(
-        `❌ Ollama generation failed (status: ${generateResponse.status})`,
-        "error",
-      );
-
-      if (
-        errorText.includes("model not found") ||
-        errorText.includes("pull model")
-      ) {
-        const message = `Ollama model "${ollamaModel}" not found. Run: ollama pull ${ollamaModel}`;
-        addLogEntry(`💡 ${message}`, "warning");
-        return { success: false, message };
-      }
-      return {
-        success: false,
-        message: `Ollama generation failed (${generateResponse.status}): ${errorText.slice(0, 100)}`,
-      };
-    }
-
-    const result = await generateResponse.json();
-    if (result.response && result.response.trim()) {
-      addLogEntry(
-        `✅ Ollama ${ollamaModel} text generation successful!`,
-        "success",
-      );
-
-      // DEBUG: Manually update status to ensure it works
-      console.log("🔧 Ollama test succeeded, updating UI status...");
-      updateApiStatus(
-        "freeTextStatus",
-        true,
-        `Ollama running with ${ollamaModel} model`,
-      );
-      updateCategoryStatus(); // Update the main AI Text API category status
-
-      return {
-        success: true,
-        message: `Ollama local server running with ${ollamaModel} model`,
-      };
+    const client = new OllamaConnectionManager(getOllamaHost());
+    const { models } = await client.discover();
+    if (!models.some(entry => matchesOllamaModel(entry.name, model))) {
+      result = { success: false, message: ollamaDiagnostic({ code: "missingModel" }) };
     } else {
-      addLogEntry("⚠️ Ollama responded but generated no text", "warning");
-      return {
-        success: false,
-        message: "Ollama responded but no text generated",
-      };
+      await client.test(model, prompt);
+      result = { success: true, message: `Ollama generated a reply with ${model}.` };
     }
   } catch (error) {
-    let errorMessage;
-    if (error.name === "TimeoutError") {
-      errorMessage =
-        "Ollama server timeout - check if localhost:11434 is accessible";
-      addLogEntry(`⏱️ ${errorMessage}`, "error");
-    } else if (error.message.includes("CORS")) {
-      errorMessage =
-        "CORS error - Ollama server needs CORS headers for browser access";
-      addLogEntry(`🚫 ${errorMessage}`, "error");
-      addLogEntry(
-        '💡 Try running: ollama serve --cors-allow-origin="*"',
-        "info",
-      );
-    } else if (error.message.includes("Failed to fetch")) {
-      errorMessage =
-        "Cannot connect to Ollama server - is it running on localhost:11434?";
-      addLogEntry(`🔌 ${errorMessage}`, "error");
-      addLogEntry("💡 Start Ollama with: ollama serve", "info");
-    } else {
-      errorMessage = `Ollama error: ${error.message}`;
-      addLogEntry(`❌ ${errorMessage}`, "error");
-    }
-
-    // DEBUG: Update failed status
-    console.log("🔧 Ollama test failed, updating UI status...");
-    updateApiStatus("freeTextStatus", false, errorMessage);
-    updateCategoryStatus();
-
-    return { success: false, message: errorMessage };
+    result = { success: false, message: ollamaDiagnostic(error) };
   }
+  updateApiStatus("freeTextStatus", result.success, result.message);
+  updateCategoryStatus();
+  return result;
 }
 
 async function testOllamaVision() {
+  const { OllamaConnectionManager, ollamaDiagnostic } = await import("/lib/ollama-connection.mjs");
+  const model = document.getElementById("ollamaVisionModel")?.value?.trim() || "llama3.2-vision";
+  let result;
   try {
-    // Get the selected Ollama vision model from UI
-    const ollamaVisionModelInput = document.getElementById("ollamaVisionModel");
-    const ollamaVisionModel =
-      ollamaVisionModelInput?.value?.trim() || "llama3.2-vision";
-
-    addLogEntry(
-      `🔍 Testing Ollama Vision: Checking server status... (Model: ${ollamaVisionModel})`,
-      "info",
-    );
-
-    // First check if Ollama server is running
-    const versionResponse = await fetch(`${getOllamaHost()}/api/version`, {
-      method: "GET",
-      signal: AbortSignal.timeout(3000),
-    });
-
-    if (!versionResponse.ok) {
-      addLogEntry(
-        `❌ Ollama server not responding (status: ${versionResponse.status})`,
-        "error",
-      );
-      return {
-        success: false,
-        message: `Ollama server not responding (status: ${versionResponse.status})`,
-      };
-    }
-
-    addLogEntry(
-      `✅ Ollama server is running, checking ${ollamaVisionModel} model...`,
-      "info",
-    );
-
-    // Check if the vision model exists by listing models
-    const listResponse = await fetch(`${getOllamaHost()}/api/tags`, {
-      method: "GET",
-      signal: AbortSignal.timeout(5000),
-    });
-
-    if (listResponse.ok) {
-      const models = await listResponse.json();
-      const modelExists = models.models?.some(
-        (m) =>
-          m.name === ollamaVisionModel ||
-          m.name.startsWith(ollamaVisionModel + ":"),
-      );
-
-      if (!modelExists) {
-        const message = `Vision model "${ollamaVisionModel}" not found. Run: ollama pull ${ollamaVisionModel}`;
-        addLogEntry(`⚠️ ${message}`, "warning");
-        return { success: false, message };
-      }
-    }
-
-    addLogEntry(
-      `✅ Ollama Vision ${ollamaVisionModel} model available!`,
-      "success",
-    );
-
-    // Update status
-    updateApiStatus(
-      "freeImageStatus",
-      true,
-      `Ollama Vision running with ${ollamaVisionModel} model`,
-    );
-    updateCategoryStatus();
-
-    return {
-      success: true,
-      message: `Ollama Vision local server running with ${ollamaVisionModel} model`,
-    };
+    const { models } = await new OllamaConnectionManager(getOllamaHost()).discover();
+    const available = models.some(({ name }) => name === model || name.startsWith(model + ":"));
+    result = available
+      ? { success: true, message: `Ollama Vision model ${model} is installed.` }
+      : { success: false, message: ollamaDiagnostic({ code: "missingModel" }) };
   } catch (error) {
-    let errorMessage;
-    if (error.name === "TimeoutError") {
-      errorMessage = `Ollama server timeout - check if ${getOllamaHost()} is accessible`;
-      addLogEntry(`⏱️ ${errorMessage}`, "error");
-    } else if (error.message.includes("Failed to fetch")) {
-      errorMessage = `Cannot connect to Ollama server - is it running on ${getOllamaHost()}?`;
-      addLogEntry(`🔌 ${errorMessage}`, "error");
-      addLogEntry("💡 Start Ollama with: ollama serve", "info");
-    } else {
-      errorMessage = `Ollama Vision error: ${error.message}`;
-      addLogEntry(`❌ ${errorMessage}`, "error");
-    }
-
-    updateApiStatus("freeImageStatus", false, errorMessage);
-    updateCategoryStatus();
-
-    return { success: false, message: errorMessage };
+    result = { success: false, message: ollamaDiagnostic(error) };
   }
+  updateApiStatus("freeImageStatus", result.success, result.message);
+  updateCategoryStatus();
+  return result;
 }
 
 async function testGroq(prompt, apiKey) {
