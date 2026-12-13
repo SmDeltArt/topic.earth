@@ -521,7 +521,8 @@
         smartSettings,
       );
       const merged = restrictToByok(
-        mergeApiSettings(preferences, plain, linkedPreferences),
+        // Legacy iframe preferences remain a fallback for fields missing from the local provider settings.
+        mergeApiSettings(preferences, linkedPreferences, plain),
       );
 
       return {

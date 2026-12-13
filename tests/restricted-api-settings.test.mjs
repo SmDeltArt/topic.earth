@@ -57,6 +57,9 @@ for (const frameId of ['apiSettingsFrame', 'api-settings-overlay-iframe']) {
     const store = JSON.stringify({ providerMode: 'byok', paidTextApi: 'openai',
       openaiTextModel: 'gpt-4o-mini', paidTextApiKey: fakeKey, lastSaved: '2026-12-13' });
     localStorage.setItem('smartApiSettings', store);
+    localStorage.setItem('topicEarthLinkedApiPreferences', JSON.stringify({
+      providerMode: 'proxy', paidTextApi: 'anthropic', lastSaved: '2026-12-11',
+    }));
     const listeners = new Map();
     const posts = [];
     const frame = {
@@ -83,7 +86,9 @@ for (const frameId of ['apiSettingsFrame', 'api-settings-overlay-iframe']) {
     send({ ...data, data: { modeProxy: true } });
     assert.ok(bridge.pendingSettingsRequest);
     send(data);
-    assert.equal((await refresh).textHasKey, true);
+    const summary = await refresh;
+    assert.equal(summary.textHasKey, true);
+    assert.equal(summary.textProvider, 'openai');
     assert.equal(localStorage.getItem('smartApiSettings') === store, true);
     assert.equal(bridge.pendingSettingsRequest, null);
   });
