@@ -1,0 +1,5 @@
+[
+  { "id": "qwen2.5:3b", "gb": 1.9, "label": "recommendSmall", "official": "https://ollama.com/library/qwen2.5:3b" },
+  { "id": "qwen2.5-coder:7b", "gb": 4.7, "label": "recommendCoder", "official": "https://ollama.com/library/qwen2.5-coder:7b" },
+  { "id": "llama3.1:8b", "gb": 4.9, "label": "recommendLlama", "official": "https://ollama.com/library/llama3.1:8b" }
+]

@@ -1,0 +1,114 @@
+# topic.earth educational Ollama setup for Windows PowerShell 5.1+
+# Review this script before running it. Run from a normal PowerShell window.
+[CmdletBinding()]
+param()
+$ErrorActionPreference = 'Stop'
+$siteOrigin = '__TOPIC_EARTH_ORIGIN__'
+$requestedModels = @(__TOPIC_EARTH_MODELS__)
+$approvedModels = @('qwen2.5:3b', 'qwen2.5-coder:7b', 'llama3.1:8b')
+$productionOrigins = @('https://topic.earth', 'https://www.topic.earth')
+$previewPattern = '^https://topic-earth-[a-z0-9][a-z0-9-]*-smdeltart-team\.vercel\.app$'
+
+if ($siteOrigin -notin $productionOrigins -and $siteOrigin -cnotmatch $previewPattern) {
+    throw 'Open the setup assistant from topic.earth or its trusted Vercel Preview.'
+}
+foreach ($model in $requestedModels) {
+    if ($model -cnotin $approvedModels) { throw "Unexpected model: $model" }
+}
+
+$trustedOrigins = @($productionOrigins + $siteOrigin | Select-Object -Unique)
+Write-Host 'This adds the listed origins to your Windows user setting for Ollama.'
+$trustedOrigins | ForEach-Object { Write-Host "  $_" }
+Write-Host 'Ollama and selected models are installed only after a separate confirmation.'
+Write-Host 'This does not change model storage, the server binding or execution policy.'
+if ((Read-Host 'Type YES to continue') -cne 'YES') { return }
+
+$ollama = Get-Command ollama.exe -ErrorAction SilentlyContinue
+if (-not $ollama) {
+    $standardPath = Join-Path $env:LOCALAPPDATA 'Programs\Ollama\ollama.exe'
+    if (Test-Path -LiteralPath $standardPath -PathType Leaf) {
+        $ollama = Get-Command $standardPath
+    }
+}
+if (-not $ollama) {
+    Write-Host 'Official installer and manual instructions: https://ollama.com/download/windows'
+    if ((Read-Host 'Install Ollama with WinGet using its verified installer? Type YES') -ceq 'YES') {
+        if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) {
+            throw 'WinGet is unavailable. Use the official installer, then run this script again.'
+        }
+        & winget.exe install --id Ollama.Ollama --exact --source winget
+        if ($LASTEXITCODE -ne 0) { throw "WinGet installation failed (exit $LASTEXITCODE)." }
+        $ollama = Get-Command ollama.exe -ErrorAction SilentlyContinue
+        if (-not $ollama -and (Test-Path -LiteralPath $standardPath -PathType Leaf)) {
+            $ollama = Get-Command $standardPath
+        }
+    }
+    if (-not $ollama) { throw 'Open a fresh PowerShell after installing Ollama, then run this script again.' }
+}
+Write-Host "Found Ollama at $($ollama.Source)"
+
+$currentOrigins = foreach ($scope in @('User', 'Machine', 'Process')) {
+    $value = [Environment]::GetEnvironmentVariable('OLLAMA_ORIGINS', $scope)
+    if ($value) { $value -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ } }
+}
+$updatedOrigins = (@($currentOrigins) + $trustedOrigins | Select-Object -Unique) -join ','
+if ($updatedOrigins -cne [Environment]::GetEnvironmentVariable('OLLAMA_ORIGINS', 'User')) {
+    [Environment]::SetEnvironmentVariable('OLLAMA_ORIGINS', $updatedOrigins, 'User')
+}
+
+$loopback = 'http://127.0.0.1:11434'
+function Test-OllamaSite {
+    param([string]$Origin)
+    try {
+        foreach ($endpoint in @('/api/version', '/api/tags')) {
+            $result = Invoke-WebRequest -UseBasicParsing -Uri ($loopback + $endpoint) -Headers @{ Origin = $Origin } -MaximumRedirection 0 -TimeoutSec 5
+            if ($result.StatusCode -ne 200 -or ($result.Headers['Access-Control-Allow-Origin'] -join ',') -cne $Origin) {
+                Write-Warning "The running server did not authorize $Origin on $endpoint."
+                return $false
+            }
+            $payload = $result.Content | ConvertFrom-Json
+            if ($endpoint -eq '/api/version' -and -not $payload.version) { return $false }
+            if ($endpoint -eq '/api/tags' -and 'models' -notin $payload.PSObject.Properties.Name) { return $false }
+            Write-Host "Verified $Origin $endpoint"
+        }
+        return $true
+    } catch {
+        Write-Warning $_.Exception.Message
+        return $false
+    }
+}
+
+$ready = Test-OllamaSite $siteOrigin
+if (-not $ready) {
+    Write-Host 'Quit Ollama from the Windows system tray. Wait for the old server to exit.'
+    Write-Host 'Start Ollama again. If it still has the old settings, use a second PowerShell window:'
+    Write-Host '$env:OLLAMA_ORIGINS = [Environment]::GetEnvironmentVariable("OLLAMA_ORIGINS", "User")'
+    Write-Host 'ollama serve'
+    [void](Read-Host 'Press Enter after restarting to recheck the connection')
+    $ready = Test-OllamaSite $siteOrigin
+}
+if (-not $ready) { throw 'Connection could not be verified. See Quick Connect for browser and server diagnostics.' }
+foreach ($origin in $trustedOrigins) {
+    if ($origin -cne $siteOrigin -and -not (Test-OllamaSite $origin)) {
+        Write-Warning "Ollama has not verified $origin. A restart may still be needed for that site."
+    }
+}
+
+if ($requestedModels.Count -gt 0) {
+    Write-Host ('Selected model downloads: ' + ($requestedModels -join ', '))
+    if ((Read-Host 'Type YES to download the selected models') -ceq 'YES') {
+        # Restrict CLI requests to the local server verified above, in this process only.
+        $previousHost = $env:OLLAMA_HOST
+        try {
+            $env:OLLAMA_HOST = $loopback
+            foreach ($model in $requestedModels) {
+                & $ollama.Source pull $model
+                if ($LASTEXITCODE -ne 0) { Write-Warning "Could not download $model (exit $LASTEXITCODE)." }
+            }
+        } finally {
+            $env:OLLAMA_HOST = $previousHost
+        }
+        [void](Test-OllamaSite $siteOrigin)
+    }
+}
+Write-Host "Return to $siteOrigin/ollama-install-guide.html. Select Check Ollama, then choose a model and Connect."
