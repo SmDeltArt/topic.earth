@@ -96,9 +96,7 @@
     <!-- Domain & CDN guard — edit domain-config.js to change allowed hosts -->
     <script src="api-settings/src/restricted-edition-policy.js?v=20261211-restricted2"></script>
     <script src="api-settings/domain-config.js?v=20261211-restricted2"></script>
-    <link rel="stylesheet" href="api-settings/shared/smart-spa-base.css" />
-    <!-- smart-favicon.js and smart-nav-manager.js NOT loaded here:
-         api-settings has its own initAnimatedFavicon() and handleApiSettingsBack() -->
+    <link rel="stylesheet" href="shared/smart-spa-base.css" />
 
     <style>
       :root {
@@ -3911,10 +3909,11 @@
 
     <script>
       function notifyApiSettingsHost(action) {
-        if (window.parent && window.parent !== window) {
+        if (window.parent !== window && document.referrer &&
+            new URL(document.referrer).origin === location.origin) {
           window.parent.postMessage(
             { type: "smart-widget", action, data: { source: "api-settings" } },
-            "*",
+            location.origin,
           );
           return true;
         }
@@ -3923,10 +3922,6 @@
 
       function handleApiSettingsBack() {
         if (notifyApiSettingsHost("api-settings-back")) {
-          return;
-        }
-        if (window.SmartNav && typeof window.SmartNav.goBack === "function") {
-          window.SmartNav.goBack();
           return;
         }
         if (window.history.length > 1) {
@@ -4230,7 +4225,7 @@
       ];
     </script>
 
-    <script src="api-settings/src/api-settings.js?v=20261211-restricted2"></script>
+    <script src="api-settings/src/api-settings.js?v=20261213-restricted-cleanup"></script>
     <script src="api-settings/src/restricted-edition-ui.js?v=20261211-restricted2"></script>
     <script type="module" src="api-settings/src/api-model-updater.js?v=20261211-restricted2"></script>
 

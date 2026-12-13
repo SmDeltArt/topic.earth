@@ -93,10 +93,10 @@ Commit, push, deployment, and imports remain deliberate operations requiring use
 
 ## AI Settings Routing
 
-- The main Settings panel opens the local [Ollama guide](ollama-install-guide.html) for User mode and offline Admin mode. Online Admin mode opens `https://api.caddeltai.com/api-settings` with embedding and topic.earth host parameters. Changing the mode does not launch the iframe automatically.
-- The separate top-bar bridge in [index.html](index.html) loads the same-origin restricted API Settings page (`/api-settings.html?embed=true`; static modules in `api-settings/`). It runs in BYOG/BYOK mode only and never contacts a managed proxy.
-- The local API Settings copies are generated integration copies, not the source of truth. Change the canonical `__actual_vs\private\api\` product (or its production repository), then run an explicitly authorized sync rather than editing a local copy directly.
-- API Settings belongs to CAD-DELTAI. Shared browser integration does not grant topic.earth identity, billing, or organization-funded AI permissions.
+- Main Settings opens the [local Ollama guide](ollama-install-guide.html) in User mode and offline Admin mode. Online Admin opens topic.earth’s same-origin restricted API Settings.
+- The top bar opens the same restricted page at `/api-settings.html?embed=true`. The old `/api/api-settings.html` path redirects here for existing links.
+- The standalone API Settings product is maintained in [CAD-DELTAI/api-settings](https://github.com/CAD-DELTAI/api-settings). Its production service is [api.caddeltai.com](https://api.caddeltai.com) and its local source is `C:\dev\__actual_vs\api-settings`. The topic.earth copy in `api-settings/` contains the restricted BYOG/BYOK edition.
+- Topic.earth Admin permissions apply to topic.earth. CAD-DELTAI billing and managed services have their own permissions. The same-origin integration reads personal settings from browser storage, with Vault recovery handled by API Settings.
 
 ## Public Metadata
 

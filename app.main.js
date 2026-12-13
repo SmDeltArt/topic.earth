@@ -5,7 +5,7 @@ import {serializeSubtitles,transcriptText,translateSubtitleCues} from './lib/car
 import { carbonNarration, carbonQueue } from './data/carbon-history-narration.mjs?v=20261201';
 import { saveUserMedia, listUserMedia } from './lib/user-media-store.mjs';
 import {loadTopicFolderSubtitles,saveTopicTranscription,savedTopicTranscript} from './lib/topic-subtitles.mjs';
-import {transcribeSpeech} from './lib/media-transcription.mjs';
+import {transcribeSpeech} from './lib/media-transcription.mjs?v=restricted-cleanup-20261213';
 import { CARBON_HISTORY_INTRO } from './data/carbon-history-intro.mjs?v=chronos-v001';
 import { parseTopicLink, publicTopic, chooseTopicMode } from './lib/topic-router.mjs?v=carbon-approved-247-20261211';
 import { WEATHER_ACADEMY_TOPICS } from './data/weather-academy-topics.mjs?v=featured-20261130';
@@ -39,7 +39,7 @@ import { COUNTRY_METADATA, getCountryFromCoordinates } from './data/countries.js
 import { TopBar } from './components/TopBar.js?v=firefox-webgl-fallback-20261022';
 import { RegionalMap } from './components/RegionalMap.js?v=weather-academy-featured-20261130';
 import { LayerPanel } from './components/LayerPanel.js?v=carbon-controls-20261201';
-import { DetailPanel } from './components/DetailPanel.js?v=popup-header-resize-20261211';
+import { DetailPanel } from './components/DetailPanel.js?v=restricted-cleanup-20261213';
 import { LocalStorage } from './lib/storage.js?v=reading-save-20261004';
 import { Settings } from './lib/settings.js?v=local-colour-picker-20261012';
 import { LanguageManager } from './lib/language.js?v=topic-earth-meteo-draft-20260531';

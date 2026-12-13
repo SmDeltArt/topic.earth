@@ -462,7 +462,7 @@
       </script>
     </div>
 
-    <script src="./shared/smart-ai-api-bridge.js?v=topic-proxy-bridge-20261013"></script>
+    <script src="./shared/smart-ai-api-bridge.js?v=20261213-restricted-cleanup"></script>
     <script>
       window.TOPIC_EARTH_PROFILE =
         window.TOPIC_EARTH_PROFILE ||
@@ -568,6 +568,15 @@
           overlay.style.display = "none";
         }
 
+        window.addEventListener("message", function (event) {
+          const message = event.data;
+          if (event.origin === location.origin && event.source === frame.contentWindow &&
+              message?.type === "smart-widget" && message.data?.source === "api-settings" &&
+              ["api-settings-back", "api-settings-close"].includes(message.action)) {
+            closePanel();
+          }
+        });
+
         btn?.addEventListener("click", openPanel);
         window.addEventListener("openApiSettingsOverlay", openPanel);
         back.addEventListener("click", closePanel);
@@ -583,7 +592,7 @@
 
     <script
       type="module"
-      src="./app.main.js?v=popup-header-resize-20261211"
+      src="./app.main.js?v=restricted-cleanup-20261213"
     ></script>
 
     <style>
