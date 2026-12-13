@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topic-earth-shell-v72-educational-research';
+const CACHE_NAME = 'topic-earth-shell-v73-ollama-port-check';
 const APP_SHELL = [
   './lib/weather-models.mjs?v=weather-mesh-20261015',
   './assets/models/weather-symbols.glb?v=weather-mesh-20261015',
