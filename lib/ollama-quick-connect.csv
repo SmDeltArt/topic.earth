@@ -43,3 +43,15 @@ ollama.error.missingModel,The selected model is unavailable. Refresh the install
 ollama.error.emptyResponse,The model replied without text. Try the test again or choose another model.,Le modèle a répondu sans texte. Réessayez ou choisissez un autre modèle.,Het model antwoordde zonder tekst. Test opnieuw of kies een ander model.,Das Modell antwortete ohne Text. Erneut testen oder ein anderes Modell wählen.
 ollama.error.storage,The browser could not save the connection.,Le navigateur n’a pas pu enregistrer la connexion.,De browser kon de verbinding niet opslaan.,Der Browser konnte die Verbindung nicht speichern.
 ollama.refreshModels,Refresh models,Actualiser les modèles,Modellen vernieuwen,Modelle aktualisieren
+ollama.details.title,Connection details,Détails de la connexion,Verbindingsdetails,Verbindungsdetails
+ollama.details.request,Request,Requête,Verzoek,Anfrage
+ollama.details.response,Server response,Réponse du serveur,Serverantwoord,Serverantwort
+ollama.details.responseUnavailable,The browser did not expose an HTTP status.,Le navigateur n’a pas rendu le statut HTTP accessible.,De browser geeft geen HTTP-status door.,Der Browser stellt keinen HTTP-Status bereit.
+ollama.details.browser,Browser error,Erreur du navigateur,Browserfout,Browserfehler
+ollama.details.timeout,Timeout limit,Délai maximal,Time-outlimiet,Zeitlimit
+ollama.details.seconds,{count} seconds,{count} secondes,{count} seconden,{count} Sekunden
+ollama.details.permission,Local network permission,Autorisation du réseau local,Toegang tot het lokale netwerk,Berechtigung für das lokale Netzwerk
+ollama.details.denied,Denied,Refusée,Geweigerd,Verweigert
+ollama.details.prompt,Permission not yet granted,Autorisation pas encore accordée,Nog geen toestemming gegeven,Berechtigung noch nicht erteilt
+ollama.details.granted,Granted,Accordée,Toegestaan,Erteilt
+ollama.details.origin,Site origin,Origine du site,Site-oorsprong,Website-Origin

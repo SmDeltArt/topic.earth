@@ -29,13 +29,28 @@ test('Quick Connect verifies the installed local model before submitting prompts
 
 test('Ollama diagnostics distinguish HTTP rejection from an opaque fetch failure', async () => {
   const refused = new OllamaConnectionManager(undefined, {
-    fetcher: async () => new Response(null, { status: 403 }),
+    fetcher: async target => new URL(target).pathname === '/api/version'
+      ? Response.json({ version: 'fixture' })
+      : new Response(null, { status: 403, statusText: 'Forbidden' }),
   });
-  await assert.rejects(refused.discover(), { code: 'http', status: 403 });
+  await assert.rejects(refused.discover(), error => {
+    assert.equal(error.code, 'http');
+    assert.equal(error.status, 403);
+    assert.deepEqual(error.details, {
+      method: 'GET', endpoint: 'http://127.0.0.1:11434/api/tags', statusText: 'Forbidden',
+    });
+    return true;
+  });
   const blocked = new OllamaConnectionManager(undefined, {
     fetcher: async () => { throw new TypeError('Fetch failed'); },
   });
-  await assert.rejects(blocked.discover(), { code: 'network' });
+  await assert.rejects(blocked.discover(), error => {
+    assert.equal(error.code, 'network');
+    assert.equal(error.status, 0);
+    assert.equal(error.details.endpoint, 'http://127.0.0.1:11434/api/version');
+    assert.equal(error.details.browserError, 'TypeError: Fetch failed');
+    return true;
+  });
   const malformed = new OllamaConnectionManager(undefined, { fetcher: async () => Response.json(null) });
   await assert.rejects(malformed.discover(), { code: 'response' });
 });
