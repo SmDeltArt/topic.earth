@@ -1,4 +1,40 @@
 key,en,fr,nl,de,es,ar,zh,el,hi,ja,ru,uk
+education.title,Educational Research,Recherche pédagogique,Educatief onderzoek,Bildungsrecherche
+education.query,Research question or search terms,Question ou mots-clés de recherche,Onderzoeksvraag of zoektermen,Forschungsfrage oder Suchbegriffe
+education.privacy,Only the search terms above are sent to public sources or your chosen search engine. Draft generation uses local Ollama.,Seuls les termes ci-dessus sont transmis aux sources publiques ou au moteur choisi. Ollama génère le brouillon en local.,Alleen de bovenstaande zoektermen gaan naar openbare bronnen of de gekozen zoekmachine. Ollama maakt het concept lokaal.,Nur die Suchbegriffe oben gehen an öffentliche Quellen oder die gewählte Suchmaschine. Ollama erstellt den Entwurf lokal.
+education.find,Scientific sources · Search,Chercher des sources scientifiques,Wetenschappelijke bronnen zoeken,Wissenschaftliche Quellen suchen
+education.browser,Browser search,Recherche dans le navigateur,Zoeken in de browser,Websuche im Browser
+education.engine,Search engine,Moteur de recherche,Zoekmachine,Suchmaschine
+education.open,Open search in a new tab,Ouvrir la recherche dans un nouvel onglet,Open de zoekopdracht in een nieuw tabblad,Suche in neuem Tab öffnen
+education.manual,Add a link and excerpt,Ajouter un lien et un extrait,Link en fragment toevoegen,Link und Auszug hinzufügen
+education.url,Source URL,URL de la source,Bron-URL,Quellen-URL
+education.sourceTitle,Source title (optional),Titre de la source (facultatif),Brontitel (optioneel),Quellentitel (optional)
+education.excerpt,Excerpt you selected,Extrait sélectionné,Geselecteerd fragment,Ausgewählter Auszug
+education.add,Add source,Ajouter la source,Bron toevoegen,Quelle hinzufügen
+education.collected,Collected sources,Sources collectées,Verzamelde bronnen,Gesammelte Quellen
+education.generate,AI generation,Génération IA,AI-generatie,KI-Erstellung
+education.draft,Draft with Ollama,Rédiger avec Ollama,Concept maken met Ollama,Entwurf mit Ollama erstellen
+education.apply,Use in Topic Story,Utiliser dans Topic Story,Gebruik in Topic Story,In Topic Story übernehmen
+education.local,Local model,Modèle local,Lokaal model,Lokales Modell
+education.quick,Ollama Quick Connect,Connexion rapide Ollama,Ollama Snel verbinden,Ollama Schnellverbindung
+education.needsOllama,Connect a local model in Ollama Quick Connect to draft from these sources.,Connectez un modèle local dans Ollama Quick Connect pour rédiger à partir de ces sources.,Verbind een lokaal model in Ollama Snel verbinden om met deze bronnen een concept te maken.,In Ollama Schnellverbindung ein lokales Modell verbinden und aus diesen Quellen einen Entwurf erstellen.
+education.crossref-abstract,Crossref · retrieved abstract,Crossref · résumé récupéré,Crossref · opgehaald abstract,Crossref · abgerufene Zusammenfassung
+education.crossref-metadata,Crossref · publication metadata,Crossref · métadonnées de publication,Crossref · publicatiemetadata,Crossref · Publikationsmetadaten
+education.nasa-dataset,NASA · public dataset,NASA · données publiques,NASA · openbare dataset,NASA · öffentlicher Datensatz
+education.manual-excerpt,User-supplied excerpt,Extrait fourni par l’utilisateur,Door de gebruiker toegevoegd fragment,Vom Nutzer bereitgestellter Auszug
+education.remove,Remove source,Retirer la source,Bron verwijderen,Quelle entfernen
+education.needsQuery,Enter a research question or search terms.,Saisissez une question ou des mots-clés.,Voer een onderzoeksvraag of zoektermen in.,Eine Forschungsfrage oder Suchbegriffe eingeben.
+education.opened,Search opened. Paste an excerpt and its source link below.,La recherche est ouverte. Collez ci-dessous un extrait et son lien.,Zoekopdracht geopend. Plak hieronder een fragment en de bijbehorende bronlink.,Suche geöffnet. Unten einen Auszug und den Quellenlink einfügen.
+education.finding,Querying public scientific sources…,Interrogation des sources scientifiques publiques…,Openbare wetenschappelijke bronnen zoeken…,Öffentliche wissenschaftliche Quellen werden abgefragt…
+education.found,Review the collected sources.,Vérifiez les sources collectées.,Bekijk de verzamelde bronnen.,Gesammelte Quellen prüfen.
+education.insufficient,Coverage is limited. Try Browser Search or add a source excerpt.,La couverture est limitée. Essayez la recherche dans le navigateur ou ajoutez un extrait.,Beperkte dekking. Zoek in de browser of voeg een fragment toe.,Die Quellenlage ist dünn. Im Browser suchen oder einen Auszug hinzufügen.
+education.unavailable,Unavailable:,Indisponible :,Niet beschikbaar:,Nicht verfügbar:
+education.needsManual,Enter a valid source URL and a selected excerpt.,Saisissez une URL valide et un extrait.,Voer een geldige bron-URL en een fragment in.,Eine gültige Quellen-URL und einen Auszug eingeben.
+education.limit,Remove a source before adding another.,Retirez une source avant d’en ajouter une autre.,Verwijder een bron voordat je er nog een toevoegt.,Vor dem Hinzufügen eine Quelle entfernen.
+education.added,Excerpt added for review.,Extrait ajouté pour vérification.,Fragment toegevoegd ter controle.,Auszug zur Prüfung hinzugefügt.
+education.generating,Drafting locally from excerpts and data…,Rédaction locale à partir des extraits et données…,Lokaal concept maken met fragmenten en gegevens…,Lokaler Entwurf aus Auszügen und Daten wird erstellt…
+education.review,Review the draft and references before using it.,Vérifiez le brouillon et les références avant de l’utiliser.,Controleer het concept en de verwijzingen voor gebruik.,Entwurf und Quellen vor der Übernahme prüfen.
+education.generationFailed,Ollama could not return a usable sourced draft. Check Quick Connect or try a shorter question.,Ollama n’a pas produit de brouillon exploitable avec sources. Vérifiez la connexion ou raccourcissez la question.,Ollama gaf geen bruikbaar concept met bronnen. Controleer de verbinding of probeer een kortere vraag.,Ollama konnte keinen brauchbaren Entwurf mit Quellen liefern. Verbindung prüfen oder eine kürzere Frage stellen.
 # Smart IceOff - topic.earth UI translations
 # Edit in a spreadsheet. Empty cells fall back to English.
 # Auto-generated rows use auto.* keys. Stable hand-authored keys stay unchanged.

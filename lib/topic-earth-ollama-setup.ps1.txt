@@ -1,0 +1,244 @@
+# topic.earth educational Ollama setup for Windows PowerShell 5.1+
+# Review this script before running it. Run from a normal PowerShell window.
+[CmdletBinding()]
+param()
+$ErrorActionPreference = 'Stop'
+$siteOrigin = '__TOPIC_EARTH_ORIGIN__'
+$requestedModels = @(__TOPIC_EARTH_MODELS__)
+$approvedModels = @('qwen2.5:3b', 'qwen2.5-coder:7b', 'llama3.1:8b')
+$productionOrigins = @('https://topic.earth', 'https://www.topic.earth')
+$previewPattern = '^https://topic-earth-[a-z0-9][a-z0-9-]*-smdeltart-team\.vercel\.app$'
+$port = 11434
+$loopback = "http://127.0.0.1:$port"
+
+function Throw-SetupError {
+    param([Management.Automation.ErrorRecord]$Record)
+    if ($Record.CategoryInfo.Category -eq 'PermissionDenied' -or
+        $Record.Exception -is [UnauthorizedAccessException] -or
+        ($Record.Exception.PSObject.Properties['StatusCode'] -and $Record.Exception.StatusCode -eq 'AccessDenied') -or
+        $Record.FullyQualifiedErrorId -match 'AccessDenied|0x80041003|0x80070005') {
+        throw 'Windows denied access. Right-click Start, choose Terminal (Admin), approve the prompt with the same Windows account, and run the setup command again in a PowerShell tab.'
+    }
+    throw $Record
+}
+
+function Get-PortOwners {
+    try { $connections = Get-NetTCPConnection -State Listen -ErrorAction Stop }
+    catch { Throw-SetupError $_ }
+    $ownerIds = $connections | Where-Object LocalPort -eq $port |
+        Select-Object -ExpandProperty OwningProcess -Unique
+    foreach ($ownerId in $ownerIds) {
+        $process = Get-Process -Id $ownerId -ErrorAction SilentlyContinue
+        [pscustomobject]@{ Id = $ownerId; Process = $process }
+    }
+}
+
+function Get-OllamaListener {
+    param([object[]]$Owners)
+    if ($Owners.Count -eq 0) { return }
+    foreach ($owner in $Owners) {
+        $processName = if ($owner.Process) { $owner.Process.ProcessName } else { 'unknown process' }
+        Write-Host "Port $port listener: $processName (PID $($owner.Id))."
+    }
+    $process = $Owners[0].Process
+    if ($Owners.Count -ne 1 -or -not $process -or $process.ProcessName -ne 'ollama') {
+        throw "Port $port is in use, and its sole owner could not be identified as Ollama. The existing listener remains running. Use your configured Ollama address in Quick Connect."
+    }
+    $process
+}
+
+function Test-OllamaSite {
+    param([string]$Origin)
+    try {
+        foreach ($endpoint in @('/api/version', '/api/tags')) {
+            $headers = @{}
+            if ($Origin) { $headers['Origin'] = $Origin }
+            $result = Invoke-WebRequest -UseBasicParsing -Uri ($loopback + $endpoint) -Headers $headers -MaximumRedirection 0 -TimeoutSec 5
+            if ($result.StatusCode -ne 200) { return 'Unavailable' }
+            if ($Origin -and ($result.Headers['Access-Control-Allow-Origin'] -join ',') -cne $Origin) {
+                Write-Warning "Ollama did not authorize $Origin on $endpoint."
+                return 'OriginRejected'
+            }
+            $payload = $result.Content | ConvertFrom-Json
+            if ($endpoint -eq '/api/version' -and -not $payload.version) { return 'Unavailable' }
+            if ($endpoint -eq '/api/tags' -and 'models' -notin $payload.PSObject.Properties.Name) { return 'Unavailable' }
+            if ($Origin) { Write-Host "Verified $Origin $endpoint" }
+        }
+        return 'Ready'
+    } catch {
+        Write-Warning $_.Exception.Message
+        if ($Origin -and $_.Exception.Response -and [int]$_.Exception.Response.StatusCode -eq 403) {
+            return 'OriginRejected'
+        }
+        return 'Unavailable'
+    }
+}
+
+function Start-LocalOllama {
+    param([string]$Executable, [string]$Origins)
+    if (@(Get-PortOwners).Count -ne 0) { throw "Port $port is now occupied. Run the assistant again to identify the listener." }
+    $previousHost = $env:OLLAMA_HOST
+    $previousOrigins = $env:OLLAMA_ORIGINS
+    try {
+        $env:OLLAMA_HOST = $loopback
+        $env:OLLAMA_ORIGINS = $Origins
+        $started = Start-Process -FilePath $Executable -ArgumentList 'serve' -WindowStyle Hidden -PassThru
+    } finally {
+        $env:OLLAMA_HOST = $previousHost
+        $env:OLLAMA_ORIGINS = $previousOrigins
+    }
+    for ($attempt = 0; $attempt -lt 12; $attempt++) {
+        Start-Sleep -Seconds 1
+        $listener = Get-OllamaListener -Owners @(Get-PortOwners)
+        if ($listener -and $listener.Id -ne $started.Id) { throw 'A different Ollama process took the port. Run the assistant again.' }
+        if ($listener -and (Test-OllamaSite $siteOrigin) -eq 'Ready') { return }
+    }
+    throw 'Ollama did not become ready. See Quick Connect for browser and server diagnostics.'
+}
+
+function Restart-LocalOllama {
+    param($Listener, [string]$Executable, [string]$Origins)
+    $processStartedAt = try { $Listener.StartTime } catch { $null }
+    $trayExecutable = Join-Path (Split-Path -Parent $Executable) 'ollama app.exe'
+    $tray = Get-Process -Name 'ollama app' -ErrorAction SilentlyContinue |
+        Where-Object { -not $_.Path -or $_.Path -eq $trayExecutable }
+    Write-Host 'Restarting Ollama can interrupt active requests or model downloads.'
+    if ((Read-Host 'Type RESTART to restart the verified Ollama listener') -cne 'RESTART') { return $false }
+
+    $current = Get-OllamaListener -Owners @(Get-PortOwners)
+    if (-not $current -or $current.Id -ne $Listener.Id -or
+        ($processStartedAt -and $current.StartTime -ne $processStartedAt)) {
+        throw 'The listener changed while waiting for confirmation. Run the assistant again.'
+    }
+    $status = Test-OllamaSite $siteOrigin
+    if ($status -eq 'Ready') { return $true }
+    if ($status -ne 'OriginRejected' -or (Test-OllamaSite '') -ne 'Ready') {
+        throw 'Ollama did not confirm an origin mismatch before restart. See Quick Connect for diagnostics.'
+    }
+
+    $consoleVerified = $false
+    if (-not $tray -and $processStartedAt) {
+        $instance = Get-CimInstance -ClassName Win32_Process -Filter "ProcessId = $($current.Id)" -ErrorAction SilentlyContinue
+        $owner = if ($instance) { Invoke-CimMethod -InputObject $instance -MethodName GetOwnerSid -ErrorAction SilentlyContinue }
+        $userSid = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+        $processPath = if ($current.Path) { $current.Path } else { $instance.ExecutablePath }
+        $consoleVerified = $processPath -eq $Executable -and $owner -and $owner.ReturnValue -eq 0 -and
+            $owner.Sid -eq $userSid -and $instance.CommandLine -match '^(?:"[^"]+"|[^"\s]+)\s+serve\s*$'
+    }
+
+    if (-not $consoleVerified) {
+        Write-Host 'Quit Ollama from the Windows system tray or stop it in the terminal or app that launched it.'
+        Write-Host 'The assistant can start the local server once the port is free.'
+        [void](Read-Host 'Press Enter after quitting Ollama')
+    } else {
+        # Retain this specific process handle and recheck the port before stopping it.
+        try { [void]$current.Handle }
+        catch { Throw-SetupError $_ }
+        $confirmed = Get-OllamaListener -Owners @(Get-PortOwners)
+        if (-not $confirmed -or $confirmed.Id -ne $current.Id -or $confirmed.StartTime -ne $processStartedAt) {
+            throw 'The listener changed before restart. Run the assistant again.'
+        }
+        try { Stop-Process -InputObject $current -ErrorAction Stop }
+        catch { Throw-SetupError $_ }
+        [void]$current.WaitForExit(5000)
+    }
+    Start-LocalOllama -Executable $Executable -Origins $Origins
+    return $true
+}
+
+if ($siteOrigin -notin $productionOrigins -and $siteOrigin -cnotmatch $previewPattern) {
+    throw 'Open the setup assistant from topic.earth or its trusted Vercel Preview.'
+}
+foreach ($model in $requestedModels) {
+    if ($model -cnotin $approvedModels) { throw "Unexpected model: $model" }
+}
+
+$owners = @(Get-PortOwners)
+$standardPath = Join-Path $env:LOCALAPPDATA 'Programs\Ollama\ollama.exe'
+$ollama = Get-Command ollama.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $ollama) {
+    if (Test-Path -LiteralPath $standardPath -PathType Leaf) {
+        $ollama = Get-Command $standardPath -CommandType Application
+    }
+}
+$listener = Get-OllamaListener -Owners $owners
+if (-not $listener) { Write-Host "Port $port is free." }
+if ($listener -and -not $ollama) {
+    if ($listener.Path -and (Test-Path -LiteralPath $listener.Path -PathType Leaf)) {
+        $ollama = Get-Command $listener.Path -CommandType Application
+    } else {
+        throw 'Ollama is already listening, but its executable could not be located. Use Quick Connect, or open a fresh PowerShell window after locating the existing installation.'
+    }
+}
+
+$trustedOrigins = @($productionOrigins + $siteOrigin | Select-Object -Unique)
+Write-Host 'This adds the listed origins to your Windows user setting for Ollama.'
+$trustedOrigins | ForEach-Object { Write-Host "  $_" }
+Write-Host 'Ollama and selected models are installed only after a separate confirmation.'
+Write-Host 'Model storage and execution policy stay as configured. Any server started here listens on loopback.'
+if ((Read-Host 'Type YES to continue') -cne 'YES') { return }
+
+if (-not $ollama) {
+    Write-Host 'Official installer and manual instructions: https://ollama.com/download/windows'
+    if ((Read-Host 'Install Ollama with WinGet using its verified installer? Type YES') -ceq 'YES') {
+        if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) {
+            throw 'WinGet is unavailable. Use the official installer, then run this script again.'
+        }
+        & winget.exe install --id Ollama.Ollama --exact --source winget
+        if ($LASTEXITCODE -ne 0) { throw "WinGet installation failed (exit $LASTEXITCODE)." }
+        $ollama = Get-Command ollama.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $ollama -and (Test-Path -LiteralPath $standardPath -PathType Leaf)) {
+            $ollama = Get-Command $standardPath -CommandType Application
+        }
+    }
+    if (-not $ollama) { throw 'Open a fresh PowerShell after installing Ollama, then run this script again.' }
+}
+Write-Host "Found Ollama at $($ollama.Source)"
+$listener = Get-OllamaListener -Owners @(Get-PortOwners)
+
+$currentOrigins = foreach ($scope in @('User', 'Machine', 'Process')) {
+    $value = [Environment]::GetEnvironmentVariable('OLLAMA_ORIGINS', $scope)
+    if ($value) { $value -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ } }
+}
+$updatedOrigins = (@($currentOrigins) + $trustedOrigins | Select-Object -Unique) -join ','
+if ($updatedOrigins -cne [Environment]::GetEnvironmentVariable('OLLAMA_ORIGINS', 'User')) {
+    [Environment]::SetEnvironmentVariable('OLLAMA_ORIGINS', $updatedOrigins, 'User')
+}
+
+if (-not $listener) {
+    if ((Read-Host "Type START to start Ollama on port $port") -cne 'START') { return }
+    Start-LocalOllama -Executable $ollama.Source -Origins $updatedOrigins
+} else {
+    $status = Test-OllamaSite $siteOrigin
+    if ($status -eq 'OriginRejected' -and (Test-OllamaSite '') -eq 'Ready') {
+        if (-not (Restart-LocalOllama -Listener $listener -Executable $ollama.Source -Origins $updatedOrigins)) { return }
+    } elseif ($status -ne 'Ready') {
+        throw 'The running Ollama server could not be verified. See Quick Connect for diagnostics before restarting it.'
+    }
+}
+foreach ($origin in $trustedOrigins) {
+    if ($origin -cne $siteOrigin -and (Test-OllamaSite $origin) -ne 'Ready') {
+        Write-Warning "Ollama has not verified $origin. A restart may still be needed for that site."
+    }
+}
+
+if ($requestedModels.Count -gt 0) {
+    Write-Host ('Selected model downloads: ' + ($requestedModels -join ', '))
+    if ((Read-Host 'Type YES to download the selected models') -ceq 'YES') {
+        $listener = Get-OllamaListener -Owners @(Get-PortOwners)
+        if (-not $listener -or (Test-OllamaSite $siteOrigin) -ne 'Ready') { throw 'The verified local Ollama server is no longer available.' }
+        # Restrict CLI requests to the local server verified above, in this process only.
+        $previousHost = $env:OLLAMA_HOST
+        try {
+            $env:OLLAMA_HOST = $loopback
+            foreach ($model in $requestedModels) {
+                & $ollama.Source pull $model
+                if ($LASTEXITCODE -ne 0) { Write-Warning "Could not download $model (exit $LASTEXITCODE)." }
+            }
+        } finally {
+            $env:OLLAMA_HOST = $previousHost
+        }
+        [void](Test-OllamaSite $siteOrigin)
+    }
+}
+Write-Host "Return to $siteOrigin/ollama-install-guide.html. Select Check Ollama, then choose a model and Connect."

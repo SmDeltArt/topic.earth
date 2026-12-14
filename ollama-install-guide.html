@@ -26,6 +26,10 @@
     code { overflow-wrap: anywhere; color: #d3efff; }
     .actions { margin-top: .75rem; }
     .status { overflow-wrap: anywhere; }
+    #model-installations label { font-weight: normal; }
+    #model-installations input { width: auto; min-height: auto; margin: 0 .4rem 0 0; }
+    #setup-preview, #setup-command { display: block; box-sizing: border-box; width: 100%; resize: vertical; font: .85rem/1.45 monospace; color: inherit; background: #101622; }
+    #setup-preview { min-height: 12rem; }
     #error-details { background: transparent; margin: .4rem 0; }
     #error-details summary { font-size: .9rem; padding: .35rem .55rem; }
     #error-items { margin: 0 .55rem .55rem; font-size: .85rem; }
@@ -40,6 +44,7 @@
   <main>
     <header>
       <h1 data-i18n="title">Ollama · Quick Connect</h1>
+      <a href="/api-settings.html" target="_blank" rel="noopener noreferrer" data-i18n="settings">topic.earth API Settings</a>
     </header>
     <details id="check" open>
       <summary data-i18n="check">Check</summary>
@@ -53,6 +58,8 @@
         <input id="host" type="url" autocomplete="off" spellcheck="false">
         <label for="models" data-i18n="models">Installed local models</label>
         <select id="models" disabled></select>
+        <p id="model-capabilities" class="status" hidden></p>
+        <p id="cloud-models" class="status" hidden></p>
         <p id="saved" class="status"></p>
         <div class="actions">
           <button id="refresh" type="button" data-i18n="refresh">Check Ollama</button>
@@ -71,13 +78,31 @@
           <li data-i18n="mac">macOS: install Ollama in Applications and open it.</li>
           <li><a href="https://ollama.com/download/linux" target="_blank" rel="noopener noreferrer" data-i18n="linux">Linux: follow the official installation steps.</a></li>
         </ul>
-        <ul>
-          <li><code>ollama pull qwen2.5-coder:7b</code> · <span data-i18n="recommendCoder">4.7 GB download. Recommended for Topic Story HTML and coding.</span></li>
-          <li><code>ollama pull qwen2.5:3b</code> · <span data-i18n="recommendSmall">1.9 GB download. A smaller option for short drafts and summaries.</span></li>
-        </ul>
+        <p data-i18n="modelsHelp">Choose models for the Windows assistant, or run the listed commands manually on Windows, Linux or macOS.</p>
+        <div id="model-installations"></div>
+        <details id="windows-setup">
+          <summary data-i18n="windowsSetup">Optional Windows setup assistant</summary>
+          <div class="content">
+            <p data-i18n="scriptHelp">Review and download the script first. Copy the command and paste it into a PowerShell tab in Windows Terminal.</p>
+            <textarea id="setup-preview" readonly spellcheck="false" aria-label="PowerShell"></textarea>
+            <p id="setup-status" role="status"></p>
+            <a id="download-setup" download="topic-earth-ollama-setup.ps1" hidden data-i18n="downloadSetup">Download PowerShell setup</a>
+            <div id="setup-launch" hidden>
+              <label for="setup-command" data-i18n="setupCommand">PowerShell command</label>
+              <textarea id="setup-command" rows="3" readonly spellcheck="false"></textarea>
+              <div class="actions">
+                <button id="copy-setup-command" type="button"><span aria-hidden="true">⧉</span> <span data-i18n="copySetup">Copy command</span></button>
+                <span id="copy-setup-status" role="status"></span>
+              </div>
+              <p data-i18n="setupConfirm">Type YES when the assistant asks to continue. Type RESTART only if you want to restart Ollama.</p>
+              <p data-i18n="setupAdmin">If you get Access denied, right-click the Windows Start icon and choose Terminal (Admin). Approve the Windows prompt with the same account, then paste the command into a PowerShell tab.</p>
+            </div>
+          </div>
+        </details>
         <p data-i18n="origin">Add this exact site origin to the existing comma-separated OLLAMA_ORIGINS value, then restart Ollama. Keep the loopback binding.</p>
         <p><code id="origin"></code> · <a href="https://docs.ollama.com/faq#how-can-i-allow-additional-web-origins-to-access-ollama" target="_blank" rel="noopener noreferrer" data-i18n="corsDocs">Ollama origin instructions</a></p>
-        <p data-i18n="permissions">Use Check Ollama and allow local or loopback network access if the browser asks. If you previously denied it, change this site's permission in the browser's site settings.</p>
+        <p data-i18n="permissions">In Chrome, Brave or Edge, open this site’s permissions and allow Local network or Loopback access. In Firefox, use the permission prompt or the address-bar permissions panel.</p>
+        <p id="detached-check" hidden><a href="/ollama-install-guide.html" target="_blank" rel="noopener noreferrer" data-i18n="detached">Open Quick Connect in a separate tab to check iframe restrictions</a></p>
         <button id="retry" type="button" data-i18n="retry">Retry connection</button>
       </div>
     </details>
@@ -91,15 +116,8 @@
         </div>
       </div>
     </details>
-    <details>
-      <summary data-i18n="webSearch">Web search · Perplexity</summary>
-      <div class="content">
-        <p data-i18n="webSearchHelp">For live sources, select Perplexity as your text provider in API Settings and save your personal API key. Disconnect Ollama above to switch to the saved provider.</p>
-        <a href="/api-settings.html#freeTextApi" target="_blank" rel="noopener noreferrer" data-i18n="settings">API Settings</a>
-      </div>
-    </details>
   </main>
   <script src="/shared/smart-ai-api-bridge.js?v=ollama-quick-connect-20261213"></script>
-  <script type="module" src="/lib/ollama-quick-connect.mjs?v=20261213-model-report"></script>
+  <script type="module" src="/lib/ollama-quick-connect.mjs?v=p7-terminal-copy"></script>
 </body>
 </html>

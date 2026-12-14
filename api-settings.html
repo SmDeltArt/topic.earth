@@ -4,14 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Restricted edition head: local icons only, not indexed -->
-    <title>CAD-DELTAI API Settings</title>
+    <title>topic.earth API Settings</title>
     <meta name="description" content="Configure your own AI provider keys and local models. Keys stay on this device." />
     <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content="#000000" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="icon" type="image/x-icon" href="./api-settings/assets/favicon/favicon.ico" />
-    <link rel="icon" type="image/svg+xml" sizes="any" href="./api-settings/assets/favicon/favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./api-settings/assets/favicon/apple-touch-icon-180.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/assets/logo/local/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/local/apple-touch-180.png" />
     <script>
       if (new URLSearchParams(location.search).get("portable") === "true")
         document.documentElement.classList.add("portable-mode");
@@ -1206,8 +1205,8 @@
           <span class="header-title-text">
             <img
               id="apiSettingsBrandLogo"
-              src="api-settings/cad-deltai-logo-128.svg"
-              alt="CAD-ΔI"
+              src="/assets/logo/local/favicon.svg"
+              alt=""
               style="
                 height: 2em;
                 width: auto;
@@ -1216,10 +1215,7 @@
                 object-fit: contain;
               "
             />
-            <span
-              >CAD-<span class="delta-i-text" id="titleDeltaI">ΔI</span> API
-              Settings</span
-            >
+            <span>topic.earth API Settings</span>
           </span>
           <span id="apiSettingsVersionBadge" aria-label="Version 2.3" style="font-size: 0.4em; color: #4ade80; font-weight: 300; margin-left: 8px; opacity: 0.8; cursor: default; user-select: none;">v2.3 ✅</span>
         </h1>
@@ -1230,7 +1226,7 @@
 
       <div class="api-settings-container">
         <section class="portable-ollama-card" aria-labelledby="portableOllamaTitle">
-          <h2 id="portableOllamaTitle"><img src="api-settings/cad-deltai-logo-128.svg" alt="" aria-hidden="true" />Free local AI for learning</h2>
+          <h2 id="portableOllamaTitle">Free local AI for learning</h2>
           <p>
             Ollama runs on this computer, needs no API key, and keeps classroom prompts local.
             Install it, add any model that fits the computer, then let this page detect it.
@@ -1551,6 +1547,7 @@
                       value="perplexity-free"
                       data-key-format="pplx-"
                       data-free-key="true"
+                      hidden
                     >
                       Perplexity Free
                     </option>
@@ -4222,7 +4219,7 @@
       ];
     </script>
 
-    <script src="api-settings/src/api-settings.js?v=ollama-quick-connect-20261213"></script>
+    <script src="api-settings/src/api-settings.js?v=topic-earth-settings"></script>
     <script src="api-settings/src/restricted-edition-ui.js?v=20261211-restricted2"></script>
     <script type="module" src="api-settings/src/api-model-updater.js?v=ollama-quick-connect-20261213"></script>
 

@@ -3211,7 +3211,6 @@ function updateProviderUIElements(config, provider) {
       groq: "https://console.groq.com/keys",
       "together-ai": "https://api.together.xyz/settings/api-keys",
       huggingface: "https://huggingface.co/settings/tokens",
-      "perplexity-free": "https://www.perplexity.ai/settings/api",
       cerebras: "https://cloud.cerebras.ai/platform",
       "fireworks-ai": "https://fireworks.ai/api-keys",
 
@@ -3253,6 +3252,7 @@ function updateProviderUIElements(config, provider) {
       linkElement.style.color = "#3b82f6";
       linkElement.style.textDecoration = "none";
     } else {
+      linkElement.removeAttribute("href");
       linkElement.style.display = "none";
     }
   }
@@ -3834,7 +3834,6 @@ function setupTextAPIHandlers() {
         freeTextHint.textContent = "";
       } else {
         freeTextKey.style.display = "block";
-        freeTextLink.style.display = "block";
         freeTextHint.style.display = "block";
         freeTextHint.textContent = keyFormat
           ? `Key format: ${keyFormat}...`
@@ -3847,7 +3846,6 @@ function setupTextAPIHandlers() {
           huggingface: "https://huggingface.co/settings/tokens",
           "google-free": "https://aistudio.google.com/app/apikey",
           "deepseek-free": "https://platform.deepseek.com/api_keys",
-          "perplexity-free": "https://www.perplexity.ai/settings/api",
           "replicate-free": "https://replicate.com/account/api-tokens",
           cerebras: "https://cloud.cerebras.ai/platform",
           "fireworks-ai": "https://fireworks.ai/account/api-keys",
@@ -3856,6 +3854,10 @@ function setupTextAPIHandlers() {
         if (apiLinks[apiValue]) {
           freeTextLink.href = apiLinks[apiValue];
           freeTextLink.textContent = "Get Free API Key";
+          freeTextLink.style.display = "block";
+        } else {
+          freeTextLink.removeAttribute("href");
+          freeTextLink.style.display = "none";
         }
       }
 
@@ -9144,7 +9146,7 @@ function initAnimatedFavicon() {
       }
 
       // Use the canonical product name in the browser tab.
-      document.title = "CAD-DELTAI API Settings";
+      document.title = "topic.earth API Settings";
 
       console.log(
         `🔺 Delta favicon stopped at ${finalPosition.name} (${finalPosition.rotation}°)`,

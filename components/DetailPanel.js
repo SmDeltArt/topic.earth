@@ -1,4 +1,5 @@
 import {renderMusicControls} from '../lib/music-player.mjs';
+import { parseGistempText } from '../lib/climate-indicators.js';
 import { carbonHistoryTime } from '../lib/carbon-history-timeline.mjs?v=chronos-v001';
 import { downloadUserStorageArchive, clearExportedReadingContent } from '../lib/user-storage-export.mjs';
 import { CARBON_HISTORY_VIDEOS, isCarbonHistoryTopic, renderCarbonHistoryVideo, mountCarbonHistoryVideo } from '../lib/carbon-history-video.mjs?v=20261210-reader';
@@ -40,7 +41,7 @@ import {
   getAdminTopicExportSummary
 } from '../lib/topic-exporter.js?v=local-admin-20261016';
 
-const CAD_DELTAI_BRAND_LOGO_URL = 'https://res.cloudinary.com/dsbfcgtdv/image/upload/v1795802858/smai-cad-deltai-brand-favicon-animated-48x48-en-v001_zdlkgt.svg';
+const TOPIC_EARTH_SETTINGS_ICON = '/assets/logo/local/favicon.svg';
 
 /**
  * Detail panel component
@@ -3866,6 +3867,77 @@ Return a brief summary (3-4 sentences) of the latest news, updates, or developme
     };
   }
 
+  educationalResearchSlot() {
+    return `<details class="education-research" data-education-research>
+      <summary>${this.escapeHtml(this.t('education.title'))}</summary>
+    </details>`;
+  }
+
+  bindEducationalResearch(content, { topic = null, composer = false } = {}) {
+    const panel = content.querySelector('[data-education-research]');
+    if (!panel) return;
+    const activate = async () => {
+      if (!panel.open) return;
+      panel.removeEventListener('toggle', activate);
+      try {
+        const { mountEducationalResearch } = await import('../lib/educational-research-panel.mjs?v=p7-education');
+        if (!panel.isConnected) return;
+        mountEducationalResearch(panel, {
+          t: key => this.t('education.' + key),
+          language: this.getResearchResponseLanguage().name,
+          readNasa: parseGistempText,
+          getProvider: () => Settings.get().aiUpdatesUseLinkedApi ? window.ourEarthAI?.getTextConfig?.() : null,
+          reference: topic,
+          onApply: story => this.applyEducationalStory(story, composer),
+        });
+      } catch {
+        const message = document.createElement('p');
+        message.textContent = this.t('education.unavailable');
+        panel.append(message);
+      }
+    };
+    panel.addEventListener('toggle', activate);
+  }
+
+  applyEducationalStory({ title, summary, html, sources, reference }, composer) {
+    if (composer && this.mode !== 'create-topic') return;
+    if (composer) {
+      this.saveFormState();
+    } else if (reference && AppAccess.canModifyTopic(reference)) {
+      this.currentPoint = reference;
+      this.editTopic();
+    } else {
+      this.showSourceSearchTopic();
+      if (reference?.category) this.topicFormState.category = reference.category;
+    }
+
+    const previous = this.normalizeTopicStory(this.topicFormState.topicStory);
+    const storyHtml = this.sanitizeStoryHtml(previous.html ? previous.html + '\n' + html : html);
+    if (!storyHtml) return;
+    this.topicFormState.title ||= title;
+    this.topicFormState.summary ||= summary;
+    const existing = new Set((this.topicSources || []).map(source => source.url));
+    this.topicSources = [...(this.topicSources || []), ...sources.filter(source => !existing.has(source.url)).map(source => ({
+      name: source.title,
+      url: source.url,
+      category: 'scientific',
+      summary: source.extract,
+      organization: source.organization,
+      publishedAt: source.publishedAt,
+      retrievedAt: source.retrievedAt,
+      researchMethod: source.method,
+      verified: false,
+    }))];
+    this.topicFormState.topicStory = {
+      ...previous, enabled: true, title: previous.title || title,
+      html: storyHtml, sanitizedHtml: storyHtml, updatedAt: new Date().toISOString(),
+    };
+    this.topicStoryDraft = this.topicFormState.topicStory;
+    this.invalidateStoryReview();
+    this.topicBuilderTab = 'story';
+    this.renderCreateTopic({ preserveState: true });
+  }
+
   renderResearch() {
     const content = this.container.querySelector('#detail-content');
     const layer = this.layers.find(l => l.id === this.currentPoint.category);
@@ -3974,7 +4046,9 @@ Return a brief summary (3-4 sentences) of the latest news, updates, or developme
       </div>
       
       <div id="research-output" class="research-output hidden"></div>
+      ${this.educationalResearchSlot()}
     `;
+    this.bindEducationalResearch(content, { topic: this.currentPoint });
   }
 
   getResearchData() {
@@ -5530,6 +5604,7 @@ Return a brief summary (3-4 sentences) of the latest news, updates, or developme
 
       ${meteoConfirmationHtml}
       ${smartSourceHtml}
+      ${this.educationalResearchSlot()}
 
       <div class="news-search-panel topic-update-editor">
         <div class="form-group">
@@ -5566,6 +5641,7 @@ Return a brief summary (3-4 sentences) of the latest news, updates, or developme
         </div>
       </div>
     `;
+    this.bindEducationalResearch(content, { topic });
   }
 
   buildCurrentTopicWebSearch(topic = {}) {
@@ -5798,8 +5874,10 @@ Return a brief summary (3-4 sentences) of the latest news, updates, or developme
         </button>
       </div>
       
+      ${this.educationalResearchSlot()}
       <div id="news-update-content" class="hidden"></div>
     `;
+    this.bindEducationalResearch(content);
     
     // Add event listener for run button
     const runBtn = content.querySelector('[data-action="run-news-update"]');
@@ -8285,6 +8363,7 @@ Skip categories with no significant news. Return ONLY the JSON, no other text.`;
 
           <div class="research-settings-section" data-tutorial-id="topic-evidence-editor">
             <div class="section-label">Evidence Links</div>
+            ${this.educationalResearchSlot()}
             <button type="button" class="btn-primary-alt" data-action="toggle-source-editor" style="margin-top: 12px; width: 100%;">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="display: inline-block; margin-right: 6px;">
                 <path d="M1 10L1 13L4 13L11.5 5.5L8.5 2.5L1 10Z" stroke="currentColor" stroke-width="1.5" fill="none"/>
@@ -8388,6 +8467,7 @@ Skip categories with no significant news. Return ONLY the JSON, no other text.`;
       </form>
     `;
 
+    this.bindEducationalResearch(content, { composer: true });
     // Handle monitoring tab switches
     this.container.addEventListener('click', (e) => {
       if (e.target.classList.contains('monitoring-tab')) {
@@ -12476,7 +12556,7 @@ Rules:
           <div class="api-settings-launch-actions">
             <button class="btn-secondary" data-action="refresh-ai-api-settings">${this.escapeHtml(t('settings.refreshLinkedModels'))}</button>
             <button class="btn-primary api-settings-open-btn" data-action="open-api-settings-window">
-              <img src="${CAD_DELTAI_BRAND_LOGO_URL}" alt="" aria-hidden="true">
+              <img src="${TOPIC_EARTH_SETTINGS_ICON}" alt="" aria-hidden="true">
               <span>${this.escapeHtml(t('settings.apiSettingsButton'))}</span>
             </button>
           </div>
