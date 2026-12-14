@@ -101,6 +101,19 @@ test('file transcription requires a personal speech provider', async () => {
   }), /configured OpenAI\/ElevenLabs STT/);
 });
 
+test('Quick Connect links to topic.earth Settings and hides external provider setup links', async () => {
+  const [guide, panel, controls] = await Promise.all([
+    read('ollama-install-guide.html'),
+    read('api-settings.html'),
+    read('api-settings/src/api-settings.js'),
+  ]);
+  assert.match(guide, /href="\/api-settings\.html"[^>]*>topic\.earth API Settings<\/a>/);
+  assert.doesNotMatch(guide, /Perplexity|caddeltai\.com/i);
+  assert.match(panel, /<title>topic\.earth API Settings<\/title>/);
+  assert.match(panel, /<option\s+value="perplexity-free"[^>]*\bhidden\b/);
+  assert.doesNotMatch(controls, /https:\/\/www\.perplexity\.ai\/settings\/api/);
+});
+
 
 test('main Settings routes User and offline Admin to Ollama and online Admin to restricted Settings', async () => {
   const panelSource = (await read('components/DetailPanel.js'))

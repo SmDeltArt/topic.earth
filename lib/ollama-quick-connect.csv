@@ -1,6 +1,6 @@
 key,en,fr,nl,de
 ollama.title,Ollama · Quick Connect,Ollama · Connexion rapide,Ollama · Snel verbinden,Ollama · Schnellverbindung
-ollama.settings,API Settings,Paramètres API,API-instellingen,API-Einstellungen
+ollama.settings,topic.earth API Settings,Paramètres API de topic.earth,API-instellingen van topic.earth,API-Einstellungen von topic.earth
 ollama.check,Check,Vérifier,Controleren,Prüfen
 ollama.host,Local server,Serveur local,Lokale server,Lokaler Server
 ollama.models,Installed local models,Modèles locaux installés,Geïnstalleerde lokale modellen,Installierte lokale Modelle

@@ -41,7 +41,7 @@ import {
   getAdminTopicExportSummary
 } from '../lib/topic-exporter.js?v=local-admin-20261016';
 
-const CAD_DELTAI_BRAND_LOGO_URL = 'https://res.cloudinary.com/dsbfcgtdv/image/upload/v1795802858/smai-cad-deltai-brand-favicon-animated-48x48-en-v001_zdlkgt.svg';
+const TOPIC_EARTH_SETTINGS_ICON = '/assets/logo/local/favicon.svg';
 
 /**
  * Detail panel component
@@ -12556,7 +12556,7 @@ Rules:
           <div class="api-settings-launch-actions">
             <button class="btn-secondary" data-action="refresh-ai-api-settings">${this.escapeHtml(t('settings.refreshLinkedModels'))}</button>
             <button class="btn-primary api-settings-open-btn" data-action="open-api-settings-window">
-              <img src="${CAD_DELTAI_BRAND_LOGO_URL}" alt="" aria-hidden="true">
+              <img src="${TOPIC_EARTH_SETTINGS_ICON}" alt="" aria-hidden="true">
               <span>${this.escapeHtml(t('settings.apiSettingsButton'))}</span>
             </button>
           </div>

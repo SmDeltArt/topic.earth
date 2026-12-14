@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topic-earth-shell-v74-ollama-terminal-copy';
+const CACHE_NAME = 'topic-earth-shell-v75-topic-settings';
 const APP_SHELL = [
   './lib/weather-models.mjs?v=weather-mesh-20261015',
   './assets/models/weather-symbols.glb?v=weather-mesh-20261015',
