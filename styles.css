@@ -9343,7 +9343,7 @@ body.regional-mode #layer-panel {
 #top-bar { justify-content: flex-start; gap: 8px; }
 #top-bar .logo { margin-right: auto; }
 #top-bar .layer-filter-group, #top-bar .top-actions { gap: 8px; margin: 0; }
-#scene-interaction-controls { position: absolute; right: 24px; top: calc(var(--top-bar-height) + 10px); z-index: 75; }
+#scene-interaction-controls { position: absolute; left: 24px; right: auto; top: calc(var(--top-bar-height) + 10px); z-index: 75; }
 #scene-interaction-controls[hidden] { display: none; }
 #scene-interaction-controls .mode-toggle-btn { margin: 0; min-height: 34px; background: rgba(20,24,36,.92); }
 #scene-interaction-controls .header-label { display: inline; }
@@ -9373,7 +9373,7 @@ body.topic-mode-space #layer-panel { top: calc(var(--top-bar-height) + 84px); ma
   #top-bar, #top-bar .layer-filter-group, #top-bar .top-actions { gap: 6px; }
 }
 @media (max-width: 768px) {
-  #scene-interaction-controls { right: 54px; }
+  #scene-interaction-controls { left: 12px; right: auto; }
   #scene-interaction-controls .mode-toggle-btn { padding: 5px 8px; font-size: 10px; }
   #layer-panel { left: 12px; right: auto; top: calc(var(--top-bar-height) + 54px); bottom: 12px; width: min(42vw, 240px); max-height: calc(100dvh - var(--top-bar-height) - 66px); }
   #layer-panel.collapsed { width: 80px; }
@@ -9411,7 +9411,7 @@ body.topic-mode-space #layer-panel { top: calc(var(--top-bar-height) + 84px); ma
 .settings-owner-workspace button { margin: 4px 4px 4px 0; }
 .settings-access-unlock:focus-visible { outline: 1px solid var(--accent); }
 @media (max-width: 420px) {
- #scene-interaction-controls { left: 12px; right: 52px; gap: 4px; justify-content: flex-end; }
+ #scene-interaction-controls { left: 12px; right: 52px; gap: 4px; justify-content: flex-start; }
  .scene-map-btn { padding: 4px 6px; min-width: 30px; font-size: 10px; }
 }
 
@@ -9573,7 +9573,7 @@ body.regional-map-search-open #layer-panel:not(.closed) {
         left: 12px;
         right: 12px;
         flex-wrap: wrap;
-        justify-content: flex-end;
+        justify-content: flex-start;
         gap: 8px 4px;
     }
     #scene-interaction-controls > button { flex-shrink: 0; }
@@ -9729,11 +9729,11 @@ body {
 #scene-interaction-controls { z-index: 95; }
 @media (max-width: 768px), (pointer: coarse) {
     body.topic-mode-space #scene-interaction-controls,
-    body.topic-mode-fever #scene-interaction-controls { left: auto; right: 12px; }
+    body.topic-mode-fever #scene-interaction-controls { left: 12px; right: auto; }
     body.topic-mode-space #detail-panel .detail-toolbar,
-    body.topic-mode-fever #detail-panel .detail-toolbar { padding-right: 96px; }
+    body.topic-mode-fever #detail-panel .detail-toolbar { padding-right: 0; }
     body.topic-mode-space #janus-layer-controls {
-        right: 92px;
+        right: 12px;
         max-width: calc(100vw - 104px);
     }
 }
