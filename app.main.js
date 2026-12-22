@@ -270,12 +270,20 @@ class TopicEarthApp {
     this.checkDailyUpdate();
 
     const requestedMode = new URLSearchParams(window.location.search).get('mode');
+    let firstVisit = false;
+    try {
+      firstVisit = !localStorage.getItem('topic-earth-first-visit-v1');
+      localStorage.setItem('topic-earth-first-visit-v1', '1');
+    } catch { /* Storage may be unavailable. */ }
+    this.firstVisitFever = firstVisit && !requestedMode;
     if (this.openSharedTopic()) {
       // The shared topic selected its supported mode.
     } else if (this.webglUnavailable) {
       this.switchLayerFilter('regional', { force: true });
     } else if (['main', 'regional', 'space', 'fever'].includes(requestedMode)) {
       this.switchLayerFilter(requestedMode);
+    } else if (this.firstVisitFever) {
+      this.switchLayerFilter('fever');
     }
 
     // Hide loading screen
@@ -1967,7 +1975,8 @@ class TopicEarthApp {
     this.feverSimulationActive = true;
     const mobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
     if (mobile) this.layerPanel?.setClosed(true);
-    this.detailPanel.showFeverSimulation(this.globe, { panelSize: mobile ? 'top' : 'compact' });
+    this.detailPanel.showFeverSimulation(this.globe, { panelSize: this.firstVisitFever ? 'middle' : mobile ? 'top' : 'compact' });
+    this.firstVisitFever = false;
   }
   
   hideFeverSimulation() {
