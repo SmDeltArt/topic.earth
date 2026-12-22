@@ -1975,7 +1975,7 @@ class TopicEarthApp {
     this.feverSimulationActive = true;
     const mobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
     if (mobile) this.layerPanel?.setClosed(true);
-    this.detailPanel.showFeverSimulation(this.globe, { panelSize: this.firstVisitFever ? 'middle' : mobile ? 'top' : 'compact' });
+    this.detailPanel.showFeverSimulation(this.globe, { panelSize: 'middle' });
     this.firstVisitFever = false;
   }
   
