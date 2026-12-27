@@ -67,40 +67,44 @@
           "vegetationStressPct": 4,
           "amocStrengthPct": 100,
           "tippingRiskPct": 4,
-          "warningTitle": "Stable baseline",
-          "warningText": "Human warming signal is still low compared with later decades.",
+          "warningTitle": "1950–1975",
+          "warningText": "Cars and factories burned more fossil fuels. Global CO₂ emissions rose sharply.",
           "warningTranslations": {
             "fr": {
-              "warningTitle": "Reference stable",
-              "warningText": "Le signal de rechauffement humain reste faible par rapport aux decennies suivantes."
+              "warningTitle": "1950–1975",
+              "warningText": "Voitures et usines consommaient davantage d’énergies fossiles. Les émissions mondiales de CO₂ ont bondi."
             },
             "nl": {
-              "warningTitle": "Stabiele basislijn",
-              "warningText": "Het menselijke opwarmingssignaal is nog laag vergeleken met latere decennia."
+              "warningTitle": "1950–1975",
+              "warningText": "Auto’s en fabrieken verbruikten meer fossiele brandstoffen. De wereldwijde CO₂-uitstoot steeg sterk."
             },
             "de": {
-              "warningTitle": "Stabile Ausgangslage",
-              "warningText": "Das menschliche Erwarmungssignal ist im Vergleich zu spateren Jahrzehnten noch gering."
+              "warningTitle": "1950–1975",
+              "warningText": "Autos und Fabriken verbrauchten mehr fossile Brennstoffe. Der weltweite CO₂-Ausstoß stieg stark."
             },
             "es": {
-              "warningTitle": "Linea base estable",
-              "warningText": "La senal de calentamiento humano sigue baja frente a las decadas posteriores."
+              "warningTitle": "1950–1975",
+              "warningText": "Coches y fábricas quemaron más combustibles fósiles. Las emisiones mundiales de CO₂ se dispararon."
             },
             "ru": {
-              "warningTitle": "Стабильная базовая линия",
-              "warningText": "Сигнал антропогенного потепления пока слаб по сравнению с последующими десятилетиями."
+              "warningTitle": "1950–1975",
+              "warningText": "Автомобили и заводы сжигали больше ископаемого топлива. Мировые выбросы CO₂ резко выросли."
             },
             "hi": {
-              "warningTitle": "स्थिर आधार रेखा",
-              "warningText": "बाद के दशकों की तुलना में मानव-जनित गर्माहट का संकेत अभी कम है."
+              "warningTitle": "1950–1975",
+              "warningText": "गाड़ियों और कारखानों में अधिक जीवाश्म ईंधन जला। दुनिया भर में CO₂ उत्सर्जन तेज़ी से बढ़ा।"
             },
             "ar": {
-              "warningTitle": "خط أساس مستقر",
-              "warningText": "لا تزال إشارة الاحترار البشري منخفضة مقارنة بالعقود اللاحقة."
+              "warningTitle": "1950–1975",
+              "warningText": "استهلكت السيارات والمصانع المزيد من الوقود الأحفوري. ارتفعت انبعاثات ثاني أكسيد الكربون العالمية بشدة."
             },
             "zh": {
-              "warningTitle": "稳定基线",
-              "warningText": "与后来的几十年相比，人类造成的变暖信号仍然较低。"
+              "warningTitle": "1950–1975",
+              "warningText": "汽车和工厂消耗了更多化石燃料，全球二氧化碳排放量迅速上升。"
+            },
+            "uk": {
+              "warningTitle": "1950–1975",
+              "warningText": "Автомобілі й заводи спалювали більше викопного палива. Світові викиди CO₂ різко зросли."
             }
           }
         },
@@ -441,40 +445,44 @@
           "vegetationStressPct": 4,
           "amocStrengthPct": 100,
           "tippingRiskPct": 4,
-          "warningTitle": "Stable baseline",
-          "warningText": "This is the visual and data baseline for the later simulation.",
+          "warningTitle": "1950–1975",
+          "warningText": "Cars and factories burned more fossil fuels. Global CO₂ emissions rose sharply.",
           "warningTranslations": {
             "fr": {
-              "warningTitle": "Reference stable",
-              "warningText": "C est la reference visuelle et de donnees pour la simulation ulterieure."
+              "warningTitle": "1950–1975",
+              "warningText": "Voitures et usines consommaient davantage d’énergies fossiles. Les émissions mondiales de CO₂ ont bondi."
             },
             "nl": {
-              "warningTitle": "Stabiele basislijn",
-              "warningText": "Dit is de visuele en databasislijn voor de latere simulatie."
+              "warningTitle": "1950–1975",
+              "warningText": "Auto’s en fabrieken verbruikten meer fossiele brandstoffen. De wereldwijde CO₂-uitstoot steeg sterk."
             },
             "de": {
-              "warningTitle": "Stabile Ausgangslage",
-              "warningText": "Dies ist die visuelle und datenbasierte Ausgangslage fur die spatere Simulation."
+              "warningTitle": "1950–1975",
+              "warningText": "Autos und Fabriken verbrauchten mehr fossile Brennstoffe. Der weltweite CO₂-Ausstoß stieg stark."
             },
             "es": {
-              "warningTitle": "Linea base estable",
-              "warningText": "Esta es la linea base visual y de datos para la simulacion posterior."
+              "warningTitle": "1950–1975",
+              "warningText": "Coches y fábricas quemaron más combustibles fósiles. Las emisiones mundiales de CO₂ se dispararon."
             },
             "ru": {
-              "warningTitle": "Стабильная базовая линия",
-              "warningText": "Это визуальная и числовая базовая линия для последующей симуляции."
+              "warningTitle": "1950–1975",
+              "warningText": "Автомобили и заводы сжигали больше ископаемого топлива. Мировые выбросы CO₂ резко выросли."
             },
             "hi": {
-              "warningTitle": "स्थिर आधार रेखा",
-              "warningText": "यह बाद की सिमुलेशन के लिए दृश्य और डेटा आधार रेखा है."
+              "warningTitle": "1950–1975",
+              "warningText": "गाड़ियों और कारखानों में अधिक जीवाश्म ईंधन जला। दुनिया भर में CO₂ उत्सर्जन तेज़ी से बढ़ा।"
             },
             "ar": {
-              "warningTitle": "خط أساس مستقر",
-              "warningText": "هذا هو خط الأساس البصري والبياني للمحاكاة اللاحقة."
+              "warningTitle": "1950–1975",
+              "warningText": "استهلكت السيارات والمصانع المزيد من الوقود الأحفوري. ارتفعت انبعاثات ثاني أكسيد الكربون العالمية بشدة."
             },
             "zh": {
-              "warningTitle": "稳定基线",
-              "warningText": "这是后续模拟的视觉和数据基线。"
+              "warningTitle": "1950–1975",
+              "warningText": "汽车和工厂消耗了更多化石燃料，全球二氧化碳排放量迅速上升。"
+            },
+            "uk": {
+              "warningTitle": "1950–1975",
+              "warningText": "Автомобілі й заводи спалювали більше викопного палива. Світові викиди CO₂ різко зросли."
             }
           }
         },
@@ -815,40 +823,44 @@
           "vegetationStressPct": 4,
           "amocStrengthPct": 100,
           "tippingRiskPct": 4,
-          "warningTitle": "Stable baseline",
-          "warningText": "The baseline looks calm, but later decades diverge sharply in this scenario.",
+          "warningTitle": "1950–1975",
+          "warningText": "Cars and factories burned more fossil fuels. Global CO₂ emissions rose sharply.",
           "warningTranslations": {
             "fr": {
-              "warningTitle": "Reference stable",
-              "warningText": "La reference semble calme, mais les decennies suivantes divergent fortement dans ce scenario."
+              "warningTitle": "1950–1975",
+              "warningText": "Voitures et usines consommaient davantage d’énergies fossiles. Les émissions mondiales de CO₂ ont bondi."
             },
             "nl": {
-              "warningTitle": "Stabiele basislijn",
-              "warningText": "De basislijn lijkt rustig, maar latere decennia wijken sterk af in dit scenario."
+              "warningTitle": "1950–1975",
+              "warningText": "Auto’s en fabrieken verbruikten meer fossiele brandstoffen. De wereldwijde CO₂-uitstoot steeg sterk."
             },
             "de": {
-              "warningTitle": "Stabile Ausgangslage",
-              "warningText": "Die Ausgangslage wirkt ruhig, aber spatere Jahrzehnte weichen in diesem Szenario stark ab."
+              "warningTitle": "1950–1975",
+              "warningText": "Autos und Fabriken verbrauchten mehr fossile Brennstoffe. Der weltweite CO₂-Ausstoß stieg stark."
             },
             "es": {
-              "warningTitle": "Linea base estable",
-              "warningText": "La linea base parece tranquila, pero las decadas posteriores divergen con fuerza en este escenario."
+              "warningTitle": "1950–1975",
+              "warningText": "Coches y fábricas quemaron más combustibles fósiles. Las emisiones mundiales de CO₂ se dispararon."
             },
             "ru": {
-              "warningTitle": "Стабильная базовая линия",
-              "warningText": "Базовая линия выглядит спокойной, но последующие десятилетия резко расходятся в этом сценарии."
+              "warningTitle": "1950–1975",
+              "warningText": "Автомобили и заводы сжигали больше ископаемого топлива. Мировые выбросы CO₂ резко выросли."
             },
             "hi": {
-              "warningTitle": "स्थिर आधार रेखा",
-              "warningText": "आधार रेखा शांत दिखती है, लेकिन इस परिदृश्य में बाद के दशक तेजी से अलग हो जाते हैं."
+              "warningTitle": "1950–1975",
+              "warningText": "गाड़ियों और कारखानों में अधिक जीवाश्म ईंधन जला। दुनिया भर में CO₂ उत्सर्जन तेज़ी से बढ़ा।"
             },
             "ar": {
-              "warningTitle": "خط أساس مستقر",
-              "warningText": "يبدو خط الأساس هادئا، لكن العقود اللاحقة تنحرف بشدة في هذا السيناريو."
+              "warningTitle": "1950–1975",
+              "warningText": "استهلكت السيارات والمصانع المزيد من الوقود الأحفوري. ارتفعت انبعاثات ثاني أكسيد الكربون العالمية بشدة."
             },
             "zh": {
-              "warningTitle": "稳定基线",
-              "warningText": "基线看似平静，但在此情景下后来的几十年会急剧分化。"
+              "warningTitle": "1950–1975",
+              "warningText": "汽车和工厂消耗了更多化石燃料，全球二氧化碳排放量迅速上升。"
+            },
+            "uk": {
+              "warningTitle": "1950–1975",
+              "warningText": "Автомобілі й заводи спалювали більше викопного палива. Світові викиди CO₂ різко зросли."
             }
           }
         },

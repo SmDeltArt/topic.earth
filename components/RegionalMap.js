@@ -169,7 +169,7 @@ export class RegionalMap {
     if (this.element) {
       this.element.classList.add('hidden');
     }
-    document.body.classList.remove('regional-map-search-open');
+    document.body.classList.remove('regional-map-search-open', 'regional-drawing-active');
     this.destroyLeafletMap();
     this.container.classList.remove('regional-map-active');
     this.visible = false;
@@ -311,6 +311,7 @@ export class RegionalMap {
     const state = this.getTopicRegionalState();
     if (!state) return;
     const first = state.path?.points?.[0] || state.route?.geometry?.[0];
+    document.body.classList.remove('regional-drawing-active');
     this.callbacks.onDrawingComplete?.({ topicId, state, lat: first[0], lon: first[1] });
   }
 
@@ -498,6 +499,7 @@ export class RegionalMap {
 
   setAuthorMode(mode = 'drag') {
     this.authorMode = ['drag', 'point', 'path', 'route'].includes(mode) ? mode : 'drag';
+    document.body.classList.toggle('regional-drawing-active', this.authorMode !== 'drag');
 
     const messages = {
       drag: 'regional.dragStatus',
@@ -511,6 +513,7 @@ export class RegionalMap {
 
   handleMapAuthorClick(event) {
     if (!event?.latlng || this.authorMode === 'drag') return;
+    document.body.classList.add('regional-drawing-active');
 
     const lat = Number(event.latlng.lat);
     const lon = Number(event.latlng.lng);
@@ -1141,19 +1144,22 @@ export class RegionalMap {
     const version=this.terrainReadoutVersion=(this.terrainReadoutVersion || 0)+1;
     const output=this.element?.querySelector('#regional-terrain-readout');
     if (!output) return;
-    output.hidden=!points.length;
-    if (!points.length) return;
-    output.textContent='Loading terrain elevation…';
+    clearTimeout(this.terrainHideTimer);
+    output.hidden = true;
+    if (!points.length || (points.length === 1 && this.authorMode === 'drag')) return;
     this.terrainMeasure ||= new TerrainMeasureManager();
     try {
       const heights=await Promise.all(points.map((pair,index)=>Number.isFinite(explicit[index])?explicit[index]:this.terrainMeasure.elevation(pair)));
       if (version!==this.terrainReadoutVersion || !this.visible) return;
       const slope=points.length===2?segmentSlope(points[0],points[1],heights[0],heights[1]):null;
-      output.textContent=heights.map((height,index)=>`${points.length===2?(index?'B: ':'A: '):''}~${elevationLabel(height)}`).join(' → ')
-        +(slope?` · Δh ${elevationLabel(slope.riseM)} · ${slope.degrees.toFixed(2)}° · ${slope.percent.toFixed(2)}/100 (${slope.percent.toFixed(2)}%) · horizontal ${slope.distanceM.toFixed(0)} m`:points.length===2?' · Slope undefined at coincident points':'')
-        +' · Open-Meteo / Copernicus DEM (90 m grid); two decimal places do not imply centimetre accuracy. Segment endpoint grade, not a route profile.';
+      output.textContent = slope
+        ? 'Last segment · ' + heights.map(h => Math.round(h) + ' m').join(' → ') + ' · Slope ' + slope.percent.toFixed(1) + '%'
+        : 'Approximate elevation · ' + Math.round(heights[0]) + ' m';
+      output.title = 'Open-Meteo / Copernicus DEM · 90 m grid';
+      output.hidden = false;
+      this.terrainHideTimer = setTimeout(() => { output.hidden = true; }, 6000);
     } catch {
-      if(version===this.terrainReadoutVersion)output.textContent='Terrain elevation unavailable. No height or slope assumed.';
+      if (version === this.terrainReadoutVersion) output.hidden = true;
     }
   }
 
@@ -2112,6 +2118,7 @@ export class RegionalMap {
     }
     if (actionButton?.dataset.action === 'clear-regional-path') {
       this.clearPath({ record: true });
+      document.body.classList.remove('regional-drawing-active');
       return;
     }
     if (actionButton?.dataset.action === 'undo-regional-tool') {

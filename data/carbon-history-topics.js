@@ -613,7 +613,7 @@ export const CARBON_HISTORY_TOPICS = [
   "id": "carbon-history-crawford-lake-proposal-2023",
   "sequence": 145,
   "track": "science-understanding",
-  "title": "Crawford Lake selected as the Anthropocene reference candidate",
+  "title": "Anthropocene · Why scientists chose Crawford Lake",
   "date": "2023-07-11",
   "country": "Canada",
   "region": "Crawford Lake · Milton, Ontario",
@@ -621,7 +621,7 @@ export const CARBON_HISTORY_TOPICS = [
   "lon": -79.948,
   "sourceName": "Brock University / Anthropocene Working Group",
   "sourceUrl": "https://brocku.ca/brock-news/2023/07/international-experts-choose-brock-led-proposal-for-crawford-lake-as-site-for-proposed-anthropocene/",
-  "summary": "On 11 July 2023, the Anthropocene Working Group announced Crawford Lake as its preferred reference site for a proposed Anthropocene epoch. Annual sediment layers preserve evidence of industrial pollution and nuclear-weapons fallout. This was selection of a scientific candidate, not final recognition of a new epoch.",
+  "summary": "The Anthropocene is a proposed name for a time when human activity leaves a distinct mark in the geological record. On 11 July 2023, the Anthropocene Working Group announced Crawford Lake as its preferred reference site for a proposed Anthropocene epoch. Annual sediment layers preserve evidence of industrial pollution and nuclear-weapons fallout. This was selection of a scientific candidate, not final recognition of a new epoch.",
   "insight": "<p>Researchers count annual layers, called varves, and measure chemical and radioactive signals in sediment cores. The final proposal placed its boundary at a layer representing 1952, using an increase in plutonium fallout as the primary marker.</p><p>The international comparison also included Sihailongwan Maar Lake in China. Its plutonium record helps connect local sediment layers to a worldwide signal from atmospheric nuclear tests. Plutonium fallout and industrial fly ash are different indicators; the nuclear signal is not caused by burning coal.</p><p>Human environmental changes began much earlier. This proposed mid-twentieth-century boundary was intended as a precise reference for a geological unit, not the first human impact on nature.</p><p><a href=\"/main/carbon-history-anthropocene-decision-2024\">Continue to the 2024 decision</a></p>",
   "sources": [
     {

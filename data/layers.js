@@ -175,7 +175,7 @@ export const LAYERS = [
     modeTabs: ['space'],
     icon: '\u21C4',
     color: '#63d9ff',
-    enabled: false
+    enabled: true
   },
   {
     id: 'climate',

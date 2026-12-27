@@ -289,7 +289,7 @@ class TopicEarthApp {
     // Hide loading screen
     this.hideLoadingScreen();
 
-    this.initTutorialGuide();
+    this.initTutorialGuide(firstVisit && !requestedMode && this.currentLayerFilter === 'fever');
   }
 
   openSharedTopic() {
@@ -932,12 +932,12 @@ class TopicEarthApp {
     document.body.classList.toggle('tutorial-mode-off', settings.tutorialModeEnabled === false);
   }
 
-  initTutorialGuide() {
+  initTutorialGuide(welcome = false) {
     this.tutorialGuide?.destroy?.();
     this.tutorialGuide = new TutorialGuide({
       getLanguage: () => this.getCurrentUiLanguage()
     });
-    this.tutorialGuide.start();
+    this.tutorialGuide.start(welcome);
   }
 
   updateBrowserTabState(filter = this.currentLayerFilter) {
@@ -1035,6 +1035,7 @@ class TopicEarthApp {
       // Store current filter
       this.pointWeatherController?.abort();
       this.pointWeatherAction?.remove();
+      if (filter !== 'main' && this.detailPanel?.currentPoint?.category === 'carbon-history') this.detailPanel.hide();
       this.currentLayerFilter = filter;
       this.updateBrowserTabState(filter);
       
@@ -1043,6 +1044,9 @@ class TopicEarthApp {
         // Entering special mode - save current layer states and disable non-matching layers
         if (previous === 'main' || previous === 'regional') {
           this.savedLayerStates = new Set(this.layerPanel.getActiveLayers());
+        }
+        if (filter === 'space' && this.savedLayerStates?.has('janus-system')) {
+          this.layerPanel.getActiveLayers().add('janus-system');
         }
         this.layerPanel.disableNonFilteredLayers(filter);
       } else if ((filter === 'main' || filter === 'regional') && (previous === 'fever' || previous === 'space')) {
@@ -3019,6 +3023,10 @@ class TopicEarthApp {
       onLayerToggle: (layerId, visible) => {
         if (this.currentLayerFilter === 'regional' && this.regionalLayerPreviewActive) {
           this.cancelRegionalLayerPreview();
+        }
+        if (layerId === 'carbon-history' && !visible && this.detailPanel?.currentPoint?.category === 'carbon-history') {
+          this.detailPanel.hide();
+          this.removeTTSVignette({stopAudio:true});
         }
         if (layerId === 'janus-system') {
           if (!this.globe) return;

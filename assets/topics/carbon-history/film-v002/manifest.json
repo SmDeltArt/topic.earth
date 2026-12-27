@@ -26,30 +26,60 @@
       "title": "Intro · Chronos",
       "topicId": "carbon-history-intro",
       "start": 0,
-      "end": 12,
-      "duration": 12,
+      "end": 35.45,
+      "duration": 35.45,
       "clockTopic": {
         "id": "carbon-history-intro",
         "carbonHistory": {
           "chronosShowcase": true
         }
-      }
+      },
+      "parts": [
+        {
+          "id": "001-1",
+          "title": "Chronos",
+          "start": 0,
+          "end": 12,
+          "duration": 12
+        },
+        {
+          "id": "001-2",
+          "title": "Human origins",
+          "start": 12,
+          "end": 20,
+          "duration": 8
+        },
+        {
+          "id": "001-3",
+          "title": "Agriculture",
+          "start": 20,
+          "end": 28,
+          "duration": 8
+        },
+        {
+          "id": "001-4",
+          "title": "Industrial growth",
+          "start": 28,
+          "end": 35.45,
+          "duration": 7.45
+        }
+      ]
     },
     {
       "id": "002",
       "title": "Anthropocene",
-      "topicId": "carbon-history-anthropocene-decision-2024",
-      "start": 12,
+      "topicId": "carbon-history-crawford-lake-proposal-2023",
+      "start": 35.45,
       "end": 52,
-      "duration": 40,
+      "duration": 16.55,
       "clockTopic": {
-        "id": "carbon-history-anthropocene-decision-2024",
-        "date": "2024-03-26",
+        "id": "carbon-history-crawford-lake-proposal-2023",
+        "date": "2023-07-11",
         "carbonHistory": {
-          "sequence": 200,
+          "sequence": 145,
           "track": "science-understanding",
           "chronologyType": "milestone",
-          "periodStart": "2024-03-26",
+          "periodStart": "2023-07-11",
           "periodEnd": "",
           "confidence": "high",
           "sensitivity": "normal",
@@ -59,32 +89,11 @@
       },
       "parts": [
         {
-          "id": "002-1",
-          "title": "Anthropocene 1",
-          "start": 12,
-          "end": 20,
-          "duration": 8
-        },
-        {
-          "id": "002-2",
-          "title": "Anthropocene 2",
-          "start": 20,
-          "end": 28,
-          "duration": 8
-        },
-        {
-          "id": "002-3",
-          "title": "Anthropocene 3",
-          "start": 28,
-          "end": 36,
-          "duration": 8
-        },
-        {
           "id": "002-4",
           "title": "Anthropocene 4",
-          "start": 36,
+          "start": 35.45,
           "end": 44,
-          "duration": 8
+          "duration": 8.55
         },
         {
           "id": "002-5",
@@ -93,7 +102,8 @@
           "end": 52,
           "duration": 8
         }
-      ]
+      ],
+      "playbackEnd": 51.45
     },
     {
       "id": "003",
@@ -592,14 +602,6 @@
       "firstCue": 12,
       "lastCue": 243.4,
       "chapters": {
-        "carbon-history-anthropocene-decision-2024": {
-          "srt": "assets/topics/carbon-history/film-v002/languages/en/002.srt",
-          "cues": "assets/topics/carbon-history/film-v002/languages/en/002.json",
-          "audio": "assets/topics/carbon-history/film-v002/languages/en/002.mp3",
-          "text": "Neanderthals endured for hundreds of\nthousands of years. Our species emerged\n\naround\n\nthree hundred thousand years ago.\n\nFarming began around twelve thousand years\nago. By five thousand BCE, fields and\n\nsettlements were reshaping landscapes.\n\nCoal, oil and industrial growth\naccelerated extraction. After nineteen\n\nfifty,\n\nhumanity’s planetary footprint expanded\ndramatically.\n\nIn China and Canada, scientists date\nannual lake layers and measure plutonium\n\nfrom\n\nnuclear tests: a worldwide human\nsignature.\n\nAnthropocene describes our planetary\nimprint. Its formal epoch was rejected in\n\ntwenty twenty-four. The measurable\nevidence remains.",
-          "audioStart": 12,
-          "audioEnd": 52
-        },
         "carbon-history-tyndall-1859": {
           "srt": "assets/topics/carbon-history/film-v002/languages/en/003.srt",
           "cues": "assets/topics/carbon-history/film-v002/languages/en/003.json",
@@ -767,6 +769,22 @@
           "text": "2026. We know the damage, yet we keep\nburning, extracting, and handing the bill\n\nto\n\ntomorrow. Young people inherit risks they\ndid not choose. Many look at our promises\n\nand see their future slipping away. They\nmarch, organize, and demand to be heard.\n\nThey are asking us to protect the world\nthey must live in. We cannot undo every\n\nloss, but every fraction of warming\nmatters. Their future is still our\n\nresponsibility.",
           "audioStart": 215,
           "audioEnd": 243.392993
+        },
+        "carbon-history-intro": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/en/001-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/en/001-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/en/001-chronos.mp3",
+          "text": "Neanderthals endured for hundreds of\nthousands of years. Our species emerged\n\naround\n\nthree hundred thousand years ago.\n\nFarming began around twelve thousand years\nago. By five thousand BCE, fields and\n\nsettlements were reshaping landscapes.\n\nCoal, oil and industrial growth\naccelerated extraction. After nineteen\n\nfifty,\n\nhumanity’s planetary footprint expanded\ndramatically.",
+          "audioStart": 12,
+          "audioEnd": 35.45
+        },
+        "carbon-history-crawford-lake-proposal-2023": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/en/002-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/en/002-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/en/002-chronos.mp3",
+          "text": "In China and Canada, scientists date\nannual lake layers and measure plutonium\n\nfrom\n\nnuclear tests: a worldwide human\nsignature.\n\nAnthropocene describes our planetary\nimprint. Its formal epoch was rejected in\n\ntwenty twenty-four. The measurable\nevidence remains.",
+          "audioStart": 35.45,
+          "audioEnd": 51.45
         }
       },
       "crossingCues": []
@@ -783,14 +801,6 @@
       "firstCue": 12,
       "lastCue": 243.4,
       "chapters": {
-        "carbon-history-anthropocene-decision-2024": {
-          "srt": "assets/topics/carbon-history/film-v002/languages/ar/002.srt",
-          "cues": "assets/topics/carbon-history/film-v002/languages/ar/002.json",
-          "audio": "assets/topics/carbon-history/film-v002/languages/ar/002.mp3",
-          "text": "صمد إنسان النياندرال لمئات الآلاف من\nالسنين. ظهر نوعنا منذ حوالي ثلاثمائة\n\nألف عام.\n\nبدأت الزراعة منذ حوالي اثني عشر ألف عام.\nوبحلول الألفية الخامسة قبل الميلاد، كانت\n\nالحقول والمستوطنات تعيد تشكيل المناظر\nالطبيعية.\n\nالفحم والنفط والنمو الصناعي أدت إلى تسريع\nالاستخراج. بعد عام 1950، توسعت\n\nالبصمة الكوكبية للبشرية بشكل كبير.\n\nفي الصين وكندا، يحدد العلماء تاريخ طبقات\nالبحيرات السنوية ويقيسون البلوتونيوم من\n\nالتجارب النووية: وهي بصمة بشرية عالمية.",
-          "audioStart": 12,
-          "audioEnd": 52
-        },
         "carbon-history-tyndall-1859": {
           "srt": "assets/topics/carbon-history/film-v002/languages/ar/003.srt",
           "cues": "assets/topics/carbon-history/film-v002/languages/ar/003.json",
@@ -950,6 +960,22 @@
           "text": "2026. نحن نعلم الضرر، ومع ذلك نواصل الحرق\nوالاستخراج، وندفع الفاتورة للغد. يرث\n\nالشباب مخاطر لم يختاروها. ينظر الكثيرون\nإلى وعودنا ويرون مستقبلهم يتلاشى. إنهم\n\nيسيرون وينظمون ويطالبون بأن يُسمع صوتهم.\nإنهم يطلبون منا حماية العالم الذي يجب أن\n\nيعيشوا فيه. لا يمكننا التراجع عن كل خسارة،\nولكن كل جزء من الاحترار مهم. مستقبلهم لا\n\nيزال مسؤوليتنا.",
           "audioStart": 215,
           "audioEnd": 237.532993
+        },
+        "carbon-history-intro": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/ar/001-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/ar/001-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/ar/001-chronos.mp3",
+          "text": "صمد إنسان النياندرال لمئات الآلاف من\nالسنين. ظهر نوعنا منذ حوالي ثلاثمائة\n\nألف عام.\n\nبدأت الزراعة منذ حوالي اثني عشر ألف عام.\nوبحلول الألفية الخامسة قبل الميلاد، كانت\n\nالحقول والمستوطنات تعيد تشكيل المناظر\nالطبيعية.\n\nالفحم والنفط والنمو الصناعي أدت إلى تسريع\nالاستخراج. بعد عام 1950، توسعت\n\nالبصمة الكوكبية للبشرية بشكل كبير.",
+          "audioStart": 12,
+          "audioEnd": 35.45
+        },
+        "carbon-history-crawford-lake-proposal-2023": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/ar/002-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/ar/002-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/ar/002-chronos.mp3",
+          "text": "في الصين وكندا، يحدد العلماء تاريخ طبقات\nالبحيرات السنوية ويقيسون البلوتونيوم من\n\nالتجارب النووية: وهي بصمة بشرية عالمية.",
+          "audioStart": 35.45,
+          "audioEnd": 51.45
         }
       },
       "crossingCues": []
@@ -966,14 +992,6 @@
       "firstCue": 12,
       "lastCue": 243.4,
       "chapters": {
-        "carbon-history-anthropocene-decision-2024": {
-          "srt": "assets/topics/carbon-history/film-v002/languages/fr/002.srt",
-          "cues": "assets/topics/carbon-history/film-v002/languages/fr/002.json",
-          "audio": "assets/topics/carbon-history/film-v002/languages/fr/002.mp3",
-          "text": "Les Néandertaliens ont perduré pendant des\ncentaines de milliers d'années. Notre\n\nespèce est apparue il y a environ trois\ncent mille ans.\n\nL'agriculture a commencé il y a environ\ndouze mille ans. En 5000 avant notre ère,\n\nles champs et les colonies transformaient\nles paysages.\n\nLe charbon, le pétrole et la croissance\nindustrielle ont accéléré l'extraction.\n\nAprès mille neuf cent cinquante,\nl'empreinte planétaire de l'humanité s'est\n\nconsidérablement étendue.\n\nEn Chine et au Canada, des scientifiques\ndatent les couches annuelles des lacs et\n\nmesurent le plutonium provenant des essais\nnucléaires : une signature humaine\n\nmondiale.\n\nL'Anthropocène décrit notre empreinte\nplanétaire. Son époque formelle a été\n\nrejetée\n\nen 2024. Les preuves mesurables demeurent.",
-          "audioStart": 12,
-          "audioEnd": 52
-        },
         "carbon-history-tyndall-1859": {
           "srt": "assets/topics/carbon-history/film-v002/languages/fr/003.srt",
           "cues": "assets/topics/carbon-history/film-v002/languages/fr/003.json",
@@ -1141,6 +1159,22 @@
           "text": "2026. Nous connaissons les dégâts,\npourtant nous continuons à brûler, à\n\nextraire et\n\nà refiler la facture à demain. Les jeunes\nhéritent de risques qu'ils n'ont pas\n\nchoisis. Beaucoup regardent nos promesses\net voient leur avenir s'échapper. Ils\n\nmarchent, s'organisent et exigent d'être\nentendus. Ils nous demandent de protéger\n\nle\n\nmonde dans lequel ils doivent vivre. Nous\nne pouvons pas réparer toutes les pertes,\n\nmais chaque fraction de réchauffement\ncompte. Leur avenir est toujours notre\n\nresponsabilité.",
           "audioStart": 215,
           "audioEnd": 244.51
+        },
+        "carbon-history-intro": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/fr/001-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/fr/001-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/fr/001-chronos.mp3",
+          "text": "Les Néandertaliens ont perduré pendant des\ncentaines de milliers d'années. Notre\n\nespèce est apparue il y a environ trois\ncent mille ans.\n\nL'agriculture a commencé il y a environ\ndouze mille ans. En 5000 avant notre ère,\n\nles champs et les colonies transformaient\nles paysages.\n\nLe charbon, le pétrole et la croissance\nindustrielle ont accéléré l'extraction.\n\nAprès mille neuf cent cinquante,\nl'empreinte planétaire de l'humanité s'est\n\nconsidérablement étendue.",
+          "audioStart": 12,
+          "audioEnd": 35.45
+        },
+        "carbon-history-crawford-lake-proposal-2023": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/fr/002-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/fr/002-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/fr/002-chronos.mp3",
+          "text": "En Chine et au Canada, des scientifiques\ndatent les couches annuelles des lacs et\n\nmesurent le plutonium provenant des essais\nnucléaires : une signature humaine\n\nmondiale.\n\nL'Anthropocène décrit notre empreinte\nplanétaire. Son époque formelle a été\n\nrejetée\n\nen 2024. Les preuves mesurables demeurent.",
+          "audioStart": 35.45,
+          "audioEnd": 51.45
         }
       },
       "crossingCues": []
@@ -1157,14 +1191,6 @@
       "firstCue": 12,
       "lastCue": 243.4,
       "chapters": {
-        "carbon-history-anthropocene-decision-2024": {
-          "srt": "assets/topics/carbon-history/film-v002/languages/de/002.srt",
-          "cues": "assets/topics/carbon-history/film-v002/languages/de/002.json",
-          "audio": "assets/topics/carbon-history/film-v002/languages/de/002.mp3",
-          "text": "Neandertaler existierten Hunderttausende\nvon Jahren. Unsere Spezies entstand vor\n\netwa dreihunderttausend Jahren.\n\nDie Landwirtschaft begann vor etwa\nzwölftausend Jahren. Um fünftausend v.\n\nChr.\n\nveränderten Felder und Siedlungen die\nLandschaften.\n\nKohle, Öl und industrielles Wachstum\nbeschleunigten die Förderung. Nach\n\nneunzehnhundertfünfzig dehnte sich der\nplanetare Fußabdruck der Menschheit\n\ndramatisch aus.\n\nIn China und Kanada datieren\nWissenschaftler jährliche Seeschichten und\n\nmessen\n\nPlutonium aus Atomtests: eine weltweite\nmenschliche Signatur.\n\nDas Anthropozän beschreibt unseren\nplanetarischen Fußabdruck. Seine formale\n\nEpoche\n\nwurde im Jahr 2024 abgelehnt. Die\nmessbaren Beweise bleiben bestehen.",
-          "audioStart": 12,
-          "audioEnd": 52
-        },
         "carbon-history-tyndall-1859": {
           "srt": "assets/topics/carbon-history/film-v002/languages/de/003.srt",
           "cues": "assets/topics/carbon-history/film-v002/languages/de/003.json",
@@ -1332,6 +1358,22 @@
           "text": "2026. Wir kennen den Schaden, doch wir\nverbrennen, fördern und reichen die\n\nRechnung\n\nan morgen weiter. Junge Menschen erben\nRisiken, die sie nicht gewählt haben.\n\nViele\n\nsehen unsere Versprechen und sehen ihre\nZukunft entschwinden. Sie marschieren,\n\norganisieren sich und fordern, gehört zu\nwerden. Sie bitten uns, die Welt zu\n\nschützen, in der sie leben müssen. Wir\nkönnen nicht jeden Verlust ungeschehen\n\nmachen, aber jeder Bruchteil der Erwärmung\nzählt. Ihre Zukunft ist immer noch unsere\n\nVerantwortung.",
           "audioStart": 215,
           "audioEnd": 245.850998
+        },
+        "carbon-history-intro": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/de/001-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/de/001-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/de/001-chronos.mp3",
+          "text": "Neandertaler existierten Hunderttausende\nvon Jahren. Unsere Spezies entstand vor\n\netwa dreihunderttausend Jahren.\n\nDie Landwirtschaft begann vor etwa\nzwölftausend Jahren. Um fünftausend v.\n\nChr.\n\nveränderten Felder und Siedlungen die\nLandschaften.\n\nKohle, Öl und industrielles Wachstum\nbeschleunigten die Förderung. Nach\n\nneunzehnhundertfünfzig dehnte sich der\nplanetare Fußabdruck der Menschheit\n\ndramatisch aus.",
+          "audioStart": 12,
+          "audioEnd": 35.45
+        },
+        "carbon-history-crawford-lake-proposal-2023": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/de/002-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/de/002-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/de/002-chronos.mp3",
+          "text": "In China und Kanada datieren\nWissenschaftler jährliche Seeschichten und\n\nmessen\n\nPlutonium aus Atomtests: eine weltweite\nmenschliche Signatur.\n\nDas Anthropozän beschreibt unseren\nplanetarischen Fußabdruck. Seine formale\n\nEpoche\n\nwurde im Jahr 2024 abgelehnt. Die\nmessbaren Beweise bleiben bestehen.",
+          "audioStart": 35.45,
+          "audioEnd": 51.45
         }
       },
       "crossingCues": []
@@ -1348,14 +1390,6 @@
       "firstCue": 12,
       "lastCue": 243.4,
       "chapters": {
-        "carbon-history-anthropocene-decision-2024": {
-          "srt": "assets/topics/carbon-history/film-v002/languages/es/002.srt",
-          "cues": "assets/topics/carbon-history/film-v002/languages/es/002.json",
-          "audio": "assets/topics/carbon-history/film-v002/languages/es/002.mp3",
-          "text": "Los neandertales perduraron durante\ncientos de miles de años. Nuestra especie\n\nsurgió\n\nhace unos trescientos mil años.\n\nLa agricultura comenzó hace unos doce mil\naños. Para el quinto milenio a. C., los\n\ncampos y los asentamientos estaban\nremodelando los paisajes.\n\nCarbón, petróleo y crecimiento industrial\naceleraron la extracción. Después de mil\n\nnovecientos cincuenta, la huella\nplanetaria de la humanidad se expandió\n\ndrásticamente.\n\nEn China y Canadá, los científicos datan\nlas capas anuales de los lagos y miden el\n\nplutonio de las pruebas nucleares: una\nhuella humana mundial.",
-          "audioStart": 12,
-          "audioEnd": 52
-        },
         "carbon-history-tyndall-1859": {
           "srt": "assets/topics/carbon-history/film-v002/languages/es/003.srt",
           "cues": "assets/topics/carbon-history/film-v002/languages/es/003.json",
@@ -1523,6 +1557,22 @@
           "text": "2026. Conocemos el daño, sin embargo,\nseguimos quemando, extrayendo y pasando la\n\nfactura al mañana. Los jóvenes heredan\nriesgos que no eligieron. Muchos miran\n\nnuestras promesas y ven su futuro\ndesvanecerse. Marchan, se organizan y\n\nexigen ser\n\nescuchados. Nos piden que protejamos el\nmundo en el que deben vivir. No podemos\n\ndeshacer cada pérdida, pero cada fracción\nde calentamiento importa. Su futuro sigue\n\nsiendo nuestra responsabilidad.",
           "audioStart": 215,
           "audioEnd": 245.214989
+        },
+        "carbon-history-intro": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/es/001-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/es/001-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/es/001-chronos.mp3",
+          "text": "Los neandertales perduraron durante\ncientos de miles de años. Nuestra especie\n\nsurgió\n\nhace unos trescientos mil años.\n\nLa agricultura comenzó hace unos doce mil\naños. Para el quinto milenio a. C., los\n\ncampos y los asentamientos estaban\nremodelando los paisajes.\n\nCarbón, petróleo y crecimiento industrial\naceleraron la extracción. Después de mil\n\nnovecientos cincuenta, la huella\nplanetaria de la humanidad se expandió\n\ndrásticamente.",
+          "audioStart": 12,
+          "audioEnd": 35.45
+        },
+        "carbon-history-crawford-lake-proposal-2023": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/es/002-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/es/002-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/es/002-chronos.mp3",
+          "text": "En China y Canadá, los científicos datan\nlas capas anuales de los lagos y miden el\n\nplutonio de las pruebas nucleares: una\nhuella humana mundial.",
+          "audioStart": 35.45,
+          "audioEnd": 51.45
         }
       },
       "crossingCues": []
@@ -1539,14 +1589,6 @@
       "firstCue": 12,
       "lastCue": 243.4,
       "chapters": {
-        "carbon-history-anthropocene-decision-2024": {
-          "srt": "assets/topics/carbon-history/film-v002/languages/nl/002.srt",
-          "cues": "assets/topics/carbon-history/film-v002/languages/nl/002.json",
-          "audio": "assets/topics/carbon-history/film-v002/languages/nl/002.mp3",
-          "text": "Neanderthalers hielden honderdduizenden\njaren stand. Onze soort ontstond ongeveer\n\ndriehonderdduizend jaar geleden.\n\nLandbouw begon ongeveer twaalfduizend jaar\ngeleden. Tegen vijfduizend v.Chr.\n\nhervormden akkers en nederzettingen het\nlandschap.\n\nKool, olie en industriële groei versnelden\nde winning. Na negentienvijftig breidde\n\nde planetaire voetafdruk van de mensheid\nzich dramatisch uit.\n\nIn China en Canada dateren wetenschappers\njaarlijkse merenlagen en meten ze\n\nplutonium van nucleaire tests: een\nwereldwijde menselijke handtekening.\n\nAntropoceen beschrijft onze planetaire\nvoetafdruk. De formele epoche werd in 2024\n\nafgewezen. Het meetbare bewijs blijft\nbestaan.",
-          "audioStart": 12,
-          "audioEnd": 52
-        },
         "carbon-history-tyndall-1859": {
           "srt": "assets/topics/carbon-history/film-v002/languages/nl/003.srt",
           "cues": "assets/topics/carbon-history/film-v002/languages/nl/003.json",
@@ -1714,6 +1756,22 @@
           "text": "2026. We kennen de schade, toch blijven we\nverbranden, winnen en de rekening\n\ndoorschuiven naar morgen. Jongeren erven\nrisico's die ze niet hebben gekozen. Velen\n\nkijken naar onze beloften en zien hun\ntoekomst wegglippen. Ze marcheren,\n\norganiseren\n\nen eisen gehoord te worden. Ze vragen ons\nde wereld te beschermen waarin zij moeten\n\nleven. We kunnen niet elk verlies ongedaan\nmaken, maar elke fractie van opwarming\n\ntelt. Hun toekomst is nog steeds onze\nverantwoordelijkheid.",
           "audioStart": 215,
           "audioEnd": 245.857982
+        },
+        "carbon-history-intro": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/nl/001-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/nl/001-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/nl/001-chronos.mp3",
+          "text": "Neanderthalers hielden honderdduizenden\njaren stand. Onze soort ontstond ongeveer\n\ndriehonderdduizend jaar geleden.\n\nLandbouw begon ongeveer twaalfduizend jaar\ngeleden. Tegen vijfduizend v.Chr.\n\nhervormden akkers en nederzettingen het\nlandschap.\n\nKool, olie en industriële groei versnelden\nde winning. Na negentienvijftig breidde\n\nde planetaire voetafdruk van de mensheid\nzich dramatisch uit.",
+          "audioStart": 12,
+          "audioEnd": 35.45
+        },
+        "carbon-history-crawford-lake-proposal-2023": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/nl/002-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/nl/002-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/nl/002-chronos.mp3",
+          "text": "In China en Canada dateren wetenschappers\njaarlijkse merenlagen en meten ze\n\nplutonium van nucleaire tests: een\nwereldwijde menselijke handtekening.\n\nAntropoceen beschrijft onze planetaire\nvoetafdruk. De formele epoche werd in 2024\n\nafgewezen. Het meetbare bewijs blijft\nbestaan.",
+          "audioStart": 35.45,
+          "audioEnd": 51.45
         }
       },
       "crossingCues": []
@@ -1730,14 +1788,6 @@
       "firstCue": 12,
       "lastCue": 243.4,
       "chapters": {
-        "carbon-history-anthropocene-decision-2024": {
-          "srt": "assets/topics/carbon-history/film-v002/languages/ru/002.srt",
-          "cues": "assets/topics/carbon-history/film-v002/languages/ru/002.json",
-          "audio": "assets/topics/carbon-history/film-v002/languages/ru/002.mp3",
-          "text": "Неандертальцы существовали сотни тысяч\nлет. Наш вид появился около трехсот тысяч\n\nлет назад.\n\nЗемледелие началось около двенадцати тысяч\nлет назад. К пятому тысячелетию до нашей\n\nэры поля и поселения преобразовывали\nландшафты.\n\nУголь, нефть и промышленный рост ускорили\nдобычу. После 1950 года планетарный\n\nслед человечества резко увеличился.\n\nВ Китае и Канаде ученые датируют годовые\nслои озер и измеряют плутоний от ядерных\n\nиспытаний: всемирный след человечества.\n\nАнтропоцен описывает наш планетарный\nотпечаток. Его формальная эпоха была\n\nотклонена\n\nв две тысячи двадцать четвертом году.\nИзмеримые доказательства остаются.",
-          "audioStart": 12,
-          "audioEnd": 52
-        },
         "carbon-history-tyndall-1859": {
           "srt": "assets/topics/carbon-history/film-v002/languages/ru/003.srt",
           "cues": "assets/topics/carbon-history/film-v002/languages/ru/003.json",
@@ -1897,6 +1947,22 @@
           "text": "2026 год. Мы знаем о вреде, но продолжаем\nсжигать, добывать и выставлять счет\n\nзавтрашнему дню. Молодые люди наследуют\nриски, которые они не выбирали. Многие\n\nсмотрят на наши обещания и видят, как их\nбудущее ускользает. Они маршируют,\n\nорганизуют и требуют, чтобы их услышали.\nОни просят нас защитить мир, в котором им\n\nпредстоит жить. Мы не можем отменить\nкаждую потерю, но каждая доля потепления\n\nимеет\n\nзначение. Их будущее по-прежнему наша\nответственность.",
           "audioStart": 215,
           "audioEnd": 246.500522
+        },
+        "carbon-history-intro": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/ru/001-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/ru/001-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/ru/001-chronos.mp3",
+          "text": "Неандертальцы существовали сотни тысяч\nлет. Наш вид появился около трехсот тысяч\n\nлет назад.\n\nЗемледелие началось около двенадцати тысяч\nлет назад. К пятому тысячелетию до нашей\n\nэры поля и поселения преобразовывали\nландшафты.\n\nУголь, нефть и промышленный рост ускорили\nдобычу. После 1950 года планетарный\n\nслед человечества резко увеличился.",
+          "audioStart": 12,
+          "audioEnd": 35.45
+        },
+        "carbon-history-crawford-lake-proposal-2023": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/ru/002-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/ru/002-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/ru/002-chronos.mp3",
+          "text": "В Китае и Канаде ученые датируют годовые\nслои озер и измеряют плутоний от ядерных\n\nиспытаний: всемирный след человечества.\n\nАнтропоцен описывает наш планетарный\nотпечаток. Его формальная эпоха была\n\nотклонена\n\nв две тысячи двадцать четвертом году.\nИзмеримые доказательства остаются.",
+          "audioStart": 35.45,
+          "audioEnd": 51.45
         }
       },
       "crossingCues": []
@@ -1913,14 +1979,6 @@
       "firstCue": 12,
       "lastCue": 243.4,
       "chapters": {
-        "carbon-history-anthropocene-decision-2024": {
-          "srt": "assets/topics/carbon-history/film-v002/languages/zh/002.srt",
-          "cues": "assets/topics/carbon-history/film-v002/languages/zh/002.json",
-          "audio": "assets/topics/carbon-history/film-v002/languages/zh/002.mp3",
-          "text": "内兰塔人在地球上生存了几十万年。我们的物种在大约三十万年前出现。\n\n大约一万两千年前，农业开始发展。到公元前五千年，农田和定居点正在重塑地貌。\n\n煤炭、石油和工业增长加速了开采。1950年后，人类在地球上的足迹急剧扩大。\n\n在中国和加拿大，科学家对湖泊年层进行断代，并测量核试验产生的钦：一个全球人类的印记。",
-          "audioStart": 12,
-          "audioEnd": 52
-        },
         "carbon-history-tyndall-1859": {
           "srt": "assets/topics/carbon-history/film-v002/languages/zh/003.srt",
           "cues": "assets/topics/carbon-history/film-v002/languages/zh/003.json",
@@ -2048,6 +2106,22 @@
           "text": "2026年。我们知道危害，但我们仍在继续燃烧、开采，并将账单留给明天。年轻人继承了他\n们未曾选择的风险。许多人看着我们的承诺，却看到他们的未来正在溜走。他们游行、组织，并\n\n要求被倾听。他们要求我们保护他们赖以生存的世界。我们无法弥补所有的损失，但每一点变暖\n都至关重要。他们的未来仍然是我们的责任。",
           "audioStart": 215,
           "audioEnd": 244.091995
+        },
+        "carbon-history-intro": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/zh/001-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/zh/001-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/zh/001-chronos.mp3",
+          "text": "内兰塔人在地球上生存了几十万年。我们的物种在大约三十万年前出现。\n\n大约一万两千年前，农业开始发展。到公元前五千年，农田和定居点正在重塑地貌。\n\n煤炭、石油和工业增长加速了开采。1950年后，人类在地球上的足迹急剧扩大。",
+          "audioStart": 12,
+          "audioEnd": 35.45
+        },
+        "carbon-history-crawford-lake-proposal-2023": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/zh/002-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/zh/002-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/zh/002-chronos.mp3",
+          "text": "在中国和加拿大，科学家对湖泊年层进行断代，并测量核试验产生的钦：一个全球人类的印记。",
+          "audioStart": 35.45,
+          "audioEnd": 51.45
         }
       },
       "crossingCues": []
@@ -2064,14 +2138,6 @@
       "firstCue": 12,
       "lastCue": 243.4,
       "chapters": {
-        "carbon-history-anthropocene-decision-2024": {
-          "srt": "assets/topics/carbon-history/film-v002/languages/hi/002.srt",
-          "cues": "assets/topics/carbon-history/film-v002/languages/hi/002.json",
-          "audio": "assets/topics/carbon-history/film-v002/languages/hi/002.mp3",
-          "text": "शांत नियंडरथल सैकड़ों हजारों सालों तक रहे।\nहमारी प्रजाति लगभग तीन लाख साल\n\nपहले उभरी।\n\nखेती लगभग बारह हज़ार साल पहले शुरू हुई थी।\nपाँच हज़ार ईसा पूर्व तक, खेत और बस्तियाँ\n\nपरिदृश्य को नया आकार दे रहे थे।\n\nकोयला, तेल और औद्योगिक विकास ने निष्कर्षण\nको तेज किया। उन्नीस सौ पचास के बाद, मानवता\n\nका ग्रहीय पदचिह्न नाटकीय रूप से विस्तारित\nहुआ।\n\nचीन और कनाडा में, वैज्ञानिक वार्षिक झील की\nपरतों की तारीख तय करते हैं और परमाणु\n\nपरीक्षणों से प्लूटोनियम को मापते हैं: एक\nविश्वव्यापी मानव हस्ताक्षर।\n\nएंथ्रोपोसीन हमारे ग्रहीय प्रभाव का वर्णन\nकरता है। इसकी औपचारिक अवधि को 2024 में\n\nअस्वीकार कर दिया गया था। मापने योग्य\nप्रमाण अभी भी मौजूद हैं।",
-          "audioStart": 12,
-          "audioEnd": 52
-        },
         "carbon-history-tyndall-1859": {
           "srt": "assets/topics/carbon-history/film-v002/languages/hi/003.srt",
           "cues": "assets/topics/carbon-history/film-v002/languages/hi/003.json",
@@ -2239,6 +2305,22 @@
           "text": "2026. हम नुकसान जानते हैं, फिर भी हम जलते\nरहते हैं, निकालते रहते हैं, और कल को बिल\n\nसौंपते रहते हैं। युवा ऐसे जोखिमों को\nविरासत में लेते हैं जिन्हें उन्होंने नहीं\n\nचुना।\n\nकई लोग हमारे वादों को देखते हैं और अपने\nभविष्य को फिसलते हुए देखते हैं। वे मार्च\n\nकरते हैं, संगठित होते हैं, और सुने जाने की\nमांग करते हैं। वे हमसे उस दुनिया की रक्षा\n\nकरने के लिए कह रहे हैं जिसमें उन्हें रहना\nहै। हम हर नुकसान को पूर्ववत नहीं कर सकते,\n\nलेकिन वार्मिंग का हर अंश मायने रखता है।\nउनका भविष्य अभी भी हमारी जिम्मेदारी है।",
           "audioStart": 215,
           "audioEnd": 246.848481
+        },
+        "carbon-history-intro": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/hi/001-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/hi/001-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/hi/001-chronos.mp3",
+          "text": "शांत नियंडरथल सैकड़ों हजारों सालों तक रहे।\nहमारी प्रजाति लगभग तीन लाख साल\n\nपहले उभरी।\n\nखेती लगभग बारह हज़ार साल पहले शुरू हुई थी।\nपाँच हज़ार ईसा पूर्व तक, खेत और बस्तियाँ\n\nपरिदृश्य को नया आकार दे रहे थे।\n\nकोयला, तेल और औद्योगिक विकास ने निष्कर्षण\nको तेज किया। उन्नीस सौ पचास के बाद, मानवता\n\nका ग्रहीय पदचिह्न नाटकीय रूप से विस्तारित\nहुआ।",
+          "audioStart": 12,
+          "audioEnd": 35.45
+        },
+        "carbon-history-crawford-lake-proposal-2023": {
+          "srt": "assets/topics/carbon-history/film-v002/languages/hi/002-chronos.srt",
+          "cues": "assets/topics/carbon-history/film-v002/languages/hi/002-chronos.json",
+          "audio": "assets/topics/carbon-history/film-v002/languages/hi/002-chronos.mp3",
+          "text": "चीन और कनाडा में, वैज्ञानिक वार्षिक झील की\nपरतों की तारीख तय करते हैं और परमाणु\n\nपरीक्षणों से प्लूटोनियम को मापते हैं: एक\nविश्वव्यापी मानव हस्ताक्षर।\n\nएंथ्रोपोसीन हमारे ग्रहीय प्रभाव का वर्णन\nकरता है। इसकी औपचारिक अवधि को 2024 में\n\nअस्वीकार कर दिया गया था। मापने योग्य\nप्रमाण अभी भी मौजूद हैं।",
+          "audioStart": 35.45,
+          "audioEnd": 51.45
         }
       },
       "crossingCues": []

@@ -248,9 +248,8 @@ export class TopBar {
       </div>
       <div class="top-actions">
         <button id="settings-btn" class="settings-btn" data-tutorial-id="settings-button" title="${this.escapeHtml(this.t('common.settings'))}">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.5" fill="none"/>
-            <path d="M8 1L8 3M8 13L8 15M15 8L13 8M3 8L1 8M13.5 2.5L12 4M4 12L2.5 13.5M13.5 13.5L12 12M4 4L2.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10 1h4l.6 3 1.7.7 2.6-1.6 2 2-1.6 2.6.7 1.7 3 .6v4l-3 .6-.7 1.7 1.6 2.6-2 2-2.6-1.6-1.7.7-.6 3h-4l-.6-3-1.7-.7-2.6 1.6-2-2 1.6-2.6-.7-1.7-3-.6v-4l3-.6.7-1.7-1.6-2.6 2-2 2.6 1.6 1.7-.7zM16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0"/>
           </svg>
         </button>
         <button id="news-update-btn" class="news-update-btn" title="${this.escapeHtml(this.t('nav.sourceSearchTitle'))}" data-action="update-news" data-tutorial-id="source-search">

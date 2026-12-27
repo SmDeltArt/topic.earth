@@ -348,6 +348,10 @@ export class DetailPanel {
 
   getFeverNarrationText({ year, scenario, title, text, language }) {
     const speed = Number(this.currentGlobe?.feverSpeed || 2 / 3);
+    if (Number(year) === 1950) {
+      const intro = String(text || '').trim();
+      return speed >= (5 / 6) - 0.001 ? this.firstSentence(intro) : intro;
+    }
     if (speed >= (5 / 6) - 0.001) return String(title || this.firstSentence(text) || '').trim();
     const milestone = this.getScenarioMilestoneData(year, scenario);
 
@@ -987,6 +991,10 @@ export class DetailPanel {
         : this.t(config.emptyKey);
 
       button.disabled = !hasTopic;
+      if (config.direction === 'next' && this.navigationPoint !== this.currentPoint) {
+        this.navigationPoint = this.currentPoint;
+        button.toggleAttribute('data-alt-pulse');
+      }
       button.setAttribute('aria-label', label);
       button.title = label;
     });
@@ -2485,9 +2493,6 @@ export class DetailPanel {
     // Only show warnings at milestone years
     if (!milestoneYear || this.lastWarningYear === milestoneYear) return;
     
-    // Skip 1950 - it's only for loop restart, not for display
-    if (milestoneYear === 1950) return;
-    
     this.lastWarningYear = milestoneYear;
     
     // Use milestone year for warning lookup
@@ -2580,12 +2585,19 @@ export class DetailPanel {
         language: localizedWarning.language
       });
       const speed = Number(this.currentGlobe.feverSpeed);
-      const profile = getFeverSpeedProfile(speed) === 'short' ? 'message' : getFeverSpeedProfile(speed);
+      const introLanguage = localizedWarning.language.split(/[-_]/)[0].toLowerCase();
+      const intro = year === 1950 && ['en', 'fr'].includes(introLanguage);
+      const speedProfile = getFeverSpeedProfile(speed);
+      // The normal 2125 tracks include metrics and exceed the 6.75-second interval.
+      const profile = speedProfile === 'short' || (year === 2125 && speedProfile === 'normal') ? 'message' : speedProfile;
+      const introCuts = introLanguage === 'fr' ? [1.75, 6.2] : [1.22, 7.05];
+      const introRange = speedProfile === 'short' ? [0, introCuts[0]] : speedProfile === 'normal' ? introCuts : null;
       this.speakFeverNarration(spokenWarning, localizedWarning.ttsLanguage, {
-        cacheId: `fever-loop-${scenario}-${year}-${profile}-${localizedWarning.language.split(/[-_]/)[0]}`,
-        audioFormats: profile === 'message' ? ['mp3'] : ['webm', 'mp3'],
-        recordedOnly: speed > 0.6,
-        preserveFeverPlayback: true
+        clipRange: intro ? introRange : null,
+        cacheId: intro ? `fever-loop-intro-${introLanguage}` : `fever-loop-${scenario}-${year}-${profile}-${localizedWarning.language.split(/[-_]/)[0]}`,
+        audioFormats: !intro && profile === 'message' ? ['mp3'] : ['webm', 'mp3'],
+        recordedOnly: speed > 0.6 && year !== 1950 && year !== 2125,
+        preserveFeverPlayback: year !== 2125
       });
     }
   }

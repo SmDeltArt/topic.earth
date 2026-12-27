@@ -1,4 +1,4 @@
-// Approved 247-second edit; historical topic IDs/dates retained.
+// Full film times include the transition to Tyndall at 52 seconds.
 export const CARBON_FILM_DURATION=247;
 export const CARBON_FILM_CHAPTERS=[
   {
@@ -6,30 +6,60 @@ export const CARBON_FILM_CHAPTERS=[
     "title": "Intro · Chronos",
     "topicId": "carbon-history-intro",
     "start": 0,
-    "end": 12,
-    "duration": 12,
+    "end": 35.45,
+    "duration": 35.45,
     "clockTopic": {
       "id": "carbon-history-intro",
       "carbonHistory": {
         "chronosShowcase": true
       }
-    }
+    },
+    "parts": [
+      {
+        "id": "001-1",
+        "title": "Chronos",
+        "start": 0,
+        "end": 12,
+        "duration": 12
+      },
+      {
+        "id": "001-2",
+        "title": "Human origins",
+        "start": 12,
+        "end": 20,
+        "duration": 8
+      },
+      {
+        "id": "001-3",
+        "title": "Agriculture",
+        "start": 20,
+        "end": 28,
+        "duration": 8
+      },
+      {
+        "id": "001-4",
+        "title": "Industrial growth",
+        "start": 28,
+        "end": 35.45,
+        "duration": 7.45
+      }
+    ]
   },
   {
     "id": "002",
     "title": "Anthropocene",
-    "topicId": "carbon-history-anthropocene-decision-2024",
-    "start": 12,
+    "topicId": "carbon-history-crawford-lake-proposal-2023",
+    "start": 35.45,
     "end": 52,
-    "duration": 40,
+    "duration": 16.55,
     "clockTopic": {
-      "id": "carbon-history-anthropocene-decision-2024",
-      "date": "2024-03-26",
+      "id": "carbon-history-crawford-lake-proposal-2023",
+      "date": "2023-07-11",
       "carbonHistory": {
-        "sequence": 200,
+        "sequence": 145,
         "track": "science-understanding",
         "chronologyType": "milestone",
-        "periodStart": "2024-03-26",
+        "periodStart": "2023-07-11",
         "periodEnd": "",
         "confidence": "high",
         "sensitivity": "normal",
@@ -39,32 +69,11 @@ export const CARBON_FILM_CHAPTERS=[
     },
     "parts": [
       {
-        "id": "002-1",
-        "title": "Anthropocene 1",
-        "start": 12,
-        "end": 20,
-        "duration": 8
-      },
-      {
-        "id": "002-2",
-        "title": "Anthropocene 2",
-        "start": 20,
-        "end": 28,
-        "duration": 8
-      },
-      {
-        "id": "002-3",
-        "title": "Anthropocene 3",
-        "start": 28,
-        "end": 36,
-        "duration": 8
-      },
-      {
         "id": "002-4",
         "title": "Anthropocene 4",
-        "start": 36,
+        "start": 35.45,
         "end": 44,
-        "duration": 8
+        "duration": 8.55
       },
       {
         "id": "002-5",
@@ -73,7 +82,8 @@ export const CARBON_FILM_CHAPTERS=[
         "end": 52,
         "duration": 8
       }
-    ]
+    ],
+    "playbackEnd": 51.45
   },
   {
     "id": "003",

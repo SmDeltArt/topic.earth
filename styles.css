@@ -9883,8 +9883,8 @@ body.regional-mode #detail-panel.compact .detail-compact-summary { margin-top: 5
 .story-paint-button { font:inherit; }
 
 /* Regional icons remain readable over pale map tiles; the header stays clear. */
-body.regional-mode #detail-panel .detail-toolbar button { background:rgba(16,24,36,.93); border-color:rgba(0,212,255,.6); backdrop-filter:blur(4px); }
-body.regional-mode #detail-panel .detail-toolbar button:hover { background:rgba(26,40,57,.98); }
+
+
 .story-type-controls { display:flex; align-items:center; gap:6px; }
 .story-type-controls select { flex:1; min-width:0; }
 .story-format-icon { min-width:44px; min-height:44px; border:1px solid var(--accent); border-radius:8px; background:var(--bg-card); color:var(--text-primary); font-size:20px; cursor:pointer; }
@@ -10064,8 +10064,6 @@ body.regional-mode #detail-panel .detail-toolbar button:hover { background:rgba(
     width:44px!important;
     max-width:44px!important;
   }
-  body.regional-mode #scene-interaction-controls button,
-  body.regional-mode #detail-panel .detail-toolbar button,
   body.regional-mode .regional-map-panel-collapse {
     background:rgba(18,29,43,.98);
     color:#eafaff;
@@ -10073,8 +10071,7 @@ body.regional-mode #detail-panel .detail-toolbar button:hover { background:rgba(
     box-shadow:0 2px 7px #0007;
     opacity:1;
   }
-  body.regional-mode #scene-interaction-controls button:hover,
-  body.regional-mode #detail-panel .detail-toolbar button:hover { background:#25465a; }
+
 }
 .education-research {
   margin: .75rem 0;
@@ -10096,3 +10093,93 @@ body.regional-mode #detail-panel .detail-toolbar button:hover { background:rgba(
 .education-research ol { padding-inline-start: 1.4rem; }
 .education-research li { margin-block: .4rem; }
 .education-research [hidden] { display: none; }
+
+/* Keep floating controls legible over bright terrain and planets. */
+body :is(#scene-interaction-controls, #detail-panel .detail-toolbar) button,
+body #layer-panel .panel-reopen-btn {
+    background: rgba(18, 29, 43, .88);
+    color: #eafaff;
+    border-color: #56aec5;
+    box-shadow: 0 2px 7px #0008;
+    opacity: 1;
+}
+body :is(#scene-interaction-controls, #detail-panel .detail-toolbar) button:is(:hover, :focus-visible, .active, [aria-pressed="true"]):enabled,
+body #layer-panel .panel-reopen-btn:hover {
+    background: #16465a;
+    color: #fff;
+    border-color: #54e5ff;
+}
+body #detail-panel .detail-toolbar button:disabled {
+    background: rgba(24, 35, 49, .88);
+    color: #899aaa;
+    border-color: #455462;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes next-hint {
+        50% { box-shadow: 0 0 0 2px #65eaff, 0 0 12px #00cfff99; }
+    }
+    /* Alternate names to restart the cue on the reused toolbar button. */
+    @keyframes next-hint-alt {
+        50% { box-shadow: 0 0 0 2px #65eaff, 0 0 12px #00cfff99; }
+    }
+    #detail-panel:not(:has([data-carbon-auto-next]:checked)) .detail-nav-next:enabled {
+        animation: next-hint 1.3s ease-in-out .65s 2;
+    }
+    #detail-panel:not(:has([data-carbon-auto-next]:checked)) .detail-nav-next:enabled[data-alt-pulse] {
+        animation-name: next-hint-alt;
+    }
+    #detail-panel:has(.detail-nav-next:enabled):has([data-carbon-history-video]):not(:has([data-film-mode="full"]))
+    .carbon-history-auto-next:has([data-carbon-auto-next]:enabled:not(:checked)) {
+        animation: next-hint 1.3s ease-in-out 1.3s 2;
+    }
+}
+
+/* Reserve the measured controls row on the layer side only. */
+body #layer-panel:not(.closed) {
+    --layers-top: max(calc(var(--top-bar-height) + 54px), var(--mobile-controls-bottom, 0px));
+    top: var(--layers-top);
+    max-height: calc(100dvh - var(--layers-top) - 12px);
+}
+@media (min-width: 901px) and (pointer: fine) {
+    body:is(.topic-mode-main, .regional-mode, .topic-mode-space, .topic-mode-fever) #detail-panel:not(.hidden):not(.compact) {
+        top: calc(var(--top-bar-height) + 4px);
+        max-height: calc(100dvh - var(--top-bar-height) - 16px);
+    }
+
+}
+
+body.regional-mode:is(.regional-map-search-open, .regional-drawing-active) #layer-panel,
+body.regional-mode:is(.regional-map-search-open, .regional-drawing-active) > .panel-reopen-btn {
+    display: none !important;
+}
+
+/* Keep the Janus controls on the layer side of the scene. */
+body.topic-mode-space #janus-layer-controls {
+    top: calc(var(--top-bar-height) + 8px);
+    left: 24px;
+    right: auto;
+    width: fit-content;
+    max-width: calc(100vw - 24px);
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    padding: 4px 8px;
+    gap: 8px;
+}
+body.topic-mode-space #janus-layer-controls strong { flex: none; }
+@media (max-width: 900px), (pointer: coarse) {
+    body.topic-mode-space #janus-layer-controls { left: 12px; font-size: 11px; }
+    body.topic-mode-space:has(#scene-interaction-controls:not([hidden])) #janus-layer-controls {
+        top: var(--mobile-controls-bottom, calc(var(--top-bar-height) + 54px));
+    }
+    body.topic-mode-space:has(#janus-layer-controls:not([hidden])):has(#scene-interaction-controls:not([hidden])) #layer-panel:not(.closed) {
+        --layers-top: calc(var(--mobile-controls-bottom, var(--top-bar-height)) + 46px);
+    }
+}
+.topic-media-item-embed .media-token-iframe-frame.media-token-portrait {
+    width: min(100%, 360px, 40.5dvh);
+    margin-inline: auto;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    min-height: 0;
+}
