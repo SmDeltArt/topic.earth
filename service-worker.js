@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topic-earth-shell-v76-fever-chronos';
+const CACHE_NAME = 'topic-earth-shell-v77-voice-install';
 const APP_SHELL = [
   './lib/weather-models.mjs?v=weather-mesh-20261015',
   './assets/models/weather-symbols.glb?v=weather-mesh-20261015',
@@ -32,7 +32,7 @@ const APP_SHELL = [
   './lib/translations.js?v=topic-earth-meteo-draft-20260531',
   './lib/settings.js',
   './lib/regional-location.mjs',
-  './styles.css?v=regression-textures-20261103',
+  './styles.css?v=voice-20261227',
   './site.webmanifest?v=transparent-20261016',
   './assets/logo/local/favicon.svg?v=earth-clock-20261012',
   './assets/logo/local/earth-128.svg',

@@ -1,3 +1,4 @@
+import { pwaInstallManager } from './lib/pwa-install-manager.js?v=regression-textures-20261103';
 import {renderMusicControls} from './lib/music-player.mjs';
 import {mountReadingPopupPosition} from './lib/reading-popup-position.mjs';
 import {filmTranscript} from './lib/carbon-film.mjs';
@@ -8,7 +9,7 @@ import {loadTopicFolderSubtitles,saveTopicTranscription,savedTopicTranscript} fr
 import {transcribeSpeech} from './lib/media-transcription.mjs?v=restricted-cleanup-20261213';
 import { CARBON_HISTORY_INTRO } from './data/carbon-history-intro.mjs?v=chronos-v001';
 import { parseTopicLink, publicTopic, chooseTopicMode } from './lib/topic-router.mjs?v=carbon-approved-247-20261211';
-import { WEATHER_ACADEMY_TOPICS } from './data/weather-academy-topics.mjs?v=featured-20261130';
+import { WEATHER_ACADEMY_TOPICS, weatherInsightTranslation } from './data/weather-academy-topics.mjs?v=featured-20261130';
 import { buildRegionalWindWatchTopics } from './lib/regional-wind-watch.mjs?v=regional-wind-20261022';
 import { fetchEuropeStormTopics } from './lib/europe-storm-topics.mjs?v=europe-wind-watch-20261022';
 import { ATLANTIC_STORM_TOPICS } from './data/atlantic-storm-topics.mjs?v=atlantic-20261127';
@@ -39,13 +40,13 @@ import { COUNTRY_METADATA, getCountryFromCoordinates } from './data/countries.js
 import { TopBar } from './components/TopBar.js?v=firefox-webgl-fallback-20261022';
 import { RegionalMap } from './components/RegionalMap.js?v=weather-academy-featured-20261130';
 import { LayerPanel } from './components/LayerPanel.js?v=carbon-controls-20261201';
-import { DetailPanel } from './components/DetailPanel.js?v=p7-education';
+import { DetailPanel } from './components/DetailPanel.js?v=voice-20261227';
 import { LocalStorage } from './lib/storage.js?v=reading-save-20261004';
 import { Settings } from './lib/settings.js?v=local-colour-picker-20261012';
 import { LanguageManager } from './lib/language.js?v=topic-earth-meteo-draft-20260531';
 import { ReadTranslationService } from './lib/read-translation.js?v=translation-20261004';
 import { TopicTranslations, plainTopicText, topicSourceRevision } from './lib/topic-translations.mjs?v=reading-save-20261004';
-import { TTSManager } from './lib/tts.js?v=carbon-controls-20261201';
+import { TTSManager } from './lib/tts.js?v=voice-20261227';
 import { TutorialGuide } from './lib/tutorial-guide.js?v=topic-earth-meteo-draft-20260531';
 import { FeverDebugAdapter, TippingTopicDraftState } from './lib/fever-debug.js';
 import { FeverDebugBar } from './components/FeverDebugBar.js?v=topic-earth-warning-panel-collapse-20260430';
@@ -269,7 +270,7 @@ class TopicEarthApp {
     // Check for daily update
     this.checkDailyUpdate();
 
-    const requestedMode = new URLSearchParams(window.location.search).get('mode');
+    const requestedMode = new URLSearchParams(window.location.search).get('mode') || pwaInstallManager.launchMode();
     let firstVisit = false;
     try {
       firstVisit = !localStorage.getItem('topic-earth-first-visit-v1');
@@ -2210,7 +2211,8 @@ class TopicEarthApp {
     const originalText = selected || plainTopicText([topic.title, topic.summary, topic.insight].filter(Boolean).join('. '));
     return this.openReadingPopup({
       originalText, topic, fullTopic: !selected,
-      sourceLanguage: selected ? content.dataset.contentLanguage || topic.language || 'en' : topic.language || 'en'
+      sourceLanguage: selected ? (selection.anchorNode?.nodeType === 1 ? selection.anchorNode : selection.anchorNode?.parentElement)
+        ?.closest('[data-content-language]')?.dataset.contentLanguage || content.dataset.contentLanguage || topic.language || 'en' : topic.language || 'en'
     });
   }
 
@@ -2258,8 +2260,12 @@ class TopicEarthApp {
     this.updateTTSVignette({sttAllowed:sttAllowed??Boolean(topic&&!subtitleCues?.length),sttSource,sttSourceLanguage:sourceLanguage,sttSourceId:sourceId||sttSource?.sourceId||topic?.id});
     if(carbonRun) this.updateTTSVignette({carbonRun});
     try {
-      const saved = topic && TopicTranslations.selectionsForExport(topic).find(record =>
+      const source = LanguageManager.normalizeLanguageCode(sourceLanguage);
+      const differentLanguage = source !== language;
+      const editorial = translate && weatherInsightTranslation(originalText, source, language);
+      const saved = translate && topic && TopicTranslations.selectionsForExport(topic).find(record =>
         record.originalText === originalText && record.language === language
+        && (!differentLanguage || (record.provider !== 'original' && record.translatedText?.trim() !== originalText.trim()))
         && record.sourceRevision === topicSourceRevision(topic));
       let result;
       if(subtitleCues?.length){
@@ -2273,18 +2279,20 @@ class TopicEarthApp {
         this.updateTTSVignette({subtitleCues:cues,subtitleLanguage:language,recordedAudio:existing?.recordedAudio||(recordedAudio?.language===language?recordedAudio:null)});
       }
       else if (saved) result = { text: saved.translatedText, provider: saved.provider || 'cache' };
+      else if (editorial) result = { text: editorial, provider: 'editorial' };
       else if (!translate) result = { text: originalText, provider: 'original' };
       else if (fullTopic) {
         const record = await TopicTranslations.translate(topic, language, ReadTranslationService);
         result = { text: plainTopicText([record.title, record.summary, record.insight].filter(Boolean).join('. ')), provider: record.provider };
       } else result = await ReadTranslationService.translateText(originalText, language, { sourceLanguage, allowFreeApi: true });
       if (!this.isActiveTTSVignette(id)) return;
-      const unavailable = result.provider === 'original' && LanguageManager.normalizeLanguageCode(sourceLanguage) !== language;
+      const unavailable = differentLanguage && (result.provider === 'original' || result.text.trim() === originalText.trim());
       const speechLang = LanguageManager.getSpeechCode(unavailable ? sourceLanguage : language);
       this.updateTTSVignette({
         translatedText: result.text, provider: result.provider, speechLang,
         status: unavailable ? 'Translation unavailable. Original text is shown.' : saved ? 'Saved text loaded. You can edit it.' : 'Ready. You can edit the text before saving or reading.'
       });
+      if (unavailable) return;
       this.persistVignetteText();
       if(result.provider==='subtitles-translated')void this.persistVignetteSRT().catch(()=>{if(this.ttsVignetteState?.id===id)this.updateTTSVignette({status:'Subtitle storage unavailable. Use Save SRT.'});});
       if (carbonRun && this.carbonHistoryRead===carbonRun) this.speakFromVignette(result.text,speechLang);
@@ -2472,6 +2480,7 @@ class TopicEarthApp {
     const srtButton=this.ttsVignette.querySelector('[data-tts-vignette-action="save-srt"]');
     if(srtButton)srtButton.hidden=!AppAccess.isAdminMode()||!state.subtitleCues?.length;
     const providerLabels = {
+      editorial: 'Topic translation',
       subtitles:'Existing subtitles',
       'subtitles-translated':'Translated subtitles',
       story: 'Translated story document',
@@ -2489,6 +2498,7 @@ class TopicEarthApp {
     this.ttsVignette.querySelector('.tts-vignette-status').textContent = (run ? Math.min(run.index+1,run.queue.length)+' / '+run.queue.length+' · ' : '')+(state.status || 'Ready');
     const debugBadge = this.ttsVignette.querySelector('[data-tts-vignette-debug]');
     if (debugBadge) {
+      debugBadge.title = state.voiceTitle || '';
       debugBadge.textContent = state.debugLabel || '';
       debugBadge.dataset.tone = state.debugTone || '';
       debugBadge.hidden = !state.debugLabel;
@@ -2684,6 +2694,7 @@ class TopicEarthApp {
     this.ttsManager?.speak(text, speechLang, {
       priority: 'manual',
       channel: 'selection',
+      skipAudioCache: !useRecorded,
       recordedAudio: useRecorded?recorded:null,
       recordedOnly: Boolean(useRecorded),
       forceBrowser: Boolean(carbonRun) || !this.ttsManager?.canSaveMP3?.(),
@@ -2695,7 +2706,7 @@ class TopicEarthApp {
           void saveUserMedia({topicId:state.topic?.id||'selected-text',language:String(speechLang).split('-')[0],kind:'reading-audio',blob,filename:'reading.mp3',restore:false,sourceId:state.sttSourceId,text}).catch(()=>{this.updateTTSVignette({status:'Audio storage unavailable. Use Save MP3.'});});
         }
       },
-      onStart: ({ source } = {}) => {
+      onStart: ({ source, voiceName, voiceLanguage } = {}) => {
         if (!this.isActiveTTSVignette(vignetteId)) return;
         if(carbonRun) carbonRun.started=true;
         this.startTTSHighlight();
@@ -2707,7 +2718,7 @@ class TopicEarthApp {
         const labelBySource = {
           ai: 'LINKED AI TTS',
           cache: 'CACHED AUDIO',
-          browser: 'BROWSER TTS'
+          browser: String(voiceLanguage || speechLang).split(/[-_]/)[0].toUpperCase()
         };
         const toneBySource = {
           ai: 'paid',
@@ -2716,6 +2727,7 @@ class TopicEarthApp {
         };
         this.updateTTSVignette({
           status: statusBySource[source] || statusBySource.browser,
+          voiceTitle: voiceName ? [voiceName, voiceLanguage].join(' · ') : '',
           debugLabel: labelBySource[source] || labelBySource.browser,
           debugTone: toneBySource[source] || toneBySource.browser
         });
@@ -2729,7 +2741,7 @@ class TopicEarthApp {
         this.stopTTSHighlight();
         this.updateTTSVignette({
           status: 'Finished',
-          debugLabel: 'READ COMPLETE',
+          debugLabel: this.ttsVignetteState.debugLabel || 'READ COMPLETE',
           debugTone: 'done'
         });
         if(carbonRun && this.carbonHistoryRead===carbonRun && this.currentLayerFilter==='main' && this.detailPanel?.currentPoint?.id===carbonRun.queue[carbonRun.index]?.id) {

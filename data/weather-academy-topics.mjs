@@ -29,6 +29,12 @@ export const WEATHER_ACADEMY_TOPICS=[{
  mediaTokens:videoId?[{id:'wa-latest-'+videoId,mediaType:'youtube',provider:'youtube',videoId,url:'https://i.ytimg.com/vi/'+videoId+'/hqdefault.jpg',thumbnailUrl:'https://i.ytimg.com/vi/'+videoId+'/hqdefault.jpg',sourceUrl:'https://www.youtube.com/watch?v='+videoId,embedUrl:'https://www.youtube-nocookie.com/embed/'+videoId,sourceName:'Weather Academy · latest video',generated:false}]:[],
  researchSources:featuredUrl?[{name:'Weather Academy · YouTube',url:featuredUrl,category:'external-reference',verified:false,reliability:'needs-review',notes:'Video link supplied by project owner; title, publication date, transcript and caption availability not independently verified.'}]:[{name:'Weather Academy · LinkedIn publications',url:postUrl,category:'external-reference',verified:false,reliability:'needs-review'}]
 }];
+export function weatherInsightTranslation(selection, source, target) {
+ const clean = value => value.trim().replace(/\s+/g, ' ');
+ if (!text[source] || !text[target] || source === target) return null;
+ return clean(selection) === clean(text[source].insight) ? text[target].insight : null;
+}
+
 export function meteoContributorHtml(language, escape=String, {full=false}={}) {
  const lang=String(language||'en').split('-')[0], c=text[lang]||text.en, l=labels[lang]||labels.en;
  const image = (url,style,alt) => '<img loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="'+escape(url)+'" alt="'+escape(alt)+'" style="'+style+'">';
@@ -37,5 +43,6 @@ export function meteoContributorHtml(language, escape=String, {full=false}={}) {
  const watch=videoId?'https://www.youtube.com/watch?v='+videoId+'&hl='+encodeURIComponent(lang):null;
  const heading=latest.title?.[lang]||latest.title?.en||(videoId?(featuredLabels[lang]||featuredLabels.en):l[1]);
  const body='<div style="overflow:hidden;border:1px solid #7dd3fc66;border-radius:12px;margin:8px 0;padding:10px">'+(full?image(publication.bannerUrl,'display:block;width:100%;height:auto;border-radius:8px','Weather Academy banner'):'')+'<div style="display:flex;gap:10px;align-items:center;margin:10px 0">'+image(publication.logoUrl,'width:48px;height:48px;object-fit:contain;border-radius:8px','Weather Academy logo')+'<div><strong>Weather Academy</strong><br><small>'+escape(l[0])+'</small></div></div><p><strong>'+escape(heading)+'</strong></p>'+(watch?'<a href="'+escape(watch)+'" target="_blank" rel="noopener noreferrer">'+image('https://i.ytimg.com/vi/'+videoId+'/hqdefault.jpg','width:100%;max-width:480px;border-radius:8px',heading)+'<br>'+escape(l[3])+'</a>':'')+(latest.publishedAt?'<p><small>'+escape(latest.publishedAt)+'</small></p>':'')+(latest.summary?.[lang]||latest.summary?.en?'<p>'+escape(latest.summary[lang]||latest.summary.en)+'</p>':'')+(videoId?'<p><small>'+escape(valid?(expired?'Expired / Expiré · ':'')+latest.validUntil:l[4])+'</small></p>':'')+'<p><a href="'+escape(watch||postUrl)+'" target="_blank" rel="noopener noreferrer">'+escape(watch?l[3]:l[2])+' ↗</a></p><small>'+escape(l[5])+'</small><p>'+escape(c.insight)+'</p></div>';
- return '<details class="meteo-contributor-pilot" style="margin-top:8px"'+(full?' open':'')+'><summary style="cursor:pointer">'+escape(c.label)+'</summary>'+body+'</details>';
+ const actual = text[lang] ? lang : 'en';
+ return '<details class="meteo-contributor-pilot" lang="'+actual+'" data-content-language="'+actual+'" style="margin-top:8px"'+(full?' open':'')+'><summary style="cursor:pointer">'+escape(c.label)+'</summary>'+body+'</details>';
 }

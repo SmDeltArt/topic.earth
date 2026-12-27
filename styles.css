@@ -6500,7 +6500,8 @@ body:not(.tutorial-mode-off) .tutorial-anchor-cursor-target {
     font-weight: 800;
     letter-spacing: 0;
     text-transform: uppercase;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .tts-vignette-debug-badge[hidden] {
@@ -10183,3 +10184,7 @@ body.topic-mode-space #janus-layer-controls strong { flex: none; }
     aspect-ratio: 9 / 16;
     min-height: 0;
 }
+
+#pwa-install-dialog { margin: auto; inset: 0; overflow-y: auto; }
+#pwa-install-dialog [hidden] { display: none; }
+#pwa-install-dialog .pwa-install-dialog-actions { flex-wrap: wrap; }

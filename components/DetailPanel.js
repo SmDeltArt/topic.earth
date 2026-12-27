@@ -105,7 +105,12 @@ export class DetailPanel {
       this.updateBrowserVoicePicker(content, currentLang, Settings.get().preferredBrowserVoice || '');
     });
     window.addEventListener('pwa-install-state-changed', () => {
-      if (this.mode === 'settings') this.renderSettings();
+      if (this.mode !== 'settings') return;
+      const dialog = this.container.querySelector('#pwa-install-dialog');
+      const reopen = dialog?.open && pwaInstallManager.getState().canPrompt;
+      dialog?.close();
+      this.renderSettings();
+      if (reopen) this.openInstallDialog(this.container);
     });
   }
 
@@ -11868,6 +11873,9 @@ Rules:
   }
 
   getLanguageSafePreferredVoice(langCode, preferredVoice = '') {
+    const choices = Settings.get().browserVoicesByLanguage || {};
+    const language = LanguageManager.normalizeLanguageCode(langCode);
+    if (Object.hasOwn(choices, language)) preferredVoice = choices[language];
     if (!preferredVoice) return '';
     this.ttsManager?.refreshVoices?.();
     const voice = (this.ttsManager?.getAllVoices?.() || [])
@@ -11878,7 +11886,8 @@ Rules:
   }
 
   renderBrowserVoiceOptions(voices, preferredVoice, langCode) {
-    const autoLabel = LanguageManager.getLabel('settings.voiceAuto', langCode);
+    const automatic = this.ttsManager?.getBestVoice?.(LanguageManager.getSpeechCode(langCode), true);
+    const autoLabel = [LanguageManager.getLabel('settings.voiceAuto', langCode), automatic?.name].filter(Boolean).join(' · ');
 
     return `
       <option value="">${this.escapeHtml(autoLabel)}</option>
@@ -12013,10 +12022,12 @@ Rules:
     const currentSettings = Settings.get();
     const autoDetectLanguage = content.querySelector('#auto-detect-lang')?.checked ?? false;
     const activeLang = autoDetectLanguage ? LanguageManager.detectBrowserLanguage() : selectedLang;
-    const preferredBrowserVoice = this.getLanguageSafePreferredVoice(
-      activeLang,
-      content.querySelector('#browser-voice')?.value || currentSettings.preferredBrowserVoice || ''
-    ) || null;
+    const language = LanguageManager.normalizeLanguageCode(activeLang);
+    const browserVoicesByLanguage = { ...currentSettings.browserVoicesByLanguage };
+    if (options.voiceChanged) browserVoicesByLanguage[language] = content.querySelector('#browser-voice').value;
+    const preferredBrowserVoice = options.voiceChanged
+      ? browserVoicesByLanguage[language] || null
+      : this.getLanguageSafePreferredVoice(activeLang, currentSettings.preferredBrowserVoice) || null;
 
     const nextFeverLoopResolution = content.querySelector('#fever-loop-resolution')?.value || 'auto';
     const oldSettings = Settings.get();
@@ -12028,7 +12039,7 @@ Rules:
       tutorialModeEnabled: content.querySelector('#tutorial-mode-enabled')?.checked ?? true,
       tutorialLevel: content.querySelector('#tutorial-level')?.value || 'guided',
       ttsEnabled: content.querySelector('#tts-enabled')?.checked ?? true,
-      preferredBrowserVoice,
+      preferredBrowserVoice, browserVoicesByLanguage,
       speechRate: parseFloat(content.querySelector('#speech-rate')?.value || currentSettings.speechRate || 1),
       speechPitch: parseFloat(content.querySelector('#speech-pitch')?.value || currentSettings.speechPitch || 1),
       autoShowTranscript: content.querySelector('#auto-show-transcript')?.checked ?? currentSettings.autoShowTranscript ?? false,
@@ -12152,7 +12163,12 @@ Rules:
   async installTopicEarth(content) {
     const selectedMode = content?.querySelector('[data-install-mode][aria-pressed="true"]')?.dataset.installMode || 'main';
     const result = await pwaInstallManager.promptInstall(selectedMode);
-    const messages = {
+    const messages = content.lang === 'fr' ? {
+      accepted: 'Installation lancée.',
+      dismissed: 'Installation annulée.',
+      installed: 'Application déjà installée.',
+      unavailable: 'Installation directe indisponible. Utilisez le menu du navigateur.'
+    } : {
       accepted: `Installation started. ${result.browser?.label || 'Your browser'} controls the secure app entry.`,
       dismissed: 'Installation was cancelled.',
       installed: 'topic.earth is already running as an installed app.',
@@ -12206,22 +12222,22 @@ Rules:
     const pwaState = pwaInstallManager.getState();
     const pwaCopy = frenchUi
       ? {
-          label: 'Installer l application',
+          label: 'Installer l’application',
           icon: 'Les nouveaux raccourcis utilisent l’icône Terre-horloge. Recréez un ancien raccourci si son icône ne se met pas à jour.',
-          intro: 'Choisissez une vue, puis laissez le navigateur creer et proteger l application installee.',
-          install: pwaState.installed ? 'Gerer l application installee' : 'Installer topic.earth',
-          confirm: 'Continuer l installation',
-          choose: 'Vue de demarrage preferee',
+          intro: 'Choisissez la vue de démarrage de topic.earth.',
+          install: pwaState.installed ? 'Gérer l’application installée' : 'Installer topic.earth',
+          confirm: 'Continuer l’installation',
+          choose: 'Vue de démarrage préférée',
           openSelected: 'Ouvrir la vue',
           close: 'Fermer',
-          unavailable: 'Si le bouton d installation ne s affiche pas, utilisez Installer l application ou Ajouter a l ecran d accueil dans le menu du navigateur.',
+          unavailable: 'Dans le menu du navigateur, choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil » si cette option est disponible.',
           compatible: 'WebGL2 disponible : les vues 3D peuvent fonctionner sur ce navigateur.',
           incompatible: 'WebGL2 indisponible : utilisez Regional ou un navigateur recent compatible WebGL2.',
           modes: {
-            regional: ['Regional', 'Carte 2D legere. Aucun grand rendu Three.js/WebGL2.'],
-            main: ['World', 'Globe Three.js. WebGL2 requis.'],
-            space: ['Space', 'Systeme solaire et couches 3D. WebGL2 requis.'],
-            fever: ['Fever', 'Scenarios climatiques animes. WebGL2 requis.']
+            regional: ['Régional', 'Carte 2D légère, sans WebGL2.'],
+            main: ['Monde', 'Globe 3D. WebGL2 requis.'],
+            space: ['Espace', 'Système solaire et couches 3D. WebGL2 requis.'],
+            fever: ['Fièvre', 'Scénarios climatiques animés. WebGL2 requis.']
           }
         }
       : {
@@ -12243,9 +12259,14 @@ Rules:
             fever: ['Fever', 'Animated climate scenarios. WebGL2 required.']
           }
         };
-    const browserInstallAdvice = pwaState.browser.id === 'firefox' && frenchUi
-      ? 'Les textures peuvent prendre quelques secondes à apparaître. Sous Windows, utilisez le bouton d’application web de la barre d’adresse s’il est disponible ; sous Android, Ajouter à l’écran d’accueil.'
-      : pwaState.browser.advice;
+    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const browserInstallAdvice = pwaState.installed
+      ? (frenchUi ? 'Application installée. Choisissez la vue au démarrage.' : 'Installed. Choose your startup view.')
+      : pwaState.canPrompt
+        ? (frenchUi ? 'Choisissez une vue, puis confirmez dans le navigateur.' : 'Choose a view, then confirm in your browser.')
+        : ios
+          ? (frenchUi ? 'Dans Safari, touchez Partager puis Sur l’écran d’accueil.' : 'In Safari, tap Share, then Add to Home Screen.')
+          : (frenchUi ? 'Ouvrez topic.earth dans votre navigateur habituel pour installer l’application.' : 'Open topic.earth in your regular browser to install the app.');
     const accessCopy = frenchUi
       ? {
           label: 'Mode d acces',
@@ -12433,7 +12454,7 @@ Rules:
             ${this.escapeHtml(pwaState.webgl2Supported ? pwaCopy.compatible : pwaCopy.incompatible)}
           </span>
         </div>
-        <div class="setting-hint">${this.escapeHtml(`${pwaState.browser.label}: ${browserInstallAdvice}`)}</div>
+        <div class="setting-hint">${this.escapeHtml(browserInstallAdvice)}</div>
         <div class="setting-hint">${this.escapeHtml(pwaCopy.icon)}</div>
         <div id="pwa-action-status" class="pwa-action-status" role="status" aria-live="polite"></div>
         <dialog id="pwa-install-dialog" class="pwa-install-dialog" aria-labelledby="pwa-install-title">
@@ -12442,7 +12463,7 @@ Rules:
               <strong id="pwa-install-title">${this.escapeHtml(pwaCopy.label)}</strong>
               <button class="icon-btn" data-action="close-install-dialog" aria-label="${this.escapeHtml(pwaCopy.close)}">&times;</button>
             </div>
-            <p>${this.escapeHtml(`${pwaState.browser.label}: ${browserInstallAdvice}`)}</p>
+            <p>${this.escapeHtml(browserInstallAdvice)}</p>
             <div class="pwa-install-choice-label">${this.escapeHtml(pwaCopy.choose)}</div>
             <div class="pwa-install-mode-tabs" role="group" aria-label="${this.escapeHtml(pwaCopy.choose)}">
               ${Object.entries(pwaCopy.modes).map(([mode, details]) => {
@@ -12454,7 +12475,7 @@ Rules:
             ${!pwaState.canPrompt && !pwaState.installed ? `<div class="pwa-browser-advice">${this.escapeHtml(pwaCopy.unavailable)}</div>` : ''}
             <div class="pwa-install-dialog-actions">
               <button class="btn-secondary" data-action="open-selected-install-mode">${this.escapeHtml(pwaCopy.openSelected)}</button>
-              <button class="btn-primary" data-action="install-topic-earth" ${pwaState.installed ? 'disabled' : ''}>${this.escapeHtml(pwaCopy.confirm)}</button>
+              <button class="btn-primary" data-action="install-topic-earth" ${pwaState.installed || !pwaState.canPrompt ? 'hidden' : ''}>${this.escapeHtml(pwaCopy.confirm)}</button>
             </div>
           </div>
         </dialog>
@@ -12761,6 +12782,7 @@ Rules:
       } else if (action === 'close-install-dialog') {
         content.querySelector('#pwa-install-dialog')?.close?.();
       } else if (action === 'select-install-mode') {
+        pwaInstallManager.setPreferredMode(target.dataset.installMode);
         content.querySelectorAll('[data-install-mode]').forEach(button => {
           const selected = button === target;
           button.classList.toggle('active', selected);
@@ -12851,7 +12873,7 @@ Rules:
         });
         this.applySettingsFormChange(content);
       } else if (e.target.id === 'browser-voice') {
-        this.applySettingsFormChange(content);
+        this.applySettingsFormChange(content, { voiceChanged: true });
       } else if ([
         'tutorial-mode-enabled',
         'video-captions-follow-ui',
